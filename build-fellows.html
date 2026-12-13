@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildFellows | fovndX × BuildFellows</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <a href="index.html" class="small-back-btn" title="Back to Home">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                    </a>
+                    <div class="logo">
+                        <a href="index.html"><img src="fovndx-logo.png" alt="fovndX Logo" class="logo-img"></a>
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <a href="platform.html" class="nav-link">Platform</a>
+                    <a href="build-fellows.html" class="nav-link active">BuildFellows</a>
+                </div>
+                <div class="nav-buttons">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-waitlist" style="background: #f97316; color: white;">Apply for this Domain →</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <section class="page-hero">
+        <div class="hero-bg-glow"></div>
+        <div class="container">
+            <div class="page-hero-content scroll-animate">
+                <span class="hero-pill-badge">FOVNDX × BUILDFELLOWS • BATCH 2026–27 APPLICATIONS OPEN</span>
+                <h1 class="page-title">Learn. Build. Collaborate. <br><span class="text-gradient-orange">Graduate With Verified Proof of Work.</span></h1>
+                <p class="page-subtitle">Bridge the gap between college theory and industry execution. Join BuildFellows across 21 industry domains. Complete structured assignments, ship real projects under mentor reviews, build your GitHub portfolio, and earn a digitally verifiable completion certificate.</p>
+                
+                <div class="stat-badges">
+                    <span class="stat-badge"><i class="icon">🎯</i> 21 Industry Domains</span>
+                    <span class="stat-badge"><i class="icon">⏱️</i> 4, 6, 8 & 12-Week Tracks</span>
+                    <span class="stat-badge"><i class="icon">👥</i> Weekly Mentor Reviews</span>
+                    <span class="stat-badge"><i class="icon">📜</i> Verifiable Certificate ID</span>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange">Apply for this Domain →</a>
+                    <a href="#verify-cert" class="btn-secondary-glass">Verify a Certificate</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. THE 4 PROGRESSION TRACKS -->
+    <section class="page-content tracks-section">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <h2 class="section-heading">Structured For Your <span class="text-gradient-orange">Skill Level.</span></h2>
+                <p class="content-paragraph">Every applicant is evaluated based on readiness and assigned to the right progression track, so you neither feel lost nor waste time on basics you already know.</p>
+            </div>
+            
+            <div class="tracks-grid">
+                <div class="track-card scroll-animate" data-track="01">
+                    <div class="track-card-inner">
+                        <div class="track-num">01</div>
+                        <div class="track-content">
+                            <div class="track-tag">4 Weeks • Foundation</div>
+                            <h3 class="track-title">Skill Development Track</h3>
+                            <p class="track-best"><strong>Best For:</strong> 2nd-year students & beginners.</p>
+                            <div class="track-focus-box">
+                                <span class="focus-label">Focus:</span>
+                                <p>Core domain fundamentals, tools/GitHub setup, guided practical sessions, and weekly hands-on assignments.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="track-card scroll-animate" data-track="02">
+                    <div class="track-card-inner">
+                        <div class="track-num">02</div>
+                        <div class="track-content">
+                            <div class="track-tag">6–8 Weeks • Standard</div>
+                            <h3 class="track-title">Project-Based Track</h3>
+                            <p class="track-best"><strong>Best For:</strong> 2nd & 3rd-year builders ready to ship.</p>
+                            <div class="track-focus-box">
+                                <span class="focus-label">Focus:</span>
+                                <p>Individual and team-based mini projects, mentor code/design reviews, and a deployed final capstone project.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="track-card scroll-animate" data-track="03">
+                    <div class="track-card-inner">
+                        <div class="track-num">03</div>
+                        <div class="track-content">
+                            <div class="track-tag">Merit-Based Selection</div>
+                            <h3 class="track-title">Industry Project Track</h3>
+                            <p class="track-best"><strong>Best For:</strong> High-performing fellows who prove execution.</p>
+                            <div class="track-focus-box">
+                                <span class="focus-label">Focus:</span>
+                                <p>Supervised exposure to real business problems and live client project workflows when suitable projects are available.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="track-card scroll-animate" data-track="04">
+                    <div class="track-card-inner">
+                        <div class="track-num">04</div>
+                        <div class="track-content">
+                            <div class="track-tag">12 Weeks • Deep Tech</div>
+                            <h3 class="track-title">Advanced Track</h3>
+                            <p class="track-best"><strong>Best For:</strong> 4th-year students & graduates.</p>
+                            <div class="track-focus-box">
+                                <span class="focus-label">Focus:</span>
+                                <p>Complex system architecture, deep technical reviews, portfolio defense, and final viva.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2.5 WHAT EVERY FELLOW RECEIVES -->
+    <section class="page-content deliverables-section">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <h2 class="section-heading">What Every Fellow <span class="text-gradient-orange">Receives.</span></h2>
+                <p class="content-paragraph">Standardized deliverables for every intern, regardless of the chosen domain.</p>
+            </div>
+            
+            <div class="deliverables-grid">
+                <div class="deliverable-card scroll-animate">
+                    <div class="deliverable-icon">📄</div>
+                    <h3 class="deliverable-title">Official Offer Letter</h3>
+                    <p class="deliverable-p">Domain-specific offer with duration and terms.</p>
+                </div>
+                <div class="deliverable-card scroll-animate">
+                    <div class="deliverable-icon">🎁</div>
+                    <h3 class="deliverable-title">Digital Welcome Kit</h3>
+                    <p class="deliverable-p">Student handbook, weekly calendar, and workflow guide.</p>
+                </div>
+                <div class="deliverable-card scroll-animate">
+                    <div class="deliverable-icon">🗺️</div>
+                    <h3 class="deliverable-title">Structured Roadmap</h3>
+                    <p class="deliverable-p">Week-by-week syllabus and curated resources.</p>
+                </div>
+                <div class="deliverable-card scroll-animate">
+                    <div class="deliverable-icon">🎙️</div>
+                    <h3 class="deliverable-title">Live Technical Sessions</h3>
+                    <p class="deliverable-p">Weekly mentor-led concepts and doubt clearing.</p>
+                </div>
+                <div class="deliverable-card scroll-animate">
+                    <div class="deliverable-icon">🛠️</div>
+                    <h3 class="deliverable-title">2 Mini Projects</h3>
+                    <p class="deliverable-p">Hands-on assignments to master core concepts.</p>
+                </div>
+                <div class="deliverable-card scroll-animate">
+                    <div class="deliverable-icon">🚀</div>
+                    <h3 class="deliverable-title">1 Final Capstone</h3>
+                    <p class="deliverable-p">Production-grade project for your portfolio.</p>
+                </div>
+                <div class="deliverable-card scroll-animate">
+                    <div class="deliverable-icon">🔍</div>
+                    <h3 class="deliverable-title">Work Reviews</h3>
+                    <p class="deliverable-p">Direct feedback on code, design, or analysis.</p>
+                </div>
+                <div class="deliverable-card scroll-animate">
+                    <div class="deliverable-icon">✨</div>
+                    <h3 class="deliverable-title">Portfolio Guidance</h3>
+                    <p class="deliverable-p">GitHub optimization and case-study presentation.</p>
+                </div>
+                <div class="deliverable-card scroll-animate">
+                    <div class="deliverable-icon">🎓</div>
+                    <h3 class="deliverable-title">Verified Credentials</h3>
+                    <p class="deliverable-p">Certificate with public ID and merit-based LOR.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ALL 21 DOMAINS CATALOGUE -->
+    <section class="page-content domains-section" id="domains">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <h2 class="section-heading">21 Industry Domains. <span class="text-gradient-orange">One Execution Standard.</span></h2>
+                <p class="content-paragraph">Choose your domain, master industry tools, and build a real capstone project for your portfolio.</p>
+            </div>
+
+            <div class="domain-filters scroll-animate">
+                <button class="filter-tab" data-category="all">All Domains</button>
+                <button class="filter-tab active" data-category="A">Software Development</button>
+                <button class="filter-tab" data-category="B">AI & Data</button>
+                <button class="filter-tab" data-category="C">Design & Digital</button>
+                <button class="filter-tab" data-category="D">Infra & Security</button>
+                <button class="filter-tab" data-category="E">Business & Core</button>
+            </div>
+
+            <div class="domains-grid" id="domain-catalog">
+                <!-- Category A: Software Development -->
+                <div class="domain-card scroll-animate" data-category="A" data-domain-id="full-stack">
+                    <h3 class="domain-title">Full Stack Web Development</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> React, Node.js, Express, MongoDB</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> Student & Course Management Portal</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+                <div class="domain-card scroll-animate" data-category="A" data-domain-id="python">
+                    <h3 class="domain-title">Python Development</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> Python, Flask/FastAPI, SQLite</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> Employee & Task Management API</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+                <div class="domain-card scroll-animate" data-category="A" data-domain-id="java">
+                    <h3 class="domain-title">Java Development</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> Java, Spring Boot, MySQL</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> Enterprise Payroll Management System</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+                <div class="domain-card scroll-animate" data-category="A" data-domain-id="android">
+                    <h3 class="domain-title">Android App Development</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> Kotlin, Android Studio, Room DB</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> Student Productivity & Habit Tracker</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+                <div class="domain-card scroll-animate" data-category="A" data-domain-id="cpp">
+                    <h3 class="domain-title">C & C++ Programming</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> C++17, STL, GCC</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> File-Backed Inventory Management Engine</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+
+                <!-- Category B: AI & Data -->
+                <div class="domain-card scroll-animate" data-category="B" data-domain-id="ai-ml" style="display:none">
+                    <h3 class="domain-title">AI & Machine Learning</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> Python, Scikit-Learn, Pandas</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> Customer Feedback Intelligence System</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+                <div class="domain-card scroll-animate" data-category="B" data-domain-id="data-science" style="display:none">
+                    <h3 class="domain-title">Data Analytics & Science</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> SQL, Python, Power BI, Excel</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> Executive Business Intelligence Dashboard</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+                <div class="domain-card scroll-animate" data-category="B" data-domain-id="gen-ai" style="display:none">
+                    <h3 class="domain-title">Generative AI & Automation</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> OpenAI API, LangChain, Vector DBs</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> Enterprise AI Knowledge Assistant</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+
+                <!-- Category C: Design & Digital -->
+                <div class="domain-card scroll-animate" data-category="C" data-domain-id="ui-ux" style="display:none">
+                    <h3 class="domain-title">UI/UX Design</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> Figma, FigJam, Prototyping</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> End-to-End Mobile App Case Study</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+                <div class="domain-card scroll-animate" data-category="C" data-domain-id="digital-marketing" style="display:none">
+                    <h3 class="domain-title">Digital Marketing</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> SEO, GA4, Meta Business Suite</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> Full-Funnel Growth Campaign Plan</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+                <div class="domain-card scroll-animate" data-category="C" data-domain-id="graphic-design" style="display:none">
+                    <h3 class="domain-title">Graphic Design & Branding</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> Figma, Photoshop, Illustrator</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> Startup Brand Identity Kit</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+
+                <!-- Category D: Infra & Security -->
+                <div class="domain-card scroll-animate" data-category="D" data-domain-id="devops" style="display:none">
+                    <h3 class="domain-title">Cloud Computing & DevOps</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> Docker, GitHub Actions, AWS</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> Automated CI/CD Pipeline System</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+                <div class="domain-card scroll-animate" data-category="D" data-domain-id="cybersecurity" style="display:none">
+                    <h3 class="domain-title">Cybersecurity</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> Kali Linux, Burp Suite, OWASP</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> Authorized Web App Security Audit</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+                <div class="domain-card scroll-animate" data-category="D" data-domain-id="qa" style="display:none">
+                    <h3 class="domain-title">Software Testing & QA</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> Selenium, Postman, Jira</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> End-to-End Automated Regression Suite</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+
+                <!-- Category E: Business & Core -->
+                <div class="domain-card scroll-animate" data-category="E" data-domain-id="business-analytics" style="display:none">
+                    <h3 class="domain-title">Business Analytics</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> Excel, SQL, Looker Studio</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> Executive Strategy & Decision Dashboard</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+                <div class="domain-card scroll-animate" data-category="E" data-domain-id="hrm" style="display:none">
+                    <h3 class="domain-title">Human Resource Management</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> ATS Templates, Google Workspace</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> End-to-End Recruitment Playbook</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+                <div class="domain-card scroll-animate" data-category="E" data-domain-id="finance" style="display:none">
+                    <h3 class="domain-title">Finance & Financial Analytics</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> Excel, Modeling Templates</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> 12-Month Startup Financial Model</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+                <div class="domain-card scroll-animate" data-category="E" data-domain-id="iot" style="display:none">
+                    <h3 class="domain-title">Embedded Systems & IoT</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> Embedded C, ESP32, Arduino</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> Smart Environment Monitoring System</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+                <div class="domain-card scroll-animate" data-category="E" data-domain-id="vlsi" style="display:none">
+                    <h3 class="domain-title">VLSI Design Fundamentals</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> Verilog HDL, EDA Playground</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> Synthesizable RTL FSM Controller</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+                <div class="domain-card scroll-animate" data-category="E" data-domain-id="autocad" style="display:none">
+                    <h3 class="domain-title">AutoCAD & Technical Design</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> AutoCAD, Drafting Standards</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> Industrial Mechanical Assembly Blueprint</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+                <div class="domain-card scroll-animate" data-category="E" data-domain-id="pm" style="display:none">
+                    <h3 class="domain-title">Product Management</h3>
+                    <p class="domain-stack"><strong>Tools:</strong> Notion, Jira, Figma</p>
+                    <p class="domain-projects"><strong>Capstone:</strong> Complete 0-to-1 Product Requirements Document</p>
+                    <div style="display:flex; gap:12px; margin-top: 24px;">
+                        <button class="btn-view-details" style="margin-top: 0; flex:1;">View Details</button>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="margin-top: 0; flex:1; text-align:center; padding: 12px 16px; font-size: 14px;">Apply Now →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. THE 8-WEEK EXECUTION ROADMAP -->
+    <section class="page-content roadmap-section" style="background: #000;">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <h2 class="section-heading">How Your 8-Week <span class="text-gradient-orange">Sprint Works.</span></h2>
+                <p class="content-paragraph">Available in 4, 6, 8, and 12-week durations. Our flagship 8-week schedule follows a clear weekly milestone structure:</p>
+            </div>
+
+            <div class="roadmap-timeline">
+                <div class="roadmap-step scroll-animate">
+                    <div class="step-meta">Week 1</div>
+                    <div class="step-content">
+                        <div class="step-icon">🧭</div>
+                        <h4>Orientation & Workflow Setup</h4>
+                        <p>Company orientation, rules, domain overview, tools setup, GitHub workflow, and initial skill check.</p>
+                        <span class="deliverable">Deliverable: Setup & Beginner Assignment</span>
+                    </div>
+                </div>
+                <div class="roadmap-step scroll-animate">
+                    <div class="step-meta">Week 2</div>
+                    <div class="step-content">
+                        <div class="step-icon">📚</div>
+                        <h4>Core Technical Learning</h4>
+                        <p>Foundational concepts, guided practical sessions, learning resources, and hands-on exercises.</p>
+                        <span class="deliverable">Deliverable: Technical Assignment 1</span>
+                    </div>
+                </div>
+                <div class="roadmap-step scroll-animate">
+                    <div class="step-meta">Week 3</div>
+                    <div class="step-content">
+                        <div class="step-icon">🛠️</div>
+                        <h4>Practical Implementation</h4>
+                        <p>Real-world use cases, problem solving, debugging, and initial mentor reviews.</p>
+                        <span class="deliverable">Deliverable: Mini Project 1</span>
+                    </div>
+                </div>
+                <div class="roadmap-step scroll-animate">
+                    <div class="step-meta">Week 4</div>
+                    <div class="step-content">
+                        <div class="step-icon">🏗️</div>
+                        <h4>Intermediate Development</h4>
+                        <p>APIs, databases, domain-specific tools, and team collaboration.</p>
+                        <span class="deliverable">Deliverable: Mini Project 2</span>
+                    </div>
+                </div>
+                <div class="roadmap-step scroll-animate">
+                    <div class="step-meta">Week 5</div>
+                    <div class="step-content">
+                        <div class="step-icon">📐</div>
+                        <h4>System Architecture & Planning</h4>
+                        <p>Advanced domain topics, project planning, and technical documentation.</p>
+                        <span class="deliverable">Deliverable: Final Project Proposal & Design</span>
+                    </div>
+                </div>
+                <div class="roadmap-step scroll-animate">
+                    <div class="step-meta">Week 6</div>
+                    <div class="step-content">
+                        <div class="step-icon">🚀</div>
+                        <h4>Capstone Development</h4>
+                        <p>Core project implementation with weekly mentor review and feedback.</p>
+                        <span class="deliverable">Deliverable: Working Project Prototype</span>
+                    </div>
+                </div>
+                <div class="roadmap-step scroll-animate">
+                    <div class="step-meta">Week 7</div>
+                    <div class="step-content">
+                        <div class="step-icon">🧪</div>
+                        <h4>Testing & Deployment</h4>
+                        <p>Bug fixing, quality checks, live deployment, and final documentation.</p>
+                        <span class="deliverable">Deliverable: Final Project Submission</span>
+                    </div>
+                </div>
+                <div class="roadmap-step scroll-animate">
+                    <div class="step-meta">Week 8</div>
+                    <div class="step-content">
+                        <div class="step-icon">🎓</div>
+                        <h4>Demo, Viva & Graduation</h4>
+                        <p>Live project demonstration, technical viva, portfolio review, and final evaluation.</p>
+                        <span class="deliverable">Deliverable: Verified Completion Certificate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. ELIGIBILITY & SELECTION -->
+    <section class="page-content selection-section" style="background: rgba(10,10,10,0.5);">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <h2 class="section-heading">Join the <span class="text-gradient-orange">Next Batch.</span></h2>
+                <p class="content-paragraph">We look for builders, not just resume holders. Here is how you can get in.</p>
+            </div>
+
+            <div class="selection-grid">
+                <!-- Who Can Apply -->
+                <div class="eligibility-container scroll-animate">
+                    <h3 class="selection-subheading">Who Can Apply</h3>
+                    <div class="eligibility-cards">
+                        <div class="eligibility-item">
+                            <div class="eligibility-icon">🌱</div>
+                            <div class="eligibility-info">
+                                <h4>2nd-Year Students</h4>
+                                <p>Foundation Track</p>
+                            </div>
+                        </div>
+                        <div class="eligibility-item">
+                            <div class="eligibility-info">
+                                <h4>3rd-Year Students</h4>
+                                <p>Intermediate / Project Track</p>
+                            </div>
+                        </div>
+                        <div class="eligibility-item">
+                            <div class="eligibility-info">
+                                <h4>4th-Year Students</h4>
+                                <p>Advanced / Industry Track</p>
+                            </div>
+                        </div>
+                        <div class="eligibility-item">
+                            <div class="eligibility-info">
+                                <h4>Graduates & Pros</h4>
+                                <p>B.Tech, BCA, MCA, MBA, etc.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="eligibility-footer">
+                        <p>* We prioritize learning readiness over branch labels.</p>
+                    </div>
+                </div>
+
+                <!-- 4-Step Selection -->
+                <div class="process-container scroll-animate">
+                    <h3 class="selection-subheading">4-Step Selection Process</h3>
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="step-number">01</div>
+                            <div class="step-detail">
+                                <h4>Submit Application</h4>
+                                <p>Complete our 60-second express form.</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">02</div>
+                            <div class="step-detail">
+                                <h4>Screening</h4>
+                                <p>Quick domain-specific assessment or task.</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">03</div>
+                            <div class="step-detail">
+                                <h4>Offer & Onboarding</h4>
+                                <p>Get your letter & enter the workspace.</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">04</div>
+                            <div class="step-detail">
+                                <h4>Build & Graduate</h4>
+                                <p>Demo your project & unlock credentials.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. SAMPLE CREDENTIALS SECTION -->
+    <section class="page-content credentials-section" id="samples" style="background: rgba(10,10,10,0.5);">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <h2 class="section-heading">Industry-Standard <span class="text-gradient-orange">Verified Credentials.</span></h2>
+                <p class="content-paragraph">Every BuildFellows graduate receives digitally verifiable documents that prove their skills to global recruiters and top-tier startups.</p>
+            </div>
+
+            <div class="credentials-grid">
+                <!-- Offer Letter -->
+                <div class="credential-card scroll-animate">
+                    <div class="cred-card-num">01</div>
+                    <span class="credential-tag-pill">OFFICIAL • BATCH 2026-27</span>
+                    <h4>Internship Offer <br>Appointment.</h4>
+                    <div class="credential-img-preview">
+                        <img src="sample-offer-letter.jpg" alt="Sample BuildFellows Offer Letter" class="credential-img">
+                    </div>
+                    <span class="credential-focus-label">FOCUS:</span>
+                    <p>Formal appointment letter detailing your assigned engineering domain, track, and responsibilities.</p>
+                </div>
+
+                <!-- Certificate -->
+                <div class="credential-card scroll-animate">
+                    <div class="cred-card-num">02</div>
+                    <span class="credential-tag-pill">VERIFIED • UNIQUE ID</span>
+                    <h4>Industry Verified <br>Certificate.</h4>
+                    <div class="credential-img-preview">
+                        <img src="sample-certificate.jpg" alt="Sample BuildFellows Completion Certificate" class="credential-img">
+                    </div>
+                    <span class="credential-focus-label">FOCUS:</span>
+                    <p>Unique ID backed verified proof of work with project GitHub references and mentor evaluations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. LIVE CERTIFICATE VERIFICATION BOX -->
+    <section class="page-content verification-section" id="verify-cert" style="background: #000;">
+        <div class="container">
+            <div class="waitlist-card scroll-animate" style="max-width: 600px; margin: 0 auto; text-align: center;">
+                <h3 class="pillar-h" style="margin-bottom: 8px;">Verify a BuildFellows Certificate</h3>
+                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 24px;">Enter any BuildFellows Certificate ID to verify authenticity, student details, domain, duration, and completed capstone project.</p>
+                <div class="form-group" style="flex-direction: row; gap: 12px;">
+                    <input type="text" class="form-input" placeholder="e.g., FDX-BF-2026-0104" style="flex: 1;">
+                    <button class="btn-primary-orange" style="padding: 12px 24px; font-size: 14px;">Verify Now</button>
+                </div>
+                <p style="margin-top: 16px; font-size: 12px; color: var(--text-muted);">Try <span style="color: #f97316; font-family: monospace;">FDX-DEMO-2026</span> to see a sample verified credential.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. INTERNSHIP FAQs -->
+    <section class="page-content faq-section">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <h2 class="section-heading">Internship FAQs</h2>
+            </div>
+            <div class="faq-split scroll-animate" style="grid-template-columns: 1fr;">
+                <div class="faq-item"><p class="faq-q">Is this a certificate-only program or do we actually build projects?</p><p class="faq-a">BuildFellows is strictly execution-first. Certificates are issued only after you complete your assignments, build your capstone project, and clear the final project demo and viva.</p></div>
+                <div class="faq-item"><p class="faq-q">I am a beginner in my 2nd year. Can I still apply?</p><p class="faq-a">Yes. Our 4-week Foundation Track and structured weekly sessions are specifically built to take beginners from setup and fundamentals to working projects.</p></div>
+                <div class="faq-item"><p class="faq-q">Can I apply if my college branch is non-CS/IT?</p><p class="faq-a">Yes. We evaluate applicants based on skill interest and learning commitment, not just degree branches. We also offer dedicated tracks in Business Analytics, Finance, HR, Design, AutoCAD, Embedded/IoT, and VLSI.</p></div>
+                <div class="faq-item"><p class="faq-q">Will I get a Letter of Recommendation (LOR)?</p><p class="faq-a">LORs are not given automatically to everyone. They are awarded strictly on merit to fellows who demonstrate high ownership, clean code/work quality, and strong final evaluation scores.</p></div>
+                <div class="faq-item"><p class="faq-q">Can I showcase my BuildFellows projects on my resume and GitHub?</p><p class="faq-a">Yes. You retain full credit and portfolio rights for your learning and capstone projects.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. TRANSPARENCY & DISCLOSURE -->
+    <section class="page-content">
+        <div class="container">
+            <div class="bottom-line-box">
+                <p style="font-size: 12px; color: var(--text-muted); line-height: 1.6;">
+                    <strong>Important Disclosure:</strong> FOVNDX Technologies is an independent private technology organization. Participation in BuildFellows and company-issued completion certificates represent verified practical training, mentorship, and project execution. Unless explicitly stated under a formal written MoU with your institution, these certificates should not be interpreted as government, AICTE, or university accreditation.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. CONTACT SECTION -->
+    <section class="page-content contact-section" id="contact" style="background: rgba(10,10,10,0.3); border-top: 1px solid rgba(148,163,184,0.1);">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <h2 class="section-heading">Get in Touch — <span class="text-gradient-orange">BuildFellows Internship Desk</span></h2>
+                <p class="content-paragraph">Have questions about our 21 internship domains, project structure, or application process? Reach out directly to our program team:</p>
+            </div>
+            
+            <div class="contact-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; margin-top: 48px;">
+                <div class="contact-card scroll-animate" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(148,163,184,0.1); padding: 32px; border-radius: 20px;">
+                    <h3 class="pillar-h" style="margin-bottom: 16px;">Official Email</h3>
+                    <p style="margin-bottom: 24px; color: var(--text-muted);">For internship queries, domain guidance, or credential support.</p>
+                    <a href="mailto:buildfellows.official@gmail.com" class="btn-primary-orange" style="display: inline-block; text-decoration: none; padding: 12px 24px; font-size: 14px;">buildfellows.official@gmail.com</a>
+                </div>
+                
+                <div class="contact-card scroll-animate" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(148,163,184,0.1); padding: 32px; border-radius: 20px;">
+                    <h3 class="pillar-h" style="margin-bottom: 16px;">Phone / WhatsApp</h3>
+                    <p style="margin-bottom: 24px; color: var(--text-muted);">Instant support for application follow-ups and urgent queries.</p>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <a href="tel:+918010781230" class="btn-primary-orange" style="display: inline-block; text-decoration: none; padding: 12px 24px; font-size: 14px; background: transparent; border: 1px solid #f97316;">Call +91 8010781230</a>
+                        <a href="https://wa.me/918010781230" target="_blank" class="btn-primary-orange" style="display: inline-block; text-decoration: none; padding: 12px 24px; font-size: 14px; background: #25D366; border: none; color: white;">WhatsApp Us</a>
+                    </div>
+                </div>
+
+                <div class="contact-card scroll-animate" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(148,163,184,0.1); padding: 32px; border-radius: 20px;">
+                    <h3 class="pillar-h" style="margin-bottom: 16px;">Response Time</h3>
+                    <p style="color: var(--text-muted); line-height: 1.8;">
+                        <strong>Within 24 hours</strong><br>
+                        Mon – Sat, 10:00 AM – 7:00 PM IST
+                    </p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 48px; padding: 24px; background: rgba(249, 115, 22, 0.05); border-radius: 12px; border: 1px dashed rgba(249, 115, 22, 0.2);">
+                <p style="font-size: 14px; color: var(--text-secondary);"><strong>Note:</strong> For internship queries, domain guidance, or credential support, reach out to us at <a href="mailto:buildfellows.official@gmail.com" style="color: #f97316; text-decoration: none;">buildfellows.official@gmail.com</a> or WhatsApp/Call <a href="tel:+918010781230" style="color: #f97316; text-decoration: none;">+91 8010781230</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-contact" style="text-align: center; margin-bottom: 24px;">
+                    <p style="font-size: 14px; color: var(--text-muted);">Internship Support: <a href="mailto:buildfellows.official@gmail.com" style="color: #f97316; text-decoration: none;">buildfellows.official@gmail.com</a> | <a href="https://wa.me/918010781230" target="_blank" style="color: #f97316; text-decoration: none;">WhatsApp +91 8010781230</a></p>
+                </div>
+                <div class="footer-copyright">
+                    <p>© 2026 fovndX × BuildFellows. Engineered for the bold.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Domain Detail Modal -->
+    <div id="domain-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body">
+                <!-- Data will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FovndX | India's First Automated Startup Operating System</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="msapplication-TileColor" content="#000000">
+    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+    <meta name="theme-color" content="#000000">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <svg style="position: absolute; width: 0; height: 0;">
+        <defs>
+            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22c55e"/>
+                <stop offset="100%" stop-color="#0ea5e9"/>
+            </linearGradient>
+        </defs>
+    </svg>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <a href="index.html" class="small-back-btn" title="Back to Gateway">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                    </a>
+                    <div class="logo">
+                        <a href="index.html"><img src="fovndx-logo.png" alt="FovndX Logo" class="logo-img"></a>
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <div class="nav-dropdown">
+                        <button class="nav-dropdown-btn">About <span class="dropdown-arrow">▼</span></button>
+                        <div class="nav-dropdown-menu">
+                            <a href="what-happens.html" class="nav-dropdown-item">What Happens at fovndX?</a>
+                            <a href="build-fellows.html" class="nav-dropdown-item">BuildFellows</a>
+                            <a href="interview-guide.html" class="nav-dropdown-item">Interview Guide</a>
+                            <a href="faq.html" class="nav-dropdown-item">FAQ</a>
+                        </div>
+                    </div>
+                    <a href="#manifesto" class="nav-link">Manifesto</a>
+                </div>
+                <div class="nav-buttons">
+                    <a href="build-fellows.html" class="btn-secondary">Join BuildFellows</a>
+                    <button class="btn-waitlist">Apply for Waitlist</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-blobs">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+            <div class="blob blob-4"></div>
+        </div>
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <div class="tech-grid">
+            <div class="grid-container"></div>
+        </div>
+        <div class="faded-bg-text">
+            <div class="bg-line line-1">Built for the 1%&nbsp;&nbsp;&nbsp;Built for the 1%</div>
+            <div class="bg-line line-2">Who Build the 100%.&nbsp;&nbsp;&nbsp;Who Build the 100%.</div>
+        </div>
+        <div class="container">
+            <div class="hero-layout">
+                <!-- Left Content -->
+                <div class="hero-left">
+                    <div class="hero-label">
+                        <span class="hero-pill">COMING SOON • INDIA'S FIRST STARTUP OPERATING SYSTEM</span>
+                    </div>
+                    <h1 class="hero-main-heading">
+                        The world rewards the<br><span style="display: inline-block; width: 180px; vertical-align: baseline; text-align: left;"><span id="roleSwitcher" style="color: #3b82f6; font-weight: 800; display: inline; white-space: nowrap; transition: color 0.3s ease, text-shadow 0.3s ease; text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);">builders</span></span><br>who **prove** their work.
+                        <br>
+                        <span style="color: #ffffff;">fovndX</span> The world's first <span style="color: #00c97a;">verified</span> record of execution.
+                    </h1>
+                    <p class="hero-description">
+                        fovndX replaces resumes with proof of work. Document your builds. Demonstrate execution.
+                        Connect with opportunities who need exactly what you've built.
+                    </p>
+                    <div class="hero-features">
+                        <div class="hero-feature">
+                            <span class="checkmark">✓</span>
+                            <span>"Your work, finally visible. Every build. Every milestone. Every proof — in real time."</span>
+                        </div>
+                        <div class="hero-feature">
+                            <span class="checkmark">✓</span>
+                            <span>"The right people find you. Not because you pitched — because you proved."</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Waitlist Box -->
+                <div class="hero-right">
+                    <div class="waitlist-card">
+                        <div class="waitlist-header">
+                            <div class="waitlist-title">
+                                <img src="WhatsApp_Image_2026-06-04_at_2.33.19_PM-removebg-preview.png" alt="fovndX Logo" class="waitlist-logo">
+                                <span>WAITLIST_REGISTRATION</span>
+                            </div>
+                            <span class="status-badge">• ACTIVE</span>
+                        </div>
+                        
+                        <!-- Role Tabs -->
+                        <div class="role-tabs">
+                            <button class="role-tab" data-role="founder">FOUNDER</button>
+                            <button class="role-tab active" data-role="builder">BUILDER</button>
+                            <button class="role-tab" data-role="mentor">MENTOR</button>
+                        </div>
+                        
+                        <!-- Form Fields -->
+                        <form class="waitlist-form">
+                            <div class="form-group">
+                                <label class="form-label">FULL NAME</label>
+                                <input type="text" class="form-input" placeholder="e.g., Hero Codes">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">EMAIL ADDRESS</label>
+                                <input type="email" class="form-input" placeholder="e.g., hero@gmail.com">
+                            </div>
+                            <button type="submit" class="submit-btn">
+                                JOIN THE WAITLIST
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                </svg>
+                            </button>
+                        </form>
+                        
+                        <div class="waitlist-footer">
+                            <span class="waitlist-count"><span id="waitlistCounter">368</span>+</span>
+                            <span class="waitlist-text">startups and builders joined</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- For All Section -->
+    <section id="for-all" class="for-all-section scroll-animate">
+        <div class="container">
+            <style>
+                :root {
+                    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif;
+                    --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+                    --font-serif: 'Georgia', serif;
+                    --color-background-primary: #000000;
+                    --color-background-secondary: #050505;
+                    --color-border-primary: rgba(148, 163, 184, 0.2);
+                    --color-border-secondary: rgba(148, 163, 184, 0.1);
+                    --color-border-tertiary: rgba(148, 163, 184, 0.08);
+                    --color-text-primary: #f9fafb;
+                    --color-text-secondary: #9ca3af;
+                    --color-text-tertiary: #6b7280;
+                    --color-text-success: #00c97a;
+                    --border-radius-md: 8px;
+                    --border-radius-lg: 16px;
+                }
+                *{box-sizing:border-box;margin:0;padding:0}
+                .for-all-section {
+                    background: #000000 !important;
+                }
+                .wrap{padding:1.5rem 0;font-family:var(--font-sans)}
+                
+                /* HEADER */
+                .sec-eye{font-family:var(--font-mono);font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-success);margin-bottom:.6rem}
+                .sec-h{font-size:42px;font-weight:700;color:var(--color-text-primary);line-height:1.15;margin-bottom:.35rem}
+                .sec-h em{font-style:italic;color:var(--color-text-secondary);font-weight:300}
+                .sec-h .prove-it{color:#dc2626}
+                .sec-h .belong{color:#00c97a}
+                .sec-sub{font-size:13px;color:var(--color-text-tertiary);margin-bottom:1.5rem;font-family:var(--font-mono)}
+                
+                /* TABS */
+                .tabs{display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap}
+                .tab{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.06em;padding:.4rem .9rem;border:.5px solid var(--color-border-secondary);border-radius:2px;background:transparent;color:var(--color-text-tertiary);cursor:pointer;transition:all .15s}
+                .tab:hover{color:var(--color-text-primary);border-color:var(--color-border-primary)}
+                .tab.on{background:var(--color-background-primary);border-color:var(--color-text-success);color:var(--color-text-success)}
+                
+                /* MAIN GRID */
+                .main-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+                
+                /* LEFT */
+                .left{}
+                .role-eye{font-family:var(--font-mono);font-size:10px;color:var(--color-text-tertiary);letter-spacing:.08em;margin-bottom:.75rem}
+                .role-title{font-size:20px;font-weight:500;color:var(--color-text-primary);line-height:1.2;margin-bottom:.35rem}
+                .role-title em{font-style:italic;font-weight:300;color:var(--color-text-secondary)}
+                .role-desc{font-family:var(--font-mono);font-size:11px;color:var(--color-text-tertiary);margin-bottom:1.25rem;letter-spacing:.02em}
+                
+                /* FEATURE LIST */
+                .feat-list{display:flex;flex-direction:column;gap:0;margin-bottom:1.25rem;border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);overflow:hidden}
+                
+                .feat-row{display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;border-bottom:.5px solid var(--color-border-tertiary);transition:background .15s;position:relative}
+                .feat-row:last-child{border-bottom:none}
+                .feat-row.visible:hover{background:var(--color-background-secondary)}
+                .feat-row.locked{cursor:pointer}
+                .feat-row.locked:hover{background:var(--color-background-secondary)}
+                
+                .feat-num{font-family:var(--font-mono);font-size:10px;color:var(--color-text-success);font-weight:600;width:20px;flex-shrink:0}
+                .feat-num.lk{color:var(--color-text-tertiary)}
+                
+                .feat-name{font-size:12px;font-weight:500;color:var(--color-text-primary);flex:1}
+                .feat-check{font-size:11px;color:var(--color-text-success)}
+                
+                /* LOCKED ROW */
+                .lock-icon{font-size:11px;color:var(--color-text-tertiary);flex-shrink:0}
+                .redacted{font-family:var(--font-mono);font-size:11px;color:var(--color-text-tertiary);flex:1;letter-spacing:.08em;user-select:none;transition:all .2s}
+                .feat-row.locked:hover .redacted{color:var(--color-text-secondary);letter-spacing:.02em}
+                
+                /* TOOLTIP */
+                .lock-tooltip{position:absolute;right:1rem;top:50%;transform:translateY(-50%);font-family:var(--font-mono);font-size:10px;color:var(--color-text-success);background:var(--color-background-secondary);border:.5px solid var(--color-border-secondary);padding:.2rem .6rem;border-radius:2px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+                .feat-row.locked:hover .lock-tooltip{opacity:1}
+                
+                /* CTA */
+                .role-cta{width:100%;font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.05em;padding:.7rem 1rem;border:.5px solid var(--color-border-primary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem}
+                .role-cta:hover{border-color:var(--color-text-success);color:var(--color-text-success)}
+                .cta-note{font-family:var(--font-mono);font-size:9px;color:var(--color-text-tertiary);letter-spacing:.06em;text-align:center}
+                
+                /* TERMINAL */
+                .terminal{background:var(--color-background-primary);border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden}
+                .t-bar{display:flex;align-items:center;justify-content:space-between;padding:.5rem .85rem;border-bottom:.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+                .t-dots{display:flex;gap:4px}
+                .td{width:8px;height:8px;border-radius:50%}
+                .dr{background:#ff5f57}.dy{background:#febc2e}.dg{background:#28c840}
+                .t-name{font-family:var(--font-mono);font-size:9px;color:var(--color-text-tertiary);letter-spacing:.06em}
+                .t-body{padding:1rem;font-family:var(--font-mono);font-size:11px;line-height:1.9;min-height:200px}
+                .tl{display:block;opacity:0;transform:translateY(3px);transition:opacity .25s ease,transform .25s ease;color:var(--color-text-secondary)}
+                .tl.s{opacity:1;transform:none}
+                .tl.cmd{color:var(--color-text-primary)}
+                .tl.grn{color:var(--color-text-success);font-weight:500}
+                .tl.dim{color:var(--color-text-tertiary)}
+                .tl.val{color:var(--color-text-primary)}
+                .tl.red{color:var(--color-text-tertiary);letter-spacing:.08em}
+                .t-foot{padding:.5rem .85rem;border-top:.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);font-family:var(--font-mono);font-size:9px;color:var(--color-text-tertiary);display:flex;align-items:center;gap:.4rem;letter-spacing:.05em}
+                .t-dot-live{width:5px;height:5px;border-radius:50%;background:var(--color-text-success);animation:bl 1.5s infinite;flex-shrink:0}
+                @keyframes bl{0%,100%{opacity:1}50%{opacity:.2}}
+                
+                @media(max-width:580px){.main-grid{grid-template-columns:1fr}}
+            </style>
+            
+            <div class="wrap">
+                <div class="sec-eye">// fovndX is for all</div>
+                <div class="sec-h">If you <span class="prove-it">prove</span> it,<br><em>you <span class="belong">belong</span> here.</em></div>
+                <div class="sec-sub">Pitch decks are noise. fovndX reads signal.</div>
+            
+                <div class="tabs">
+                    <button class="tab on" onclick="sw('founder',this)">FOR FOUNDERS</button>
+                    <button class="tab" onclick="sw('investor',this)">FOR INVESTORS</button>
+                    <button class="tab" onclick="sw('builder',this)">FOR BUILDERS</button>
+                    <button class="tab" onclick="sw('mentor',this)">FOR MENTORS</button>
+                </div>
+            
+                <div class="main-grid">
+                    <div class="left" id="leftCol"></div>
+                    <div class="terminal">
+                        <div class="t-bar">
+                            <div class="t-dots"><div class="td dr"></div><div class="td dy"></div><div class="td dg"></div></div>
+                            <div class="t-name" id="tName">FOVNDX ~ EXECUTION-GRAPH-LIVE</div>
+                            <div></div>
+                        </div>
+                        <div class="t-body" id="tBody"></div>
+                        <div class="t-foot"><div class="t-dot-live"></div><span id="tFoot">MONITORING ACTIVE · ACCESS PARTIAL</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <script>
+                const data = {
+                    founder: {
+                        eye: '// 01',
+                        title: 'Build it.<br><em>The funding follows.</em>',
+                        desc: 'Your work becomes your pitch. Automatically.',
+                        features: [
+                            { n:'01', name:'Verified Profiles', locked:false, check:'✓' },
+                            { n:'02', name:'Startup Discovery', locked:false, check:'✓' },
+                            { n:'03', name:'Mentor Connect',    locked:false, check:'✓' },
+                            { n:'04', locked:true,  hint:'"Replaces your pitch deck."' },
+                            { n:'05', locked:true,  hint:'"Your execution, scored."'  },
+                        ],
+                        cta: '[CLAIM FOUNDER SPOT] →',
+                        note: 'FREE TO JOIN · FOUNDING SPOTS LIMITED',
+                        tName: 'FOVNDX ~ EXECUTION-GRAPH-LIVE',
+                        tFoot: 'MONITORING ACTIVE · FULL ACCESS: JOIN REQUIRED',
+                        lines: [
+                            { c:'cmd', t:'$ fovndx init --startup "████████████"' },
+                            { c:'dim', t:'' },
+                            { c:'red', t:'[GRAPH] ████████████████████  · ANCHORED' },
+                            { c:'red', t:'[GRAPH] ████████████████████  · VERIFIED' },
+                            { c:'red', t:'[GRAPH] REVENUE ██████████    · DETECTED' },
+                            { c:'dim', t:'' },
+                            { c:'grn', t:'✓ GRIT SCORE: ██.  INVESTOR FEED: ACTIVE.' },
+                        ]
+                    },
+                    investor: {
+                        eye: '// 02',
+                        title: 'See what<br><em>others can\'t.</em>',
+                        desc: 'Signal, not noise.',
+                        features: [
+                            { n:'01', name:'Startup Discovery',       locked:false, check:'✓' },
+                            { n:'02', name:'Verified Founder Profiles',locked:false, check:'✓' },
+                            { n:'03', name:'Mentor Network Access',   locked:false, check:'✓' },
+                            { n:'04', locked:true, hint:'"Filter by execution score."' },
+                            { n:'05', locked:true, hint:'"Due diligence in minutes."'  },
+                        ],
+                        cta: '[ACCESS DEAL FLOW] →',
+                        note: 'VERIFIED INVESTORS ONLY · KYC REQUIRED',
+                        tName: 'FOVNDX ~ DEAL-FILTER-ENGINE',
+                        tFoot: 'DEAL FLOW LIVE · DETAILS: NDA REQUIRED',
+                        lines: [
+                            { c:'cmd', t:'$ fovndx filter --grit-min 80' },
+                            { c:'dim', t:'' },
+                            { c:'red', t:'[MATCH] ████████████  · Grit ██' },
+                            { c:'red', t:'[MATCH] ████████████  · Grit ██' },
+                            { c:'red', t:'[MATCH] ████████████  · Grit ██' },
+                            { c:'dim', t:'' },
+                            { c:'grn', t:'✓ 3 VERIFIED.  DETAILS: NDA REQUIRED.' },
+                        ]
+                    },
+                    builder: {
+                        eye: '// 03',
+                        title: 'Your commits<br><em>speak louder.</em>',
+                        desc: 'No resume needed.',
+                        features: [
+                            { n:'01', name:'Gig Marketplace',  locked:false, check:'✓' },
+                            { n:'02', name:'Verified Profile', locked:false, check:'✓' },
+                            { n:'03', name:'Community Feed',   locked:false, check:'✓' },
+                            { n:'04', locked:true, hint:'"Proof parsed from GitHub."'    },
+                            { n:'05', locked:true, hint:'"One URL. Forever portable."'   },
+                        ],
+                        cta: '[CLAIM BUILDER SPOT] →',
+                        note: 'FREE TO JOIN · GRIT SCORE STARTS ON SIGNUP',
+                        tName: 'FOVNDX ~ PROOF-OF-WORK-PARSER',
+                        tFoot: 'PARSING ACTIVE · FULL PROFILE: JOIN REQUIRED',
+                        lines: [
+                            { c:'cmd', t:'$ fovndx parse --github @████████' },
+                            { c:'dim', t:'' },
+                            { c:'red', t:'STREAK      →  ██ days continuous' },
+                            { c:'red', t:'REPOS       →  ██ verified'        },
+                            { c:'red', t:'GRIT SCORE  →  ██ → ██ ↑'         },
+                            { c:'dim', t:'' },
+                            { c:'grn', t:'✓ PROOF PARSED.  ACCESS: JOIN TO UNLOCK.' },
+                        ]
+                    },
+                    mentor: {
+                        eye: '// 04',
+                        title: 'Your legacy,<br><em>on record.</em>',
+                        desc: 'Impact that compounds.',
+                        features: [
+                            { n:'01', name:'Mentor Connect',    locked:false, check:'✓' },
+                            { n:'02', name:'Founder Discovery', locked:false, check:'✓' },
+                            { n:'03', name:'Community Access',  locked:false, check:'✓' },
+                            { n:'04', locked:true, hint:'"Your impact, quantified."'    },
+                            { n:'05', locked:true, hint:'"Equity. Automatically."'      },
+                        ],
+                        cta: '[CLAIM MENTOR SPOT] →',
+                        note: 'VERIFIED MENTORS ONLY · APPLICATION REQUIRED',
+                        tName: 'FOVNDX ~ AUTHORITY-SCORE-ENGINE',
+                        tFoot: 'LEGACY TRACKING · FULL DATA: JOIN REQUIRED',
+                        lines: [
+                            { c:'cmd', t:'$ fovndx mentor --scan @████████' },
+                            { c:'dim', t:'' },
+                            { c:'red', t:'STARTUPS HELPED   →  ██ verified'  },
+                            { c:'red', t:'EQUITY HELD       →  ██ companies' },
+                            { c:'red', t:'AUTHORITY SCORE   →  ██ / 100'     },
+                            { c:'dim', t:'' },
+                            { c:'grn', t:'✓ LEGACY QUANTIFIED.  JOIN TO UNLOCK.' },
+                        ]
+                    }
+                };
+                
+                function buildLeft(r) {
+                    const d = data[r];
+                    const feats = d.features.map((f,i) => {
+                        if (!f.locked) return `
+                            <div class="feat-row visible">
+                                <span class="feat-num">${f.n}</span>
+                                <span class="feat-name">${f.name}</span>
+                                <span class="feat-check">${f.check}</span>
+                            </div>`;
+                        return `
+                            <div class="feat-row locked">
+                                <span class="feat-num lk">${f.n}</span>
+                                <span class="lock-icon">🔒</span>
+                                <span class="redacted">██████████████████</span>
+                                <span class="lock-tooltip">${f.hint}</span>
+                            </div>`;
+                    }).join('');
+                
+                    return `
+                        <div class="role-eye">${d.eye}</div>
+                        <div class="role-title" style="font-size:20px;font-weight:500;color:var(--color-text-primary);line-height:1.2;margin-bottom:.35rem">${d.title}</div>
+                        <div class="role-desc">${d.desc}</div>
+                        <div class="feat-list">${feats}</div>
+                        <button class="role-cta"><span>${d.cta}</span></button>
+                        <div class="cta-note">${d.note}</div>
+                    `;
+                }
+                
+                function buildTerminal(r) {
+                    const d = data[r];
+                    document.getElementById('tName').textContent = d.tName;
+                    document.getElementById('tFoot').textContent = d.tFoot;
+                    const body = document.getElementById('tBody');
+                    body.innerHTML = d.lines.map((l,i) => 
+                        `<span class="tl ${l.c}" id="tl${i}">${l.t || '&nbsp;'}</span>`
+                    ).join('');
+                    d.lines.forEach((_,i) => {
+                        setTimeout(() => {
+                            const el = document.getElementById('tl'+i);
+                            if (el) el.classList.add('s');
+                        }, i * 110);
+                    });
+                }
+                
+                function sw(r, btn) {
+                    document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+                    btn.classList.add('on');
+                    document.getElementById('leftCol').innerHTML = buildLeft(r);
+                    buildTerminal(r);
+                }
+                
+                document.getElementById('leftCol').innerHTML = buildLeft('founder');
+                buildTerminal('founder');
+            </script>
+        </div>
+    </section>
+
+    <!-- Core Idea & Exclusive Features -->
+    <section id="manifesto" class="infrastructure-shift scroll-animate">
+        <div class="container">
+            <style>
+                :root {
+                    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif;
+                    --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+                    --color-background-primary: #000000;
+                    --color-background-secondary: #050505;
+                    --color-border-primary: rgba(148, 163, 184, 0.2);
+                    --color-border-secondary: rgba(148, 163, 184, 0.1);
+                    --color-text-primary: #f9fafb;
+                    --color-text-secondary: #9ca3af;
+                    --color-text-tertiary: #6b7280;
+                    --color-text-success: #00c97a;
+                    --border-radius-md: 8px;
+                    --border-radius-lg: 16px;
+                }
+                .infrastructure-shift {
+                    background: #000000 !important;
+                }
+                .terminal-wrap {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 2rem;
+                    align-items: start;
+                }
+                .terminal-box {
+                    background: var(--color-background-primary);
+                    border: .5px solid var(--color-border-secondary);
+                    border-radius: var(--border-radius-lg);
+                    overflow: hidden;
+                }
+                .t-bar {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding: .55rem 1rem;
+                    border-bottom: .5px solid var(--color-border-tertiary);
+                    background: var(--color-background-secondary);
+                }
+                .t-dots {
+                    display: flex;
+                    gap: 5px;
+                }
+                .t-dot {
+                    width: 9px;
+                    height: 9px;
+                    border-radius: 50%;
+                }
+                .d-r { background: #ff5f57; }
+                .d-y { background: #febc2e; }
+                .d-g { background: #28c840; }
+                .t-title {
+                    font-family: var(--font-mono);
+                    font-size: 10px;
+                    color: var(--color-text-tertiary);
+                    letter-spacing: .06em;
+                }
+                .t-body {
+                    padding: 1rem;
+                    font-family: var(--font-mono);
+                    font-size: 11px;
+                    line-height: 1.8;
+                    min-height: 350px;
+                    position: relative;
+                }
+                .t-line {
+                    color: var(--color-text-secondary);
+                    display: block;
+                    opacity: 0;
+                    transform: translateY(4px);
+                    transition: opacity .25s ease, transform .25s ease;
+                }
+                .t-line.show {
+                    opacity: 1;
+                    transform: none;
+                }
+                .t-cmd {
+                    color: var(--color-text-primary);
+                }
+                .t-green {
+                    color: var(--color-text-success);
+                    font-weight: 500;
+                }
+                .t-muted {
+                    color: var(--color-text-tertiary);
+                }
+                .t-label {
+                    color: var(--color-text-secondary);
+                }
+                .t-val {
+                    color: var(--color-text-primary);
+                }
+                .t-check {
+                    color: var(--color-text-success);
+                }
+                .t-footer {
+                    padding: .55rem 1rem;
+                    border-top: .5px solid var(--color-border-tertiary);
+                    background: var(--color-background-secondary);
+                    font-family: var(--font-mono);
+                    font-size: 10px;
+                    color: var(--color-text-tertiary);
+                    display: flex;
+                    align-items: center;
+                    gap: .5rem;
+                }
+                .status-dot {
+                    width: 5px;
+                    height: 5px;
+                    border-radius: 50%;
+                    background: var(--color-text-success);
+                    animation: blink 1.5s infinite;
+                }
+                @keyframes blink {
+                    0%, 100% { opacity: 1; }
+                    50% { opacity: .3; }
+                }
+                .manifesto-text {
+                    font-family: var(--font-sans);
+                }
+                .manifesto-label {
+                    font-size: 24px;
+                    font-weight: 700;
+                    color: var(--color-text-success);
+                    letter-spacing: .1em;
+                    text-transform: uppercase;
+                    margin-bottom: .5rem;
+                    font-family: var(--font-mono);
+                }
+                .manifesto-heading {
+                    font-size: 32px;
+                    font-weight: 800;
+                    color: var(--color-text-primary);
+                    margin-bottom: 1.5rem;
+                    line-height: 1.2;
+                }
+                .manifesto-subheading {
+                    font-size: 12px;
+                    color: var(--color-text-secondary);
+                    margin-bottom: 1rem;
+                    font-family: var(--font-mono);
+                    letter-spacing: 0.02em;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                }
+                .subheading-logo {
+                    height: 20px;
+                    width: auto;
+                    display: inline-block;
+                }
+                .manifesto-tagline {
+                    font-size: 18px;
+                    font-weight: 600;
+                    color: var(--color-text-primary);
+                    margin-bottom: 1.5rem;
+                    line-height: 1.3;
+                }
+                .manifesto-body {
+                    color: var(--color-text-secondary);
+                    font-size: 15px;
+                    line-height: 1.8;
+                    margin-bottom: 1.5rem;
+                }
+                .manifesto-body p {
+                    margin-bottom: 1rem;
+                }
+                .manifesto-body strong {
+                    color: var(--color-text-primary);
+                }
+                .feature-list {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 1rem;
+                }
+                .feature-item {
+                    padding: 1rem;
+                    border: 1px solid var(--color-border-secondary);
+                    border-radius: var(--border-radius-md);
+                    background: var(--color-background-secondary);
+                }
+                .feature-title {
+                    font-size: 16px;
+                    font-weight: 700;
+                    color: var(--color-text-success);
+                    margin-bottom: 0.5rem;
+                    font-family: var(--font-mono);
+                }
+                .feature-desc {
+                    font-size: 14px;
+                    color: var(--color-text-secondary);
+                }
+                @media (max-width: 900px) {
+                    .terminal-wrap {
+                        grid-template-columns: 1fr;
+                    }
+                    .manifesto-heading {
+                        font-size: 24px;
+                    }
+                }
+            </style>
+            
+            <div class="terminal-wrap">
+                <div class="manifesto-text">
+                    <div class="manifesto-label">// CORE IDEA</div>
+                    <div class="manifesto-heading">Replace Resumes with Proof of Execution</div>
+                    <div class="manifesto-subheading"><img src="fovndx-logo.png" alt="fovndX Logo" class="subheading-logo"> The world's first verified record of execution.</div>
+                    <div class="manifesto-tagline">Build your reputation with what you ship, not what you say.</div>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-title">[01] Activity Feed</div>
+                            <div class="feature-desc">What you shipped, when you shipped it. No thought leadership, no motivational posts — just real progress.</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-title">[02] Smart Matching</div>
+                            <div class="feature-desc">Right people find you automatically. Co-founders, investors, builders — all based on verified execution.</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-title">[03] Verified Records</div>
+                            <div class="feature-desc">Everything logged. Nothing lost. Every commit, milestone, and revenue event is timestamped and verified.</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-title">[04] Peer Validation</div>
+                            <div class="feature-desc">Your milestones, confirmed by others. Mentors and investors validate your progress for maximum credibility.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="terminal-box">
+                    <div class="t-bar">
+                        <div class="t-dots"><div class="t-dot d-r"></div><div class="t-dot d-y"></div><div class="t-dot d-g"></div></div>
+                        <div class="t-title">FOVNDX ~ CORE-FEATURES</div>
+                        <div></div>
+                    </div>
+                    <div class="t-body" id="infraTerminal">
+                        <span class="t-line" id="infra-l-0">$ fovndx features --load</span>
+                        <span class="t-line" id="infra-l-1">&nbsp;</span>
+                        <span class="t-line" id="infra-l-2">▶ Loading platform features...</span>
+                        <span class="t-line" id="infra-l-3">&nbsp;</span>
+                        <span class="t-line" id="infra-l-4"><span class="t-green">✓</span> ACTIVITY FEED       : What you shipped, when you shipped it.</span>
+                        <span class="t-line" id="infra-l-5"><span class="t-green">✓</span> SMART MATCHING      : Right people find you automatically.</span>
+                        <span class="t-line" id="infra-l-6"><span class="t-green">✓</span> VERIFIED RECORDS    : Everything logged. Nothing lost.</span>
+                        <span class="t-line" id="infra-l-7"><span class="t-green">✓</span> PEER VALIDATION     : Your milestones, confirmed by others.</span>
+                        <span class="t-line" id="infra-l-8">&nbsp;</span>
+                        <span class="t-line" id="infra-l-9">▶ Verifying integrity...</span>
+                        <span class="t-line" id="infra-l-10">&nbsp;</span>
+                        <span class="t-line" id="infra-l-11"><span class="t-green">✓</span> NO RESUMES NEEDED</span>
+                        <span class="t-line" id="infra-l-12"><span class="t-green">✓</span> NO COLD OUTREACH</span>
+                        <span class="t-line" id="infra-l-13"><span class="t-green">✓</span> NO VANITY METRICS</span>
+                        <span class="t-line" id="infra-l-14">&nbsp;</span>
+                        <span class="t-line" id="infra-l-15"><span class="t-green">✓ SUCCESS: fovndX READY FOR LAUNCH</span></span>
+                    </div>
+                    <div class="t-footer"><div class="status-dot"></div><span id="infraStatus">EXECUTION RECORD ACTIVE</span></div>
+                </div>
+            </div>
+            
+            <script>
+                function animateInfraTerminal() {
+                    for (let i = 0; i <= 15; i++) {
+                        setTimeout(() => {
+                            const el = document.getElementById('infra-l-' + i);
+                            if (el) el.classList.add('show');
+                        }, i * 120);
+                    }
+                }
+                animateInfraTerminal();
+            </script>
+        </div>
+    </section>
+
+    <!-- Founder's Note -->
+    <section class="founders-note scroll-animate">
+        <div class="container">
+            <h1 class="section-main-heading">Built by a Founder, For the Founders.</h1>
+            <style>
+                :root {
+                    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif;
+                    --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+                    --font-serif: 'Georgia', serif;
+                    --color-background-primary: #000000;
+                    --color-background-secondary: #050505;
+                    --color-border-primary: rgba(148, 163, 184, 0.2);
+                    --color-border-secondary: rgba(148, 163, 184, 0.1);
+                    --color-border-tertiary: rgba(148, 163, 184, 0.08);
+                    --color-text-primary: #f9fafb;
+                    --color-text-secondary: #9ca3af;
+                    --color-text-tertiary: #6b7280;
+                    --color-text-success: #00c97a;
+                    --border-radius-md: 8px;
+                    --border-radius-lg: 16px;
+                }
+                *{box-sizing:border-box;margin:0;padding:0}
+                .founders-note {
+                    background: #000000 !important;
+                }
+                .section-main-heading {
+                    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+                    font-size: clamp(2rem, 5vw, 3.5rem);
+                    font-weight: 800;
+                    color: #ffffff;
+                    text-align: center;
+                    margin-bottom: 3rem;
+                    letter-spacing: -0.03em;
+                    line-height: 1.1;
+                    background: linear-gradient(135deg, #ffffff 0%, #e5e7eb 100%);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
+                }
+                .wrap{padding:1.5rem 0;font-family:var(--font-sans);background:#000000}
+                .grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:start}
+
+                /* LEFT — FOUNDER NOTE */
+                .founder-card{background:var(--color-background-primary);border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:2rem;position:relative;overflow:hidden}
+                .founder-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#00c97a,transparent)}
+                .fc-label{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:1.25rem;display:flex;align-items:center;gap:.5rem}
+                .fc-label-dot{width:5px;height:5px;border-radius:50%;background:#00c97a;animation:blink 1.5s infinite}
+                @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+                .quote-mark{font-size:3rem;color:var(--color-border-secondary);font-family:var(--font-serif);line-height:1;margin-bottom:.75rem;display:block}
+
+                .typed-text{font-size:14px;color:var(--color-text-secondary);line-height:1.8;margin-bottom:1.25rem;min-height:80px}
+                .cursor{display:inline-block;width:2px;height:14px;background:var(--color-text-success);margin-left:1px;animation:cur .8s infinite;vertical-align:middle}
+                @keyframes cur{0%,100%{opacity:1}50%{opacity:0}}
+
+                .highlight-line{font-size:14px;font-weight:500;color:var(--color-text-primary);line-height:1.6;padding:1rem 1.25rem;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border-left:2px solid #00c97a;margin-bottom:1.25rem;opacity:0;transition:opacity .5s ease}
+                .highlight-line.show{opacity:1}
+
+                .para-2{font-size:13px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:1.5rem;opacity:0;transition:opacity .5s ease .2s}
+                .para-2.show{opacity:1}
+
+                .para-3{font-size:13px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:2rem;opacity:0;transition:opacity .5s ease .4s}
+                .para-3.show{opacity:1}
+
+                .sig{display:flex;align-items:center;gap:.85rem;padding-top:1.25rem;border-top:.5px solid var(--color-border-tertiary);opacity:0;transition:opacity .5s ease .6s}
+                .sig.show{opacity:1}
+                .av{width:42px;height:42px;border-radius:10px;background:#00c97a;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:.85rem;font-weight:600;color:#050f09;flex-shrink:0}
+                .sig-name{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+                .sig-role{font-family:var(--font-mono);font-size:10px;color:var(--color-text-tertiary);letter-spacing:.04em;margin-top:2px}
+
+                /* RIGHT — WHY FOVNDX */
+                .why-card{background:var(--color-background-primary);border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden}
+                .why-header{padding:1.25rem 1.5rem;border-bottom:.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between}
+                .why-title{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+                .why-tag{font-family:var(--font-mono);font-size:10px;color:#00c97a;background:rgba(0,201,122,.08);border:.5px solid rgba(0,201,122,.2);padding:.2rem .6rem;border-radius:var(--border-radius-md);letter-spacing:.05em}
+
+                .reason-item{padding:1.1rem 1.5rem;border-bottom:.5px solid var(--color-border-tertiary);cursor:pointer;transition:background .15s;position:relative}
+                .reason-item:last-of-type{border-bottom:none}
+                .reason-item:hover{background:var(--color-background-secondary)}
+                .reason-item.active{background:var(--color-background-secondary)}
+
+                .ri-top{display:flex;align-items:center;gap:1rem}
+                .ri-num{font-family:var(--font-mono);font-size:13px;font-weight:600;color:#00c97a;width:24px;flex-shrink:0}
+                .ri-title{font-size:14px;font-weight:500;color:var(--color-text-primary);flex:1}
+                .ri-arrow{font-size:12px;color:var(--color-text-tertiary);transition:transform .2s}
+                .reason-item.active .ri-arrow{transform:rotate(180deg)}
+
+                .ri-body{max-height:0;overflow:hidden;transition:max-height .35s cubic-bezier(0.4,0,0.2,1),opacity .3s ease}
+                .ri-body.open{max-height:120px}
+                .ri-inner{padding:.75rem 0 .25rem 2.25rem;font-size:12px;color:var(--color-text-secondary);line-height:1.7}
+                .ri-inner strong{color:var(--color-text-primary);font-weight:500}
+
+                .why-footer{padding:1.25rem 1.5rem;border-top:.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+                .why-cta{width:100%;font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.04em;padding:.75rem;border:.5px solid var(--color-border-primary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:.5rem}
+                .why-cta:hover{background:var(--color-background-primary);border-color:#00c97a;color:#00c97a}
+
+                @media(max-width:600px){.grid{grid-template-columns:1fr}}
+            </style>
+
+            <div class="wrap">
+                <div class="grid">
+
+                    <!-- LEFT: FOUNDER NOTE -->
+                    <div class="founder-card">
+                        <div class="fc-label"><div class="fc-label-dot"></div>// FOUNDER'S NOTE · ROHAN CHAVHAN</div>
+                        <span class="quote-mark">"</span>
+                        <div class="typed-text" id="typedText"><span class="cursor" id="cur"></span></div>
+                        <div class="highlight-line" id="hl">fovndX was born out of that exact structural failure.</div>
+                        <div class="para-2" id="p2">We are not here to build another loose directory or a temporary network to aggregate crowds.</div>
+                        <div class="para-3" id="p3">We are building the definitive operating terminal for the next generation of Indian founders — where execution is the only currency that matters.</div>
+                        <div class="sig" id="sig">
+                            <div class="av">RC</div>
+                            <div>
+                                <div class="sig-name">Rohan Chavhan</div>
+                                <div class="sig-role">FOUNDER & CEO · FOVNDX</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: WHY FOVNDX -->
+                    <div class="why-card">
+                        <div class="why-header">
+                            <div class="why-title">Why fovndX?</div>
+                            <div class="why-tag">4 REASONS</div>
+                        </div>
+
+                        <div class="reason-item active" onclick="toggleReason(this)">
+                            <div class="ri-top">
+                                <div class="ri-num">01</div>
+                                <div class="ri-title">No Vanity Noise</div>
+                                <span class="ri-arrow" aria-hidden="true">▾</span>
+                            </div>
+                            <div class="ri-body open">
+                                <div class="ri-inner">No follower counts. No viral posts. No "thought leaders." Only <strong>verified execution data</strong> — commits, milestones, revenue — speaks here.</div>
+                            </div>
+                        </div>
+
+                        <div class="reason-item" onclick="toggleReason(this)">
+                            <div class="ri-top">
+                                <div class="ri-num">02</div>
+                                <div class="ri-title">Verified Execution</div>
+                                <span class="ri-arrow" aria-hidden="true">▾</span>
+                            </div>
+                            <div class="ri-body">
+                                <div class="ri-inner">Prove you built it. Without saying a word.</div>
+                            </div>
+                        </div>
+
+                        <div class="reason-item" onclick="toggleReason(this)">
+                            <div class="ri-top">
+                                <div class="ri-num">03</div>
+                                <div class="ri-title">IP Protected</div>
+                                <span class="ri-arrow" aria-hidden="true">▾</span>
+                            </div>
+                            <div class="ri-body">
+                                <div class="ri-inner">Your idea is anchored on-chain the moment you post it. The <strong>Idea Vault</strong> gates sensitive IP behind a one-click digital NDA with full audit logs.</div>
+                            </div>
+                        </div>
+
+                        <div class="reason-item" onclick="toggleReason(this)">
+                            <div class="ri-top">
+                                <div class="ri-num">04</div>
+                                <div class="ri-title">Data-Driven</div>
+                                <span class="ri-arrow" aria-hidden="true">▾</span>
+                            </div>
+                            <div class="ri-body">
+                                <div class="ri-inner">One score. Every investor sees it. You can't fake it.</div>
+                            </div>
+                        </div>
+
+                        <div class="why-footer">
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdrwDmT7ADW0hNwKk0fHFYaaN4RCf4Vatu7eyeGnV5HH7CukA/viewform" target="_blank" rel="noopener noreferrer" class="why-cta">Apply for this Domain →</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <script>
+                const fullText = "I have witnessed immense execution die prematurely because early-stage creators lacked the right security, structure, or signal.";
+                let i = 0;
+                const el = document.getElementById('typedText');
+                const cur = document.getElementById('cur');
+
+                function type() {
+                    if (i < fullText.length) {
+                        el.innerHTML = fullText.slice(0, ++i) + '<span class="cursor" id="cur"></span>';
+                        setTimeout(type, i < 10 ? 60 : Math.random() * 30 + 18);
+                    } else {
+                        setTimeout(() => {
+                            el.innerHTML = fullText;
+                            document.getElementById('hl').classList.add('show');
+                            setTimeout(() => {
+                                document.getElementById('p2').classList.add('show');
+                                setTimeout(() => {
+                                    document.getElementById('p3').classList.add('show');
+                                    setTimeout(() => document.getElementById('sig').classList.add('show'), 300);
+                                }, 300);
+                            }, 300);
+                        }, 400);
+                    }
+                }
+
+                setTimeout(type, 600);
+
+                function toggleReason(item) {
+                    const body = item.querySelector('.ri-body');
+                    const isOpen = body.classList.contains('open');
+                    document.querySelectorAll('.ri-body').forEach(b => b.classList.remove('open'));
+                    document.querySelectorAll('.reason-item').forEach(r => r.classList.remove('active'));
+                    if (!isOpen) { body.classList.add('open'); item.classList.add('active'); }
+                }
+            </script>
+        </div>
+    </section>
+
+    <!-- Join Our Team -->
+    <section id="careers" class="careers scroll-animate">
+        <div class="container">
+            <div class="careers-content">
+                <h2 class="section-title scroll-animate">Be Part of the Revolution</h2>
+                <div class="careers-benefits">
+                    <div class="benefit-card scroll-animate scroll-animate-up">
+                        <div class="benefit-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2C13.6667 4.66667 15.3333 7.33333 17 10L14 13C13.4 12.4 12.6 12.4 12 13C11.4 13.6 10.6 13.6 10 13L7 10C8.66667 7.33333 10.3333 4.66667 12 2Z" stroke="url(#logoGradient)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 22C10 18 6 16 6 16C6 16 10 14 12 10C14 14 18 16 18 16C18 16 14 18 12 22Z" stroke="url(#logoGradient)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="9" cy="18" r="1" fill="url(#logoGradient)"/>
+                                <circle cx="15" cy="18" r="1" fill="url(#logoGradient)"/>
+                            </svg>
+                        </div>
+                        <h3>Early Equity</h3>
+                        <p>Join as a founding team member and own a piece of what we build</p>
+                    </div>
+                    <div class="benefit-card scroll-animate scroll-animate-up">
+                        <div class="benefit-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="4" width="18" height="13" rx="2" stroke="url(#logoGradient)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M3 19H21" stroke="url(#logoGradient)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9 23H15" stroke="url(#logoGradient)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>Cutting-Edge Tech</h3>
+                        <p>Work with modern tools and build infrastructure for the next generation</p>
+                    </div>
+                    <div class="benefit-card scroll-animate scroll-animate-up">
+                        <div class="benefit-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 22V12" stroke="url(#logoGradient)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12C12 12 16 8 18 5C16 7 12 10 12 10C12 10 8 7 6 5C8 7 12 12 12 12Z" stroke="url(#logoGradient)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12C12 12 8 16 6 19C8 17 12 14 12 14C12 14 16 17 18 19C16 16 12 12 12 12Z" stroke="url(#logoGradient)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>High Growth</h3>
+                        <p>Shape the product, not just execute tasks. Your impact matters.</p>
+                    </div>
+                </div>
+                <div class="careers-cta scroll-animate scroll-animate-scale">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdrwDmT7ADW0hNwKk0fHFYaaN4RCf4Vatu7eyeGnV5HH7CukA/viewform" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                         Apply for this Domain →
+                     </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-top">
+                    <div class="footer-left">
+                        <div class="footer-logo-section">
+                            <img src="fovndx-logo.png" alt="FovndX Logo" class="footer-logo-img">
+                            <div class="footer-tagline">
+                                Who rules the world?
+                                <br>
+                                <span class="tagline-highlight">Yes, that's me.</span>
+                            </div>
+                        </div>
+                        <div class="footer-metrics">
+                            <p>In alignment with 80+ Vetted Angel Networks, Early-Stage Incubators, and Tier-1 Tech Fellowships.</p>
+                        </div>
+                    </div>
+                    <div class="footer-right">
+                        <div class="footer-links">
+                            <a href="index.html">Home</a>
+                            <span>|</span>
+                            <a href="platform.html#manifesto">Manifesto</a>
+                            <span>|</span>
+                            <a href="what-happens.html">What Happens</a>
+                            <span>|</span>
+                            <a href="apply.html">Join Our Team</a>
+                            <span>|</span>
+                            <a href="interview-guide.html">Interview Guide</a>
+                            <span>|</span>
+                            <a href="faq.html">FAQ</a>
+                            <span>|</span>
+                            <a href="privacy.html">Privacy Policy</a>
+                            <span>|</span>
+                            <a href="terms.html">Terms of Service</a>
+                        </div>
+                        <div class="footer-contact">
+                            <p>Internship Support: <a href="mailto:buildfellows.official@gmail.com">buildfellows.official@gmail.com</a> | <a href="https://wa.me/918010781230" target="_blank">WhatsApp Support</a></p>
+                        </div>
+                        <div class="footer-social">
+                    <a href="https://www.instagram.com/fovndx.in?igsh=MXc3Mmk2a292dWlkcA==" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 7C9.23858 7 7 9.23858 7 12C7 14.7614 9.23858 17 12 17C14.7614 17 17 14.7614 17 12C17 9.23858 14.7614 7 12 7Z" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M18.5 8C18.8978 8 19.5 7.39782 19.5 7C19.5 6.60218 18.8978 6 18.5 6C18.1022 6 17.5 6.60218 17.5 7C17.5 7.39782 18.1022 8 18.5 8Z" fill="currentColor"/>
+                            <path d="M7.5 12C7.5 9.51472 9.51472 7.5 12 7.5C14.4853 7.5 16.5 9.51472 16.5 12C16.5 14.4853 14.4853 16.5 12 16.5C9.51472 16.5 7.5 14.4853 7.5 12Z" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M16 2.5H8C4.96243 2.5 2.5 4.96243 2.5 8V16C2.5 19.0376 4.96243 21.5 8 21.5H16C19.0376 21.5 21.5 19.0376 21.5 16V8C21.5 4.96243 19.0376 2.5 16 2.5Z" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <span class="social-text">@fovndx.in</span>
+                    </a>
+                    <a href="https://www.linkedin.com/company/fovndx/" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6.5 9.5V19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M6.5 6.5V6.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M10.5 19V13.5C10.5 11.5 13.5 11.5 13.5 13.5V19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M13.5 10C14.5 9.5 16.5 9.5 16.5 12V19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M6 3H18C19.6569 3 21 4.34315 21 6V18C21 19.6569 19.6569 21 18 21H6C4.34315 21 3 19.6569 3 18V6C3 4.34315 4.34315 3 6 3Z" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <span class="social-text">fovndx</span>
+                    </a>
+                    <a href="https://x.com/fovndX" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18.244 2.25H21.512L13.603 11.25L22.5 21.75H16.308L10.415 14.569L3.561 21.75H0.293L8.776 12.284L0 2.25H6.288L11.967 8.963L18.244 2.25ZM17.101 19.65H19.043L6.861 4.2H4.816L17.101 19.65Z" fill="currentColor"/>
+                        </svg>
+                        <span class="social-text">@fovndX</span>
+                    </a>
+                </div>
+                    </div>
+                </div>
+                <div class="footer-copyright">
+                    <p>© 2026 FovndX. Engineered for the bold.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Role Switcher Typewriter Animation
+        function roleSwitcher() {
+            const roles = ['builders', 'founders'];
+            const colors = ['#3b82f6', '#f97316'];
+            const glows = ['0 0 12px rgba(59, 130, 246, 0.7)', '0 0 12px rgba(249, 115, 22, 0.7)'];
+            let currentRoleIndex = 0;
+            let isDeleting = false;
+            let charIndex = 0;
+            
+            const el = document.getElementById('roleSwitcher');
+            if (!el) return;
+            
+            function animate() {
+                const currentRole = roles[currentRoleIndex];
+                const currentColor = colors[currentRoleIndex];
+                const currentGlow = glows[currentRoleIndex];
+                
+                el.style.color = currentColor;
+                el.style.textShadow = currentGlow;
+                
+                if (isDeleting) {
+                    charIndex--;
+                    el.textContent = currentRole.substring(0, charIndex);
+                } else {
+                    charIndex++;
+                    el.textContent = currentRole.substring(0, charIndex);
+                }
+                
+                let typeSpeed = isDeleting ? 60 : 100; // Faster, smoother
+                
+                if (!isDeleting && charIndex === currentRole.length) {
+                    typeSpeed = 2000; // Pause at end
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    currentRoleIndex = (currentRoleIndex + 1) % roles.length;
+                }
+                
+                setTimeout(animate, typeSpeed);
+            }
+            
+            animate();
+        }
+        
+        // Waitlist Counter with 24-hour increment and counting animation
+        function waitlistCounter() {
+            const counterEl = document.getElementById('waitlistCounter');
+            if (!counterEl) return;
+            
+            const STORAGE_KEY = 'waitlistCount';
+            const LAST_UPDATE_KEY = 'waitlistLastUpdate';
+            const BASE_COUNT = 368;
+            
+            // Initialize or get stored values
+            let currentCount = parseInt(localStorage.getItem(STORAGE_KEY)) || BASE_COUNT;
+            let lastUpdate = localStorage.getItem(LAST_UPDATE_KEY);
+            
+            const now = Date.now();
+            
+            if (lastUpdate) {
+                const hoursSinceUpdate = (now - parseInt(lastUpdate)) / (1000 * 60 * 60);
+                
+                // Add random 4 or 5 every 24 hours
+                if (hoursSinceUpdate >= 24) {
+                    const increments = Math.floor(hoursSinceUpdate / 24);
+                    for (let i = 0; i < increments; i++) {
+                        currentCount += Math.random() < 0.5 ? 4 : 5;
+                    }
+                    localStorage.setItem(STORAGE_KEY, currentCount.toString());
+                    localStorage.setItem(LAST_UPDATE_KEY, now.toString());
+                }
+            } else {
+                // First visit
+                localStorage.setItem(STORAGE_KEY, BASE_COUNT.toString());
+                localStorage.setItem(LAST_UPDATE_KEY, now.toString());
+            }
+            
+            // Counting animation from base to current count
+            const targetCount = currentCount;
+            const startCount = parseInt(counterEl.textContent);
+            const duration = 2000; // 2 seconds
+            const steps = 50;
+            const increment = (targetCount - startCount) / steps;
+            let step = 0;
+            
+            const timer = setInterval(() => {
+                step++;
+                const displayCount = Math.floor(startCount + (increment * step));
+                counterEl.textContent = displayCount;
+                
+                if (step >= steps) {
+                    clearInterval(timer);
+                    counterEl.textContent = targetCount;
+                }
+            }, duration / steps);
+        }
+        
+        // Run animations when DOM loads
+        document.addEventListener('DOMContentLoaded', function() {
+            roleSwitcher();
+            waitlistCounter();
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

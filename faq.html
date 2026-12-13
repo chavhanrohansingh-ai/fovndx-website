@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | fovndX</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="msapplication-TileColor" content="#000000">
+    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+    <meta name="theme-color" content="#000000">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght=400;500;600;700&family=JetBrains+Mono:wght=400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <a href="index.html" class="small-back-btn" title="Back to Home">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                    </a>
+                    <div class="logo">
+                        <a href="index.html"><img src="fovndx-logo.png" alt="fovndX Logo" class="logo-img"></a>
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <a href="platform.html#manifesto" class="nav-link">Manifesto</a>
+                    <div class="nav-dropdown">
+                        <button class="nav-dropdown-btn">About <span class="dropdown-arrow">▼</span></button>
+                        <div class="nav-dropdown-menu">
+                            <a href="what-happens.html" class="nav-dropdown-item">What Happens at fovndX?</a>
+                            <a href="build-fellows.html" class="nav-dropdown-item">BuildFellows</a>
+                            <a href="interview-guide.html" class="nav-dropdown-item">Interview Guide</a>
+                            <a href="faq.html" class="nav-dropdown-item">FAQ</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-buttons">
+                    <a href="build-fellows.html" class="btn-secondary">Join BuildFellows</a>
+                    <a href="build-fellows.html" class="btn-waitlist">Apply for Waitlist</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <h1 class="page-title">System Queries</h1>
+                <p class="page-subtitle">Everything you need to know about fovndX.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <section class="page-content">
+        <div class="container">
+            <style>
+                :root {
+                    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif;
+                    --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+                    --color-background-primary: #000000;
+                    --color-background-secondary: #050505;
+                    --color-border-primary: rgba(148, 163, 184, 0.2);
+                    --color-border-secondary: rgba(148, 163, 184, 0.1);
+                    --color-text-primary: #f9fafb;
+                    --color-text-secondary: #9ca3af;
+                    --color-text-tertiary: #6b7280;
+                    --color-text-success: #00c97a;
+                    --border-radius-md: 8px;
+                    --border-radius-lg: 16px;
+                }
+                
+                .terminal-wrapper {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    gap: 24px;
+                    padding: 24px 0;
+                }
+                
+                .terminal-box {
+                    background: var(--color-background-primary);
+                    border: 0.5px solid var(--color-border-secondary);
+                    border-radius: var(--border-radius-lg);
+                    overflow: hidden;
+                }
+                
+                .t-bar {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding: 0.55rem 1rem;
+                    border-bottom: 0.5px solid var(--color-border-secondary);
+                    background: var(--color-background-secondary);
+                }
+                
+                .t-dots {
+                    display: flex;
+                    gap: 5px;
+                }
+                
+                .t-dot {
+                    width: 9px;
+                    height: 9px;
+                    border-radius: 50%;
+                }
+                
+                .d-r { background: #ff5f57; }
+                .d-y { background: #febc2e; }
+                .d-g { background: #28c840; }
+                
+                .t-title {
+                    font-family: var(--font-mono);
+                    font-size: 10px;
+                    color: var(--color-text-tertiary);
+                    letter-spacing: 0.06em;
+                }
+                
+                .t-body {
+                    padding: 1.5rem;
+                    font-family: var(--font-mono);
+                    font-size: 13px;
+                    line-height: 1.8;
+                    min-height: 150px;
+                    position: relative;
+                }
+                
+                .t-line {
+                    color: var(--color-text-secondary);
+                    display: block;
+                    opacity: 0;
+                    transform: translateY(4px);
+                    transition: opacity 0.25s ease, transform 0.25s ease;
+                    margin-bottom: 6px;
+                }
+                
+                .t-line.show {
+                    opacity: 1;
+                    transform: none;
+                }
+                
+                .t-cmd { color: var(--color-text-primary); font-weight: 500; }
+                .t-success { color: var(--color-text-success); font-weight: 500; }
+                .t-muted { color: var(--color-text-tertiary); }
+                .t-label { color: var(--color-text-secondary); font-weight: 500; }
+                .t-val { color: var(--color-text-primary); }
+                .t-answer { color: var(--color-text-secondary); }
+                .t-check { color: var(--color-text-success); }
+                
+                .t-footer {
+                    padding: 0.55rem 1rem;
+                    border-top: 0.5px solid var(--color-border-secondary);
+                    background: var(--color-background-secondary);
+                    font-family: var(--font-mono);
+                    font-size: 10px;
+                    color: var(--color-text-tertiary);
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                }
+                
+                .status-dot {
+                    width: 5px;
+                    height: 5px;
+                    border-radius: 50%;
+                    background: var(--color-text-success);
+                    animation: blink 1.5s infinite;
+                }
+                
+                @keyframes blink {
+                    0%, 100% { opacity: 1; }
+                    50% { opacity: 0.3; }
+                }
+                
+                @media (max-width: 768px) {
+                    .t-body {
+                        padding: 1rem;
+                        font-size: 11px;
+                    }
+                }
+            </style>
+            
+            <div class="terminal-wrapper">
+                <!-- FAQ 1-4: Original Questions -->
+                <div class="terminal-box">
+                    <div class="t-bar">
+                        <div class="t-dots"><div class="t-dot d-r"></div><div class="t-dot d-y"></div><div class="t-dot d-g"></div></div>
+                        <div class="t-title">FOVNDX ~ FAQ-01-04</div>
+                        <div></div>
+                    </div>
+                    <div class="t-body" id="faq1Terminal">
+                        <span class="t-line" id="faq1-0"><span class="t-cmd">$ fovndx faq 1-4</span></span>
+                        <span class="t-line" id="faq1-1">&nbsp;</span>
+                        
+                        <span class="t-line" id="faq1-2"><span class="t-label">[1] Is fovndX a social network like LinkedIn?</span></span>
+                        <span class="t-line" id="faq1-3"><span class="t-answer">    → No. While fovndX has an "Execution Feed", it is strictly proof-of-work driven.</span></span>
+                        <span class="t-line" id="faq1-4"><span class="t-answer">    → No vanity metrics, no fluff. Every post is tied to actual execution evidence.</span></span>
+                        <span class="t-line" id="faq1-5">&nbsp;</span>
+                        
+                        <span class="t-line" id="faq1-6"><span class="t-label">[2] How does fovndX protect my startup idea?</span></span>
+                        <span class="t-line" id="faq1-7"><span class="t-answer">    → 2-Tier Protection System: Public teaser + Vault-protected core IP.</span></span>
+                        <span class="t-line" id="faq1-8"><span class="t-answer">    → 1-Click Digital NDA required for deep access.</span></span>
+                        <span class="t-line" id="faq1-9">&nbsp;</span>
+                        
+                        <span class="t-line" id="faq1-10"><span class="t-label">[3] Is fovndX an incubator or VC fund?</span></span>
+                        <span class="t-line" id="faq1-11"><span class="t-answer">    → Neither. We're the underlying tech infrastructure.</span></span>
+                        <span class="t-line" id="faq1-12"><span class="t-answer">    → Direct connections, no middlemen.</span></span>
+                        <span class="t-line" id="faq1-13">&nbsp;</span>
+                        
+                        <span class="t-line" id="faq1-14"><span class="t-label">[4] What is the "Grit Score"?</span></span>
+                        <span class="t-line" id="faq1-15"><span class="t-answer">    → AI-driven metric analyzing real execution (commits, updates, metrics).</span></span>
+                        <span class="t-line" id="faq1-16"><span class="t-answer">    → High Grit Score = guaranteed visibility to top investors.</span></span>
+                        <span class="t-line" id="faq1-17">&nbsp;</span>
+                        
+                        <span class="t-line" id="faq1-18"><span class="t-success">✓ FAQ 1-4 LOADED</span></span>
+                    </div>
+                    <div class="t-footer"><div class="status-dot"></div><span id="faq1Status">FAQ ACTIVE</span></div>
+                </div>
+
+                <!-- FAQ 5-6 -->
+                <div class="terminal-box">
+                    <div class="t-bar">
+                        <div class="t-dots"><div class="t-dot d-r"></div><div class="t-dot d-y"></div><div class="t-dot d-g"></div></div>
+                        <div class="t-title">FOVNDX ~ FAQ-05-06</div>
+                        <div></div>
+                    </div>
+                    <div class="t-body" id="faq2Terminal">
+                        <span class="t-line" id="faq2-0"><span class="t-cmd">$ fovndx faq 5-6</span></span>
+                        <span class="t-line" id="faq2-1">&nbsp;</span>
+                        
+                        <span class="t-line" id="faq2-2"><span class="t-label">[5] What if I am a non-technical founder?</span></span>
+                        <span class="t-line" id="faq2-3"><span class="t-label">    → How is my Grit Score calculated?</span></span>
+                        <span class="t-line" id="faq2-4"><span class="t-answer">    → Fully balanced for all verticals: Business, Marketing, Sales.</span></span>
+                        <span class="t-line" id="faq2-5"><span class="t-answer">    → Measures: customer interviews, market research milestones, UA velocity.</span></span>
+                        <span class="t-line" id="faq2-6"><span class="t-answer">    → Immutable revenue proofs, no code required.</span></span>
+                        <span class="t-line" id="faq2-7">&nbsp;</span>
+                        
+                        <span class="t-line" id="faq2-8"><span class="t-label">[6] What exactly is the "Execution Graph"?</span></span>
+                        <span class="t-line" id="faq2-9"><span class="t-answer">    → Living, chronological, tamper-proof visual map of a startup's complete journey.</span></span>
+                        <span class="t-line" id="faq2-10"><span class="t-answer">    → Built automatically from GitHub commits, Figma iterations, witnessed milestones.</span></span>
+                        <span class="t-line" id="faq2-11"><span class="t-answer">    → Every node permanently timestamped, evidence-backed.</span></span>
+                        <span class="t-line" id="faq2-12"><span class="t-answer">    → Real execution impossible to fake.</span></span>
+                        <span class="t-line" id="faq2-13">&nbsp;</span>
+                        
+                        <span class="t-line" id="faq2-14"><span class="t-success">✓ FAQ 5-6 LOADED</span></span>
+                    </div>
+                    <div class="t-footer"><div class="status-dot"></div><span id="faq2Status">FAQ ACTIVE</span></div>
+                </div>
+
+                <!-- FAQ 7-8 -->
+                <div class="terminal-box">
+                    <div class="t-bar">
+                        <div class="t-dots"><div class="t-dot d-r"></div><div class="t-dot d-y"></div><div class="t-dot d-g"></div></div>
+                        <div class="t-title">FOVNDX ~ FAQ-07-08</div>
+                        <div></div>
+                    </div>
+                    <div class="t-body" id="faq3Terminal">
+                        <span class="t-line" id="faq3-0"><span class="t-cmd">$ fovndx faq 7-8</span></span>
+                        <span class="t-line" id="faq3-1">&nbsp;</span>
+                        
+                        <span class="t-line" id="faq3-2"><span class="t-label">[7] What is the "Witness System" on fovndX?</span></span>
+                        <span class="t-line" id="faq3-3"><span class="t-answer">    → Human validation layer to automated data.</span></span>
+                        <span class="t-line" id="faq3-4"><span class="t-answer">    → Trusted ecosystem operators (mentors, peers, investors) witness milestones.</span></span>
+                        <span class="t-line" id="faq3-5"><span class="t-answer">    → Witnessed milestone carries 3x more weight in Grit Score.</span></span>
+                        <span class="t-line" id="faq3-6"><span class="t-answer">    → Accelerates investor due diligence by 10x.</span></span>
+                        <span class="t-line" id="faq3-7">&nbsp;</span>
+                        
+                        <span class="t-line" id="faq3-8"><span class="t-label">[8] Can investors pool capital or equity-crowdfund?</span></span>
+                        <span class="t-line" id="faq3-9"><span class="t-answer">    → Initial phase: connection, discoverability, due diligence infrastructure only.</span></span>
+                        <span class="t-line" id="faq3-10"><span class="t-answer">    → Curated deal flows strictly.</span></span>
+                        <span class="t-line" id="faq3-11"><span class="t-answer">    → Full equity crowdfunding deferred until regulatory clearance.</span></span>
+                        <span class="t-line" id="faq3-12"><span class="t-answer">    → SEBI Category I AIF compliance integration required.</span></span>
+                        <span class="t-line" id="faq3-13">&nbsp;</span>
+                        
+                        <span class="t-line" id="faq3-14"><span class="t-success">✓ FAQ 7-8 LOADED</span></span>
+                    </div>
+                    <div class="t-footer"><div class="status-dot"></div><span id="faq3Status">FAQ ACTIVE</span></div>
+                </div>
+
+                <!-- FAQ 9-10 -->
+                <div class="terminal-box">
+                    <div class="t-bar">
+                        <div class="t-dots"><div class="t-dot d-r"></div><div class="t-dot d-y"></div><div class="t-dot d-g"></div></div>
+                        <div class="t-title">FOVNDX ~ FAQ-09-10</div>
+                        <div></div>
+                    </div>
+                    <div class="t-body" id="faq4Terminal">
+                        <span class="t-line" id="faq4-0"><span class="t-cmd">$ fovndx faq 9-10</span></span>
+                        <span class="t-line" id="faq4-1">&nbsp;</span>
+                        
+                        <span class="t-line" id="faq4-2"><span class="t-label">[9] How does the "Gig & Opportunity Marketplace" function?</span></span>
+                        <span class="t-line" id="faq4-3"><span class="t-answer">    → Startups post core tasks/founding roles needing targeted expertise.</span></span>
+                        <span class="t-line" id="faq4-4"><span class="t-answer">    → Freelancers/students apply with verified Grit Scores + Portable Reputation.</span></span>
+                        <span class="t-line" id="faq4-5"><span class="t-answer">    → Transactions secured via integrated escrow infrastructure.</span></span>
+                        <span class="t-line" id="faq4-6"><span class="t-answer">    → Payments released systematically as milestones cleared/verified.</span></span>
+                        <span class="t-line" id="faq4-7">&nbsp;</span>
+                        
+                        <span class="t-line" id="faq4-8"><span class="t-label">[10] Is fovndX free? How does it sustain?</span></span>
+                        <span class="t-line" id="faq4-9"><span class="t-answer">    → Basic profile, ecosystem feed, core discovery = FREE.</span></span>
+                        <span class="t-line" id="faq4-10"><span class="t-answer">    → Multi-tier monetization: SaaS subscriptions for serious builders/funders.</span></span>
+                        <span class="t-line" id="faq4-11"><span class="t-answer">    → Secondary: data intelligence reports, marketplace commissions.</span></span>
+                        <span class="t-line" id="faq4-12"><span class="t-answer">    → Institutional partnership contracts for curated deal flows.</span></span>
+                        <span class="t-line" id="faq4-13">&nbsp;</span>
+                        
+                        <span class="t-line" id="faq4-14"><span class="t-success">✓ FAQ 9-10 LOADED</span></span>
+                        <span class="t-line" id="faq4-15"><span class="t-success">✓ ALL FAQs READY</span></span>
+                    </div>
+                    <div class="t-footer"><div class="status-dot"></div><span id="faq4Status">FAQ COMPLETE</span></div>
+                </div>
+            </div>
+
+            <script>
+                function animateTerminal(elementId, lineCount, delay = 100) {
+                    for (let i = 0; i < lineCount; i++) {
+                        setTimeout(() => {
+                            const el = document.getElementById(`${elementId}-${i}`);
+                            if (el) el.classList.add('show');
+                        }, i * delay);
+                    }
+                }
+
+                // Animate all terminals on load
+                document.addEventListener('DOMContentLoaded', function() {
+                    setTimeout(() => animateTerminal('faq1', 19, 100), 300);
+                    setTimeout(() => animateTerminal('faq2', 15, 100), 2200);
+                    setTimeout(() => animateTerminal('faq3', 15, 100), 4000);
+                    setTimeout(() => animateTerminal('faq4', 16, 100), 5800);
+                });
+            </script>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-top">
+                    <div class="footer-left">
+                        <div class="footer-logo-section">
+                            <img src="fovndx-logo.png" alt="fovndX Logo" class="footer-logo-img">
+                            <div class="footer-tagline">
+                                Who rules the world?
+                                <br>
+                                <span class="tagline-highlight">Yes, that's me.</span>
+                            </div>
+                        </div>
+                        <div class="footer-metrics">
+                            <p>In alignment with 80+ Vetted Angel Networks, Early-Stage Incubators, and Tier-1 Tech Fellowships.</p>
+                        </div>
+                    </div>
+                    <div class="footer-right">
+                        <div class="footer-links">
+                            <a href="index.html">Home</a>
+                            <span>|</span>
+                            <a href="platform.html#manifesto">Manifesto</a>
+                            <span>|</span>
+                            <a href="what-happens.html">What Happens</a>
+                            <span>|</span>
+                            <a href="apply.html">Join Our Team</a>
+                            <span>|</span>
+                            <a href="interview-guide.html">Interview Guide</a>
+                            <span>|</span>
+                            <a href="faq.html">FAQ</a>
+                            <span>|</span>
+                            <a href="privacy.html">Privacy Policy</a>
+                            <span>|</span>
+                            <a href="terms.html">Terms of Service</a>
+                        </div>
+                        <div class="footer-contact">
+                            <p>Internship Support: <a href="mailto:buildfellows.official@gmail.com">buildfellows.official@gmail.com</a> | <a href="https://wa.me/918010781230" target="_blank">WhatsApp Support</a></p>
+                        </div>
+                        <div class="footer-social">
+                            <a href="https://www.instagram.com/fovndx.in?igsh=MXc3Mmk2a292dWlkcA==" target="_blank" rel="noopener noreferrer" class="social-link">
+                                <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 7C9.23858 7 7 9.23858 7 12C7 14.7614 9.23858 17 12 17C14.7614 17 17 14.7614 17 12C17 9.23858 14.7614 7 12 7Z" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M18.5 8C18.8978 8 19.5 7.39782 19.5 7C19.5 6.60218 18.8978 6 18.5 6C18.1022 6 17.5 6.60218 17.5 7C17.5 7.39782 18.1022 8 18.5 8Z" fill="currentColor"/>
+                                    <path d="M7.5 12C7.5 9.51472 9.51472 7.5 12 7.5C14.4853 7.5 16.5 9.51472 16.5 12C16.5 14.4853 14.4853 16.5 12 16.5C9.51472 16.5 7.5 14.4853 7.5 12Z" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M16 2.5H8C4.96243 2.5 2.5 4.96243 2.5 8V16C2.5 19.0376 4.96243 21.5 8 21.5H16C19.0376 21.5 21.5 19.0376 21.5 16V8C21.5 4.96243 19.0376 2.5 16 2.5Z" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                                <span class="social-text">@fovndx.in</span>
+                            </a>
+                            <a href="https://www.linkedin.com/company/fovndx/" target="_blank" rel="noopener noreferrer" class="social-link">
+                                <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M6.5 9.5V19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M6.5 6.5V6.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M10.5 19V13.5C10.5 11.5 13.5 11.5 13.5 13.5V19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M13.5 10C14.5 9.5 16.5 9.5 16.5 12V19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M6 3H18C19.6569 3 21 4.34315 21 6V18C21 19.6569 19.6569 21 18 21H6C4.34315 21 3 19.6569 3 18V6C3 4.34315 4.34315 3 6 3Z" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                                <span class="social-text">fovndx</span>
+                            </a>
+                            <a href="https://x.com/fovndX" target="_blank" rel="noopener noreferrer" class="social-link">
+                                <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M18.244 2.25H21.512L13.603 11.25L22.5 21.75H16.308L10.415 14.569L3.561 21.75H0.293L8.776 12.284L0 2.25H6.288L11.967 8.963L18.244 2.25ZM17.101 19.65H19.043L6.861 4.2H4.816L17.101 19.65Z" fill="currentColor"/>
+                                </svg>
+                                <span class="social-text">@fovndX</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-copyright">
+                    <p>© 2026 fovndX. Engineered for the bold.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

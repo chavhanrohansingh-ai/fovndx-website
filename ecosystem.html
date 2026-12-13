@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fovndX × BuildFellows | India's Execution Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-startup: #3b82f6; /* Blue for Startup */
+            --accent-fellow: #f97316;  /* Orange for Fellowship */
+            --bg-grid: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Grid Background for the whole page */
+        .ecosystem-page {
+            position: relative;
+            background-image: 
+                linear-gradient(var(--bg-grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center center;
+        }
+
+        .ecosystem-page::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 100vh;
+            background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navbar tweaks */
+        .navbar {
+            background: rgba(0, 0, 0, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 160px 0 80px;
+            text-align: center;
+        }
+
+        .pill-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: #3b82f6;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            font-family: var(--font-mono);
+        }
+
+        .logo-comparison {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .logo-comparison img {
+            height: 48px;
+            width: auto;
+        }
+
+        .logo-comparison .vs {
+            font-family: var(--font-mono);
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 700;
+        }
+
+        .hero-h1 {
+            font-size: clamp(32px, 6vw, 64px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-p {
+            font-size: clamp(16px, 2vw, 18px);
+            color: #94a3b8;
+            max-width: 850px;
+            margin: 0 auto 64px;
+            line-height: 1.7;
+        }
+
+        /* Action Cards */
+        .dual-action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 120px;
+        }
+
+        .action-card {
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 32px;
+            padding: 48px;
+            text-align: left;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .action-card:hover {
+            transform: translateY(-10px);
+            background: rgba(15, 15, 15, 0.9);
+        }
+
+        .action-card.startup:hover { border-color: var(--accent-startup); box-shadow: 0 0 30px rgba(59, 130, 246, 0.1); }
+        .action-card.fellowship:hover { border-color: var(--accent-fellow); box-shadow: 0 0 30px rgba(249, 115, 22, 0.1); }
+
+        .card-badge {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            padding: 6px 14px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+            width: fit-content;
+            text-transform: uppercase;
+        }
+
+        .badge-startup { background: rgba(59, 130, 246, 0.1); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2); }
+        .badge-fellow { background: rgba(249, 115, 22, 0.1); color: #f97316; border: 1px solid rgba(249, 115, 22, 0.2); }
+
+        .card-h2 { font-size: 28px; font-weight: 700; margin-bottom: 16px; line-height: 1.3; }
+        .card-desc { color: #94a3b8; font-size: 15px; line-height: 1.6; margin-bottom: 32px; min-height: 72px; }
+
+        .feature-list { list-style: none; margin-bottom: 40px; flex-grow: 1; }
+        .feature-item { display: flex; gap: 12px; margin-bottom: 16px; font-size: 14px; color: #e2e8f0; align-items: flex-start; }
+        .feature-item span { color: #22c55e; font-weight: 800; font-family: var(--font-mono); }
+        .feature-item strong { color: #fff; }
+
+        .cta-btn {
+            width: 100%;
+            padding: 18px;
+            border-radius: 14px;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .cta-startup { background: #fff; color: #000; }
+        .cta-fellow { background: var(--accent-fellow); color: #fff; }
+        .cta-btn:hover { transform: scale(1.02); filter: brightness(1.1); }
+
+        .micro-copy {
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 16px;
+            font-family: var(--font-mono);
+        }
+
+        /* Platform Details */
+        .flywheel-section {
+            padding: 80px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 120px;
+        }
+
+        .flywheel-h2 { text-align: center; font-size: 32px; font-weight: 800; margin-bottom: 56px; }
+        .flywheel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+        .flywheel-item { position: relative; }
+        .flywheel-num { font-family: var(--font-mono); font-size: 40px; font-weight: 800; color: rgba(255, 255, 255, 0.05); position: absolute; top: -20px; left: -10px; z-index: -1; }
+        .flywheel-title { font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #fff; }
+        .flywheel-p { font-size: 14px; color: #94a3b8; line-height: 1.6; }
+
+        /* Deep Dive Sections */
+        .deep-dive-section { padding: 120px 0; }
+        .section-header { text-align: center; margin-bottom: 64px; }
+        .section-header h2 { font-size: 42px; font-weight: 800; margin-bottom: 16px; }
+        .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .pillar-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); padding: 32px; border-radius: 20px; transition: all 0.3s ease; }
+        .pillar-card:hover { border-color: rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); }
+        .pillar-h3 { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+        .pillar-p { font-size: 14px; color: #94a3b8; line-height: 1.6; }
+
+        /* FAQ Section */
+        .faq-section { padding: 80px 0; background: rgba(0, 0, 0, 0.3); }
+        .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 48px; }
+        .faq-item { margin-bottom: 40px; }
+        .faq-q { font-weight: 700; font-size: 16px; margin-bottom: 12px; color: #fff; display: flex; gap: 10px; }
+        .faq-q::before { content: 'Q:'; color: #3b82f6; }
+        .faq-a { font-size: 15px; color: #94a3b8; line-height: 1.6; padding-left: 28px; }
+
+        /* Final CTA */
+        .final-banner {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(249, 115, 22, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 100px 40px;
+            text-align: center;
+            margin-bottom: 120px;
+        }
+
+        .final-banner h2 { font-size: 48px; font-weight: 800; margin-bottom: 16px; }
+        .final-banner p { color: #94a3b8; font-size: 18px; margin-bottom: 48px; }
+        .final-btns { display: flex; justify-content: center; gap: 24px; }
+        .final-btn { padding: 18px 40px; border-radius: 14px; font-weight: 700; text-decoration: none; transition: all 0.3s ease; }
+        .btn-white { background: #fff; color: #000; }
+        .btn-accent { background: var(--accent-fellow); color: #fff; }
+
+        @media (max-width: 900px) {
+            .dual-action-grid, .flywheel-grid, .grid-2x2, .faq-grid { grid-template-columns: 1fr; }
+            .final-btns { flex-direction: column; }
+            .hero-h1 { font-size: 40px; }
+        }
+    </style>
+</head>
+<body class="ecosystem-page">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <a href="index.html" class="small-back-btn" title="Back to Home">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                    </a>
+                    <div class="logo">
+                        <a href="index.html"><img src="fovndx-logo.png" alt="fovndX Logo" class="logo-img"></a>
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <a href="platform.html" class="nav-link">Platform</a>
+                    <a href="build-fellows.html" class="nav-link">BuildFellows</a>
+                </div>
+                <div class="nav-buttons">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-waitlist" style="background: #f97316; color: white;">Apply for this Domain →</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="container">
+            <span class="pill-badge">INDIA'S EXECUTION PLATFORM • FOVNDX × BUILDFELLOWS</span>
+            
+            <div class="logo-comparison">
+                <img src="fovndx-logo.png" alt="fovndX">
+                <span class="vs">×</span>
+                <img src="WhatsApp_Image_2026-06-04_at_2.33.19_PM-removebg-preview.png" alt="BuildFellows">
+            </div>
+
+            <h1 class="hero-h1">Where Founders Prove Execution & <br> Student Builders Ship Real Software.</h1>
+            
+            <p class="hero-p">
+                Resumes and pitch decks lie real builds don’t. Launch and verify your startup on fovndX, or join fovndX × BuildFellows across 21 industry domains to build real projects, get mentor reviews, and graduate with verified proof of work.
+            </p>
+
+            <div class="dual-action-grid">
+                <!-- fovndX Card -->
+                <div class="action-card startup" id="startup">
+                    <div class="card-badge badge-startup">STARTUP OPERATING SYSTEM • WAITLIST LIVE</div>
+                    <h2 class="card-h2">Turn Daily Execution Into Unshakeable Proof.</h2>
+                    <p class="card-desc">Stop pitching empty decks. Document your product milestones, protect your early-stage ideas, and get discovered by co-founders and investors who value real execution.</p>
+                    
+                    <ul class="feature-list">
+                        <li class="feature-item"><span>✓</span> <strong>Verified Execution Record:</strong> Every commit, milestone, and launch timestamped as proof-of-work.</li>
+                        <li class="feature-item"><span>✓</span> <strong>Tiered Idea Protection:</strong> Share concepts safely with NDA-backed visibility controls.</li>
+                        <li class="feature-item"><span>✓</span> <strong>High-Signal Network:</strong> Connect directly with serious builders, mentors, and early backers.</li>
+                    </ul>
+
+                    <a href="platform.html" class="cta-btn cta-startup">Explore fovndX Platform →</a>
+                    <div class="micro-copy">620+ founders & builders already on the waitlist</div>
+                </div>
+
+                <!-- BuildFellows Card -->
+                <div class="action-card fellowship" id="fellowship">
+                    <div class="card-badge badge-fellow">INDUSTRY INTERNSHIP PROGRAM • 21 DOMAINS LIVE</div>
+                    <h2 class="card-h2">Learn. Build. Collaborate. Graduate With Verified Proof.</h2>
+                    <p class="card-desc">An industry-oriented internship program across Software, AI, Data, Design, Cloud & Business. Complete structured assignments, build real team projects, and earn a verifiable completion certificate.</p>
+                    
+                    <ul class="feature-list">
+                        <li class="feature-item"><span>✓</span> <strong>21 Industry Domains:</strong> Full-Stack, AI/ML, Data Analytics, GenAI, UI/UX, DevOps, Cybersecurity, Finance & more.</li>
+                        <li class="feature-item"><span>✓</span> <strong>4 Progression Tracks:</strong> Foundation (4w), Project-Based (6–8w), Supervised Client Projects & Advanced (12w).</li>
+                        <li class="feature-item"><span>✓</span> <strong>Verified Credentials:</strong> GitHub portfolio, mentor evaluations, and a Unique Verifiable Certificate ID.</li>
+                    </ul>
+
+                    <a href="apply.html" class="cta-btn cta-fellow">Explore Domains & Apply →</a>
+                    <div class="micro-copy">Batch 2026–27 Applications Open • 2nd, 3rd, 4th Year & Graduates Eligible</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Deep Dive: fovndX -->
+    <section class="deep-dive-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Built for the 1% Who Build the 100%.</h2>
+            </div>
+            <div class="grid-2x2">
+                <div class="pillar-card">
+                    <h3 class="pillar-h3">Proof Over Promises</h3>
+                    <p class="pillar-p">Replace static resumes and inflated bios with live GitHub, Figma, and deployment verification.</p>
+                </div>
+                <div class="pillar-card">
+                    <h3 class="pillar-h3">Safe Idea Sharing</h3>
+                    <p class="pillar-p">Pitch without paranoia: control who sees your roadmap with built-in confidentiality layers.</p>
+                </div>
+                <div class="pillar-card">
+                    <h3 class="pillar-h3">Execution Score</h3>
+                    <p class="pillar-p">Track consistency, shipping speed, and real builder grit in one unified startup profile.</p>
+                </div>
+                <div class="pillar-card">
+                    <h3 class="pillar-h3">Co-Founder & Talent Discovery</h3>
+                    <p class="pillar-p">Find technical partners who have actually shipped before.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deep Dive: BuildFellows -->
+    <section class="deep-dive-section" style="background: rgba(249, 115, 22, 0.02);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Your Bridge From College Campus to Startup Engineering.</h2>
+            </div>
+            <div class="grid-2x2">
+                <div class="pillar-card">
+                    <h3 class="pillar-h3">01. Skill Development Track (4 Weeks — Foundation)</h3>
+                    <p class="pillar-p">Structured learning roadmaps, tools setup, and hands-on weekly assignments for beginners.</p>
+                </div>
+                <div class="pillar-card">
+                    <h3 class="pillar-h3">02. Project-Based Track (6–8 Weeks — Standard/Pro)</h3>
+                    <p class="pillar-p">Individual and team-based mini projects + a deployed final capstone project.</p>
+                </div>
+                <div class="pillar-card">
+                    <h3 class="pillar-h3">03. Industry Project Track (Merit-Based)</h3>
+                    <p class="pillar-p">Selected top performers work on real business problems and supervised client projects.</p>
+                </div>
+                <div class="pillar-card">
+                    <h3 class="pillar-h3">04. Advanced Track (12 Weeks)</h3>
+                    <p class="pillar-p">Complex system architecture, deep technical reviews, viva defense, and portfolio building.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="container">
+        <div class="final-banner">
+            <h2>Ready to Build Something Real?</h2>
+            <p>Whether you’re launching your first startup or shipping your first production codebase, your execution starts here.</p>
+            <div class="final-btns">
+                <a href="index.html" class="final-btn btn-white">Join fovndX Waitlist →</a>
+                <a href="apply.html" class="final-btn btn-accent">Apply for BuildFellows →</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-contact" style="text-align: center; margin-bottom: 24px;">
+                    <p style="font-size: 14px; color: var(--text-muted);">Internship Support: <a href="mailto:buildfellows.official@gmail.com" style="color: #f97316; text-decoration: none;">buildfellows.official@gmail.com</a> | <a href="https://wa.me/918010781230" target="_blank" style="color: #f97316; text-decoration: none;">WhatsApp +91 8010781230</a></p>
+                </div>
+                <div class="footer-copyright">
+                    <p>© 2026 fovndX × BuildFellows. Engineered for the bold.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Verify Certificate Popup -->
+    <div id="cert-popup" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(10px);">
+        <div style="background: #0a0a0a; border: 1px solid rgba(148,163,184,0.2); padding: 40px; border-radius: 24px; width: 90%; max-width: 400px; text-align: center;">
+            <h3 style="margin-bottom: 24px; font-size: 20px;">Verify Certificate</h3>
+            <p style="color: #94a3b8; font-size: 14px; margin-bottom: 24px;">Enter your Unique Certificate ID to verify its authenticity.</p>
+            <input type="text" placeholder="e.g. BF-2026-XXXX" style="width: 100%; background: rgba(255,255,255,0.03); border: 1px solid rgba(148,163,184,0.1); padding: 14px; border-radius: 12px; color: white; margin-bottom: 20px; outline: none;">
+            <button style="width: 100%; padding: 14px; background: #22c55e; color: black; border: none; border-radius: 12px; font-weight: 700; cursor: pointer;">Verify Now</button>
+            <button id="close-cert-popup" style="margin-top: 16px; background: transparent; border: none; color: #94a3b8; cursor: pointer; font-size: 13px;">Close</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('verify-cert-link').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('cert-popup').style.display = 'flex';
+        });
+        document.getElementById('close-cert-popup').addEventListener('click', () => {
+            document.getElementById('cert-popup').style.display = 'none';
+        });
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'cert-popup') {
+                document.getElementById('cert-popup').style.display = 'none';
+            }
+        });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>
