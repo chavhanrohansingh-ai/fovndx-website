@@ -1077,4 +1077,109 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
     }
+
+    // --- Certificate Verification Logic ---
+    const verifySection = document.getElementById('verify-cert');
+    if (verifySection) {
+        const input = verifySection.querySelector('input');
+        const button = verifySection.querySelector('button');
+        
+        const verificationData = {
+            'FDX-DEMO-2026': {
+                name: 'Aryan Sharma',
+                domain: 'Full Stack Web Development',
+                duration: '8 Weeks (Standard Track)',
+                capstone: 'Enterprise CRM Dashboard with Real-time Analytics',
+                status: 'Verified Authenticity',
+                date: 'January 2026'
+            }
+        };
+
+        const showVerificationResult = (data) => {
+            // Create modal for result
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'block';
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width: 500px; border: 1px solid #f97316;">
+                    <span class="close-modal">&times;</span>
+                    <div class="modal-header" style="text-align: center; border-bottom: 1px solid rgba(249, 115, 22, 0.2); padding-bottom: 20px;">
+                        <div style="background: rgba(34, 197, 94, 0.1); color: #22c55e; display: inline-block; padding: 4px 12px; border-radius: 100px; font-size: 12px; font-weight: 600; margin-bottom: 12px; border: 1px solid rgba(34, 197, 94, 0.2);">
+                            ✓ ${data.status}
+                        </div>
+                        <h2 style="color: #fff; margin: 0;">Verified Credential</h2>
+                    </div>
+                    <div style="padding: 24px 0;">
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; color: #64748b; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Fellow Name</label>
+                            <div style="color: #fff; font-size: 18px; font-weight: 600;">${data.name}</div>
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; color: #64748b; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Domain & Track</label>
+                            <div style="color: #fff; font-size: 16px;">${data.domain}</div>
+                            <div style="color: #94a3b8; font-size: 14px;">${data.duration}</div>
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; color: #64748b; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Capstone Project</label>
+                            <div style="color: #f97316; font-size: 15px; font-weight: 500; background: rgba(249, 115, 22, 0.05); padding: 12px; border-radius: 12px; border: 1px dashed rgba(249, 115, 22, 0.2);">
+                                ${data.capstone}
+                            </div>
+                        </div>
+                        <div>
+                            <label style="display: block; color: #64748b; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Issue Date</label>
+                            <div style="color: #fff; font-size: 14px;">${data.date}</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; font-size: 11px; color: #475569; margin-top: 10px;">
+                        This credential is an official fovndX × BuildFellows verified record.
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            document.body.style.overflow = 'hidden';
+
+            const closeBtn = modal.querySelector('.close-modal');
+            closeBtn.onclick = () => {
+                modal.remove();
+                document.body.style.overflow = 'auto';
+            };
+            
+            window.onclick = (event) => {
+                if (event.target == modal) {
+                    modal.remove();
+                    document.body.style.overflow = 'auto';
+                }
+            };
+        };
+
+        button.addEventListener('click', () => {
+            const val = input.value.trim();
+            if (!val) {
+                input.style.borderColor = '#ef4444';
+                setTimeout(() => input.style.borderColor = '', 2000);
+                return;
+            }
+
+            button.innerHTML = 'VERIFYING...';
+            button.disabled = true;
+
+            setTimeout(() => {
+                const data = verificationData[val];
+                if (data) {
+                    showVerificationResult(data);
+                } else {
+                    alert('Invalid Certificate ID. Please check and try again.');
+                }
+                button.innerHTML = 'Verify Now';
+                button.disabled = false;
+            }, 1200);
+        });
+
+        // Allow Enter key
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') button.click();
+        });
+    }
+
+
 });

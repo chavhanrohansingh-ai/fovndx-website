@@ -140,6 +140,7 @@ body::before {
 .logo {
     display: flex;
     align-items: center;
+    position: relative;
 }
 
 .logo-img {
@@ -148,11 +149,180 @@ body::before {
     transform-origin: left;
     transform: scale(1.5);
     object-fit: contain;
-    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.2));
+    animation: logoFloat 4s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% {
+        transform: scale(1.5) translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: scale(1.52) translateY(-5px) rotate(1deg);
+    }
 }
 
 .navbar.scrolled .logo-img {
     transform: scale(1.3);
+    animation: logoFloatScrolled 4s ease-in-out infinite;
+}
+
+@keyframes logoFloatScrolled {
+    0%, 100% {
+        transform: scale(1.3) translateY(0);
+    }
+    50% {
+        transform: scale(1.32) translateY(-3px);
+    }
+}
+
+.logo:hover .logo-img {
+    transform: scale(1.6) translateY(-2px);
+    filter: drop-shadow(0 0 20px rgba(34, 197, 94, 0.5)) brightness(1.1);
+}
+
+/* Specialized Hero Logo Enhancements */
+.hero-logo-wrapper {
+    position: relative;
+    display: inline-block;
+    padding: 20px;
+    background: radial-gradient(circle at center, rgba(34, 197, 94, 0.1) 0%, transparent 70%);
+    border-radius: 40px;
+    transition: all 0.5s ease;
+}
+
+.hero-logo-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(45deg, transparent, rgba(34, 197, 94, 0.3), transparent);
+    border-radius: 42px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.hero-logo-wrapper:hover::after {
+    opacity: 1;
+}
+
+.hero-logo-animated {
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+    animation: heroLogoEntrance 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+               heroLogoPulse 6s ease-in-out infinite 1.2s;
+}
+
+@keyframes heroLogoEntrance {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(30px);
+        filter: blur(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes heroLogoPulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5)) brightness(1);
+    }
+    50% {
+        transform: scale(1.02);
+        filter: drop-shadow(0 30px 60px rgba(34, 197, 94, 0.2)) brightness(1.05);
+    }
+}
+
+/* Glassmorphism for logo comparison in ecosystem */
+/* Glassmorphism for logo comparison in ecosystem */
+.logo-comparison-wrapper {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 32px 48px;
+    border-radius: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+/* Manifesto / Honest Positioning Collapsible */
+.manifesto-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.manifesto-tagline {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    max-width: 300px;
+    line-height: 1.4;
+}
+
+.manifesto-trigger {
+    background: rgba(239, 68, 68, 0.05);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0; /* Reset margin as it's now in the header */
+    text-transform: uppercase;
+}
+
+.manifesto-trigger:hover {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.4);
+    transform: scale(1.05);
+}
+
+.manifesto-content {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.manifesto-content.active {
+    max-height: 1000px;
+    opacity: 1;
+    transform: translateY(0);
+    margin-top: 20px;
+}
+
+.manifesto-trigger .icon {
+    transition: transform 0.4s ease;
+}
+
+.manifesto-trigger.active .icon {
+    transform: rotate(45deg);
+}
+
+.final-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 0;
+    margin-bottom: 40px;
 }
 
 .nav-links {
@@ -224,11 +394,6 @@ body::before {
     text-decoration: none;
     font-size: 15px;
     transition: all 0.2s ease;
-}
-
-.nav-dropdown-item:hover {
-    color: var(--text-primary);
-    background: rgba(34, 197, 94, 0.08);
 }
 
 .nav-link {
@@ -366,7 +531,7 @@ body::before {
 
 /* Hero Section */
 .hero {
-    padding: 180px 0 120px;
+    padding: 120px 0 80px;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -962,7 +1127,7 @@ body::before {
 
 /* For All Section */
 .for-all-section {
-    padding: 120px 0;
+    padding: 80px 0;
     background: #000000;
     position: relative;
 }
@@ -1759,7 +1924,7 @@ body::before {
 
 /* Infrastructure Shift */
 .infrastructure-shift {
-    padding: 120px 0;
+    padding: 80px 0;
     background: #000000;
     position: relative;
 }
@@ -2244,7 +2409,7 @@ body::before {
 
 /* Careers Section */
 .careers {
-    padding: 120px 0;
+    padding: 80px 0;
     background: linear-gradient(180deg, #000000 0%, #000000 100%);
     position: relative;
 }
@@ -2377,7 +2542,7 @@ body::before {
 
 /* Page Content - Clean Readable Layout */
 .page-content {
-    padding: 60px 0 120px;
+    padding: 60px 0 80px;
     background: #0a0a0a;
 }
 
@@ -2620,7 +2785,7 @@ body::before {
 }
 
 .roadmap-section {
-    padding: 120px 0;
+    padding: 80px 0;
 }
 
 .roadmap-step {
@@ -2810,7 +2975,7 @@ body::before {
 }
 
 .verification-section {
-    padding: 120px 0;
+    padding: 80px 0;
 }
 
 .faq-section {
