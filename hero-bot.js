@@ -129,25 +129,18 @@
 
         const botHtml = `
             <div id="hero-bot-container" style="position: fixed; bottom: 25px; right: 25px; z-index: 10000; font-family: 'Inter', sans-serif;">
-                <div id="hero-chat-window" style="display: none; width: 360px; height: 520px; background: rgba(10, 10, 10, 0.95); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); margin-bottom: 20px; backdrop-filter: blur(15px); transition: all 0.3s ease;">
+                <div id="hero-chat-window" style="display: none; width: 360px; height: 520px; background: rgba(10, 10, 10, 0.95); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); margin-bottom: 20px; backdrop-filter: blur(15px); transition: all 0.3s ease; opacity: 0; transform: translateY(20px);">
                     <!-- Header -->
                     <div style="background: rgba(255,255,255,0.03); padding: 18px 24px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between;">
                         <div style="display: flex; align-items: center; gap: 12px;">
                             <div style="position: relative;">
-                                <div style="width: 36px; height: 36px; background: #f97316; border-radius: 10px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(249, 115, 22, 0.4);">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M12 8V4H8"></path>
-                                        <rect width="16" height="12" x="4" y="8" rx="2"></rect>
-                                        <path d="M2 14h2"></path>
-                                        <path d="M20 14h2"></path>
-                                        <path d="M15 13v2"></path>
-                                        <path d="M9 13v2"></path>
-                                    </svg>
+                                <div style="width: 40px; height: 40px; border-radius: 12px; overflow: hidden; border: 1.5px solid #f97316; box-shadow: 0 0 15px rgba(249, 115, 22, 0.3);">
+                                    <img src="ceo-profile.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="CEO">
                                 </div>
                                 <div style="position: absolute; bottom: -2px; right: -2px; width: 10px; height: 10px; background: #22c55e; border-radius: 50%; border: 2px solid #0a0a0a;"></div>
                             </div>
                             <div>
-                                <div style="color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 0.02em;">HERO BOT</div>
+                                <div style="color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 0.02em;">ROHAN (CEO)</div>
                                 <div style="color: #22c55e; font-size: 10px; font-weight: 600; letter-spacing: 0.05em;">ONLINE</div>
                             </div>
                         </div>
@@ -188,15 +181,8 @@
                 </div>
 
                 <!-- Floating Trigger -->
-                <button id="hero-chat-trigger" style="width: 65px; height: 65px; background: #f97316; border: none; border-radius: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 15px 30px rgba(249, 115, 22, 0.35); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden;">
-                    <svg id="trigger-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 8V4H8"></path>
-                        <rect width="16" height="12" x="4" y="8" rx="2"></rect>
-                        <path d="M2 14h2"></path>
-                        <path d="M20 14h2"></path>
-                        <path d="M15 13v2"></path>
-                        <path d="M9 13v2"></path>
-                    </svg>
+                <button id="hero-chat-trigger" style="width: 65px; height: 65px; background: #f97316; border: none; border-radius: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 15px 30px rgba(249, 115, 22, 0.35); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; padding: 0;">
+                    <img id="trigger-icon-img" src="ceo-profile.jpg" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" alt="CEO">
                 </button>
             </div>
         `;
@@ -210,15 +196,32 @@
         const messagesContainer = document.getElementById('chat-messages');
 
         trigger.addEventListener('click', () => {
-            const isVisible = chatWindow.style.display === 'flex';
-            chatWindow.style.display = isVisible ? 'none' : 'flex';
-            trigger.style.transform = isVisible ? 'scale(1)' : 'scale(0.9) rotate(5deg)';
-            if (!isVisible) input.focus();
+            const isOpen = chatWindow.style.display !== 'flex';
+            if (isOpen) {
+                chatWindow.style.display = 'flex';
+                setTimeout(() => {
+                    chatWindow.style.opacity = '1';
+                    chatWindow.style.transform = 'translateY(0)';
+                }, 10);
+                trigger.style.transform = 'scale(0.9) rotate(5deg)';
+                input.focus();
+            } else {
+                chatWindow.style.opacity = '0';
+                chatWindow.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    chatWindow.style.display = 'none';
+                }, 300);
+                trigger.style.transform = 'scale(1) rotate(0deg)';
+            }
         });
 
         closeBtn.addEventListener('click', () => {
-            chatWindow.style.display = 'none';
-            trigger.style.transform = 'scale(1)';
+            chatWindow.style.opacity = '0';
+            chatWindow.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                chatWindow.style.display = 'none';
+            }, 300);
+            trigger.style.transform = 'scale(1) rotate(0deg)';
         });
 
         const sendMessage = () => {
