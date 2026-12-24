@@ -54,7 +54,7 @@
 
         /* Hero Section */
         .hero-section {
-            padding: 120px 0 60px;
+            padding: 160px 0 80px;
             text-align: center;
         }
 
@@ -202,7 +202,7 @@
         .flywheel-p { font-size: 14px; color: #94a3b8; line-height: 1.6; }
 
         /* Deep Dive Sections */
-        .deep-dive-section { padding: 80px 0; }
+        .deep-dive-section { padding: 120px 0; }
         .section-header { text-align: center; margin-bottom: 64px; }
         .section-header h2 { font-size: 42px; font-weight: 800; margin-bottom: 16px; }
         .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -212,7 +212,7 @@
         .pillar-p { font-size: 14px; color: #94a3b8; line-height: 1.6; }
 
         /* FAQ Section */
-        .faq-section { padding: 60px 0; background: rgba(0, 0, 0, 0.3); }
+        .faq-section { padding: 80px 0; background: rgba(0, 0, 0, 0.3); }
         .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 48px; }
         .faq-item { margin-bottom: 40px; }
         .faq-q { font-weight: 700; font-size: 16px; margin-bottom: 12px; color: #fff; display: flex; gap: 10px; }
@@ -272,7 +272,13 @@
         <div class="container">
             <span class="pill-badge">INDIA'S EXECUTION PLATFORM • FOVNDX × BUILDFELLOWS</span>
             
-
+            <div class="logo-comparison">
+                <div class="logo-comparison-wrapper">
+                    <img src="fovndx-logo.png" alt="fovndX" class="hero-logo-animated" style="height: 48px; animation-delay: 0.2s;">
+                    <span class="vs">×</span>
+                    <img src="WhatsApp_Image_2026-06-04_at_2.33.19_PM-removebg-preview.png" alt="BuildFellows" class="hero-logo-animated" style="height: 48px; animation-delay: 0.4s;">
+                </div>
+            </div>
 
             <h1 class="hero-h1">Where Founders Prove Execution & <br> Student Builders Ship Real Software.</h1>
             
@@ -317,66 +323,54 @@
     </header>
 
     <!-- Deep Dive: fovndX -->
-    <section class="deep-dive-section" style="background: radial-gradient(circle at 100% 100%, rgba(34, 197, 94, 0.03) 0%, transparent 50%);">
+    <section class="deep-dive-section">
         <div class="container">
             <div class="section-header">
-                <span class="card-badge badge-startup" style="margin-bottom: 24px; display: inline-block;">SYSTEM ARCHITECTURE</span>
-                <h2 style="font-size: clamp(32px, 5vw, 48px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 24px;">Built for the <span style="color: #22c55e;">1%</span> <br>Who Build the 100%.</h2>
-                <p style="max-width: 600px; margin: 0 auto 56px; color: var(--text-muted); font-size: 16px;">We don't build features for passive users. We build an operating system for the high-execution minority who drive 99% of innovation.</p>
+                <h2>Built for the 1% Who Build the 100%.</h2>
             </div>
             <div class="grid-2x2">
-                <div class="pillar-card" style="position: relative; overflow: hidden; border-radius: 24px; padding: 32px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(148, 163, 184, 0.1);">
-                    <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #22c55e;"></div>
-                    <h3 class="pillar-h3" style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">Proof Over Promises</h3>
-                    <p class="pillar-p" style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">Replace static resumes and inflated bios with live GitHub, Figma, and deployment verification.</p>
+                <div class="pillar-card">
+                    <h3 class="pillar-h3">Proof Over Promises</h3>
+                    <p class="pillar-p">Replace static resumes and inflated bios with live GitHub, Figma, and deployment verification.</p>
                 </div>
-                <div class="pillar-card" style="position: relative; overflow: hidden; border-radius: 24px; padding: 32px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(148, 163, 184, 0.1);">
-                    <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #22c55e;"></div>
-                    <h3 class="pillar-h3" style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">Safe Idea Sharing</h3>
-                    <p class="pillar-p" style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">Pitch without paranoia: control who sees your roadmap with built-in confidentiality layers.</p>
+                <div class="pillar-card">
+                    <h3 class="pillar-h3">Safe Idea Sharing</h3>
+                    <p class="pillar-p">Pitch without paranoia: control who sees your roadmap with built-in confidentiality layers.</p>
                 </div>
-                <div class="pillar-card" style="position: relative; overflow: hidden; border-radius: 24px; padding: 32px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(148, 163, 184, 0.1);">
-                    <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #22c55e;"></div>
-                    <h3 class="pillar-h3" style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">Execution Score</h3>
-                    <p class="pillar-p" style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">Track consistency, shipping speed, and real builder grit in one unified startup profile.</p>
+                <div class="pillar-card">
+                    <h3 class="pillar-h3">Execution Score</h3>
+                    <p class="pillar-p">Track consistency, shipping speed, and real builder grit in one unified startup profile.</p>
                 </div>
-                <div class="pillar-card" style="position: relative; overflow: hidden; border-radius: 24px; padding: 32px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(148, 163, 184, 0.1);">
-                    <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #22c55e;"></div>
-                    <h3 class="pillar-h3" style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">Co-Founder & Talent Discovery</h3>
-                    <p class="pillar-p" style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">Find technical partners who have actually shipped before.</p>
+                <div class="pillar-card">
+                    <h3 class="pillar-h3">Co-Founder & Talent Discovery</h3>
+                    <p class="pillar-p">Find technical partners who have actually shipped before.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Deep Dive: BuildFellows -->
-    <section class="deep-dive-section" style="background: radial-gradient(circle at 0% 0%, rgba(249, 115, 22, 0.03) 0%, transparent 50%);">
+    <section class="deep-dive-section" style="background: rgba(249, 115, 22, 0.02);">
         <div class="container">
             <div class="section-header">
-                <span class="card-badge badge-fellow" style="margin-bottom: 24px; display: inline-block;">FELLOWSHIP ARCHITECTURE</span>
-                <h2 style="font-size: clamp(32px, 5vw, 48px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 24px;">Your Bridge From Campus <br>to <span style="color: #f97316;">Startup Engineering.</span></h2>
-                <p style="max-width: 600px; margin: 0 auto 56px; color: var(--text-muted); font-size: 16px;">Don't just learn. Build alongside the best. Our 4-stage track is designed to turn students into high-signal engineers.</p>
+                <h2>Your Bridge From College Campus to Startup Engineering.</h2>
             </div>
             <div class="grid-2x2">
-                <div class="pillar-card" style="position: relative; overflow: hidden; border-radius: 24px; padding: 32px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(148, 163, 184, 0.1);">
-                    <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #f97316;"></div>
-                    <h3 class="pillar-h3" style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">01. Skill Development Track</h3>
-                    <p class="pillar-p" style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">Foundation (4 Weeks): Structured learning roadmaps, tools setup, and hands-on weekly assignments for beginners.</p>
+                <div class="pillar-card">
+                    <h3 class="pillar-h3">01. Skill Development Track (4 Weeks — Foundation)</h3>
+                    <p class="pillar-p">Structured learning roadmaps, tools setup, and hands-on weekly assignments for beginners.</p>
                 </div>
-                <div class="pillar-card" style="position: relative; overflow: hidden; border-radius: 24px; padding: 32px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(148, 163, 184, 0.1);">
-                    <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #f97316;"></div>
-                    <h3 class="pillar-h3" style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">02. Project-Based Track</h3>
-                    <p class="pillar-p" style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">Standard/Pro (6–8 Weeks): Individual and team-based mini projects + a deployed final capstone project.</p>
+                <div class="pillar-card">
+                    <h3 class="pillar-h3">02. Project-Based Track (6–8 Weeks — Standard/Pro)</h3>
+                    <p class="pillar-p">Individual and team-based mini projects + a deployed final capstone project.</p>
                 </div>
-                <div class="pillar-card" style="position: relative; overflow: hidden; border-radius: 24px; padding: 32px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(148, 163, 184, 0.1);">
-                    <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #f97316;"></div>
-                    <h3 class="pillar-h3" style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">03. Industry Project Track</h3>
-                    <p class="pillar-p" style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">Merit-Based: Selected top performers work on real business problems and supervised client projects.</p>
+                <div class="pillar-card">
+                    <h3 class="pillar-h3">03. Industry Project Track (Merit-Based)</h3>
+                    <p class="pillar-p">Selected top performers work on real business problems and supervised client projects.</p>
                 </div>
-                <div class="pillar-card" style="position: relative; overflow: hidden; border-radius: 24px; padding: 32px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(148, 163, 184, 0.1);">
-                    <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #f97316;"></div>
-                    <h3 class="pillar-h3" style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">04. Advanced Track</h3>
-                    <p class="pillar-p" style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">12 Weeks: Complex system architecture, deep technical reviews, viva defense, and portfolio building.</p>
+                <div class="pillar-card">
+                    <h3 class="pillar-h3">04. Advanced Track (12 Weeks)</h3>
+                    <p class="pillar-p">Complex system architecture, deep technical reviews, viva defense, and portfolio building.</p>
                 </div>
             </div>
         </div>
@@ -431,5 +425,6 @@
     </script>
 
     <script src="script.js"></script>
+    <script src="hero-bot.js"></script>
 </body>
 </html>

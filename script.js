@@ -1181,5 +1181,28 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // --- Honest Positioning / Manifesto Toggle ---
+    const manifestoToggle = document.getElementById('manifestoToggle');
+    const manifestoContent = document.getElementById('manifestoContent');
 
+    if (manifestoToggle && manifestoContent) {
+        manifestoToggle.addEventListener('click', function() {
+            const isActive = manifestoContent.classList.contains('active');
+            
+            if (isActive) {
+                manifestoContent.classList.remove('active');
+                manifestoToggle.classList.remove('active');
+                manifestoToggle.innerHTML = '<span class="icon" style="display: inline-block; font-size: 11px;">+</span> READ OUR HONEST POSITIONING';
+            } else {
+                manifestoContent.classList.add('active');
+                manifestoToggle.classList.add('active');
+                manifestoToggle.innerHTML = '<span class="icon" style="display: inline-block; font-size: 11px;">-</span> HIDE POSITIONING';
+                
+                // Scroll to content if it's not in view
+                setTimeout(() => {
+                    manifestoContent.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+        });
+    }
 });

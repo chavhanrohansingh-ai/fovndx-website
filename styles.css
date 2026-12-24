@@ -6,31 +6,38 @@
 
 :root {
     --bg-primary: #000000;
-    --bg-secondary: #000000;
-    --bg-tertiary: #000000;
-    --text-primary: #f9fafb;
-    --text-secondary: #e5e7eb;
-    --text-muted: #9ca3af;
-    --border-color: rgba(148, 163, 184, 0.15);
-    --border-subtle: rgba(148, 163, 184, 0.08);
-    --glass-bg: rgba(15, 23, 42, 0.85);
-    --glass-border: rgba(148, 163, 184, 0.1);
+    --bg-secondary: #0a0a0a;
+    --bg-tertiary: #111111;
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-subtle: rgba(255, 255, 255, 0.04);
+    --glass-bg: rgba(255, 255, 255, 0.02);
+    --glass-border: rgba(255, 255, 255, 0.1);
     --accent-primary: #22c55e;
     --accent-secondary: #4ade80;
-    --accent-gradient: #22c55e;
-    --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.4);
-    --shadow-medium: 0 20px 60px rgba(0, 0, 0, 0.5);
+    --accent-fellow: #f97316;
+    --accent-glow: rgba(34, 197, 94, 0.15);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-glow: 0 0 20px var(--accent-glow);
 }
 
 html {
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     scroll-padding-top: 100px;
+    background-color: var(--bg-primary);
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif;
-    background-color: #000000;
+    font-family: var(--font-sans);
+    background-color: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.6;
     overflow-x: hidden;
@@ -41,16 +48,26 @@ body {
     position: relative;
 }
 
-/* Professional subtle dot grid background */
+/* Astryx-inspired Dot Grid */
 body::before {
     content: '';
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: radial-gradient(circle, rgba(148, 163, 184, 0.15) 1px, transparent 1px);
-    background-size: 24px 24px;
+    inset: 0;
+    background-image: 
+        radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
+    background-size: 32px 32px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Subtle Gradient Overlays */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 50% -20%, rgba(34, 197, 94, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 0% 100%, rgba(249, 115, 22, 0.03) 0%, transparent 40%);
     pointer-events: none;
     z-index: 0;
 }
@@ -74,23 +91,18 @@ body::before {
     left: 0;
     right: 0;
     z-index: 1000;
-    background: rgba(3, 7, 18, 0.85);
-    backdrop-filter: blur(30px);
-    -webkit-backdrop-filter: blur(30px);
-    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
     margin: 0;
     padding: 0;
-    transform: translateY(0);
-    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.navbar.hidden {
-    transform: translateY(-100%);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .navbar.scrolled {
-    background: rgba(3, 7, 18, 0.92);
-    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    background: rgba(0, 0, 0, 0.85);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 
 /* Small Back Button Style */
@@ -190,13 +202,14 @@ body::before {
     background: radial-gradient(circle at center, rgba(34, 197, 94, 0.1) 0%, transparent 70%);
     border-radius: 40px;
     transition: all 0.5s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .hero-logo-wrapper::after {
     content: '';
     position: absolute;
     inset: -2px;
-    background: linear-gradient(45deg, transparent, rgba(34, 197, 94, 0.3), transparent);
+    background: linear-gradient(45deg, transparent, rgba(34, 197, 94, 0.2), transparent);
     border-radius: 42px;
     z-index: -1;
     opacity: 0;
@@ -471,14 +484,15 @@ body::before {
     padding: 12px 28px;
     border-radius: 100px;
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .btn-waitlist:hover {
-    transform: translateY(-1px);
-    background: #e4e4e7;
+    transform: translateY(-2px);
+    background: #ffffff;
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.1);
 }
 
 .btn-primary {
@@ -490,14 +504,18 @@ body::before {
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 40px rgba(255, 255, 255, 0.15);
-    background: #f0f0f0;
+    box-shadow: 0 10px 40px rgba(255, 255, 255, 0.2), 0 0 20px rgba(255, 255, 255, 0.1);
+    background: #ffffff;
+    filter: brightness(1.05);
 }
 
 /* Back Button */
@@ -531,7 +549,7 @@ body::before {
 
 /* Hero Section */
 .hero {
-    padding: 120px 0 80px;
+    padding: 180px 0 120px;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -1125,22 +1143,79 @@ body::before {
     color: #9ca3af;
 }
 
+/* Astryx Design System Utilities */
+.astryx-glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    padding: 32px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.astryx-glass-card:hover {
+    border-color: var(--glass-border);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.astryx-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.astryx-glow-primary {
+    position: relative;
+}
+
+.astryx-glow-primary::after {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.astryx-glow-primary:hover::after {
+    opacity: 1;
+}
+
+.astryx-heading {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .astryx-glass-card {
+        padding: 24px;
+        border-radius: 20px;
+    }
+}
+
 /* For All Section */
 .for-all-section {
-    padding: 80px 0;
-    background: #000000;
+    padding: 120px 0;
+    background: var(--bg-primary);
     position: relative;
 }
 
 .for-all-section::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: radial-gradient(circle, rgba(148, 163, 184, 0.1) 1px, transparent 1px);
-    background-size: 30px 30px;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
+    background-size: 32px 32px;
     pointer-events: none;
 }
 
@@ -1924,7 +1999,7 @@ body::before {
 
 /* Infrastructure Shift */
 .infrastructure-shift {
-    padding: 80px 0;
+    padding: 120px 0;
     background: #000000;
     position: relative;
 }
@@ -2409,7 +2484,7 @@ body::before {
 
 /* Careers Section */
 .careers {
-    padding: 80px 0;
+    padding: 120px 0;
     background: linear-gradient(180deg, #000000 0%, #000000 100%);
     position: relative;
 }
@@ -2542,7 +2617,7 @@ body::before {
 
 /* Page Content - Clean Readable Layout */
 .page-content {
-    padding: 60px 0 80px;
+    padding: 60px 0 120px;
     background: #0a0a0a;
 }
 
@@ -2785,7 +2860,7 @@ body::before {
 }
 
 .roadmap-section {
-    padding: 80px 0;
+    padding: 120px 0;
 }
 
 .roadmap-step {
@@ -2975,7 +3050,7 @@ body::before {
 }
 
 .verification-section {
-    padding: 80px 0;
+    padding: 120px 0;
 }
 
 .faq-section {

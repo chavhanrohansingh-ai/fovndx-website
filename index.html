@@ -16,7 +16,7 @@
             --accent-startup: #22c55e;
         }
         .entry-hero {
-            padding: 120px 0 60px;
+            padding: 160px 0 80px;
             text-align: center;
             background: radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.05) 0%, transparent 50%);
         }
@@ -52,23 +52,25 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 32px;
-            margin-bottom: 80px;
+            margin-bottom: 120px;
         }
         .action-card {
-            background: rgba(10, 10, 10, 0.6);
-            border: 1px solid rgba(148, 163, 184, 0.1);
-            border-radius: 32px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 40px;
             padding: 48px;
             display: flex;
             flex-direction: column;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
+            backdrop-filter: blur(10px);
         }
         .action-card:hover {
-            border-color: rgba(148, 163, 184, 0.3);
-            transform: translateY(-8px);
-            background: rgba(15, 15, 15, 0.8);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.04);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 20px rgba(34, 197, 94, 0.05);
         }
         .card-badge {
             font-family: var(--font-mono);
@@ -92,19 +94,31 @@
         
         .card-micro { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 16px; font-family: var(--font-mono); }
 
-        .ecosystem-flywheel { padding: 60px 0; border-top: 1px solid rgba(148, 163, 184, 0.1); border-bottom: 1px solid rgba(148, 163, 184, 0.1); margin-bottom: 80px; }
+        .ecosystem-flywheel { padding: 80px 0; border-top: 1px solid rgba(148, 163, 184, 0.1); border-bottom: 1px solid rgba(148, 163, 184, 0.1); margin-bottom: 120px; }
         .flywheel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
         .flywheel-item { position: relative; }
         .flywheel-num { font-family: var(--font-mono); font-size: 32px; font-weight: 800; color: rgba(148, 163, 184, 0.1); margin-bottom: -15px; }
         .flywheel-h { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
         .flywheel-p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
 
-        .deep-dive { padding: 80px 0; }
+        .deep-dive { padding: 120px 0; }
         .section-header { text-align: center; margin-bottom: 64px; }
         .section-header h2 { font-size: 42px; font-weight: 800; margin-bottom: 16px; }
         .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-        .pillar-card { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(148, 163, 184, 0.1); padding: 32px; border-radius: 20px; transition: all 0.3s ease; }
-        .pillar-card:hover { border-color: rgba(148, 163, 184, 0.3); background: rgba(255, 255, 255, 0.04); }
+        .pillar-card { 
+            background: rgba(255, 255, 255, 0.02); 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+            padding: 32px; 
+            border-radius: 24px; 
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+            backdrop-filter: blur(8px);
+        }
+        .pillar-card:hover { 
+            border-color: rgba(255, 255, 255, 0.2); 
+            background: rgba(255, 255, 255, 0.05); 
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
         .pillar-h { font-size: 18px; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); }
         .pillar-p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
 
@@ -166,8 +180,6 @@
 
             <p class="hero-subtitle-main">Resumes and pitch decks lie real builds don’t. Launch and verify your startup on fovndX, or join fovndX × BuildFellows across 21 industry domains to build real projects, get mentor reviews, and graduate with verified proof of work.</p>
 
-
-
             <div class="dual-cards">
                 <div class="action-card" id="platform">
                     <div class="card-badge badge-startup">STARTUP OPERATING SYSTEM • WAITLIST LIVE</div>
@@ -197,66 +209,26 @@
         </div>
     </section>
 
-    <section class="deep-dive" id="inside-fovndx" style="background: radial-gradient(circle at 100% 100%, rgba(34, 197, 94, 0.03) 0%, transparent 50%);">
+    <section class="deep-dive" id="inside-fovndx">
         <div class="container">
-            <div class="section-header">
-                <span class="card-badge badge-startup" style="margin-bottom: 24px;">SYSTEM ARCHITECTURE</span>
-                <h2 style="font-size: clamp(32px, 5vw, 48px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 24px;">Built for the <span style="color: #22c55e;">1%</span> <br>Who Build the 100%.</h2>
-                <p style="max-width: 600px; margin: 0 auto 56px; color: var(--text-muted); font-size: 16px;">We don't build features for passive users. We build an operating system for the high-execution minority who drive 99% of innovation.</p>
-            </div>
+            <div class="section-header"><span class="card-badge badge-startup">STARTUP TRACK DETAILS</span><h2>Built for the 1% Who Build the 100%.</h2></div>
             <div class="grid-2x2">
-                <div class="pillar-card" style="position: relative; overflow: hidden; border-radius: 24px;">
-                    <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #22c55e;"></div>
-                    <h3 class="pillar-h">Proof Over Promises</h3>
-                    <p class="pillar-p">Replace static resumes and inflated bios with live GitHub, Figma, and deployment verification.</p>
-                </div>
-                <div class="pillar-card" style="position: relative; overflow: hidden; border-radius: 24px;">
-                    <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #22c55e;"></div>
-                    <h3 class="pillar-h">Safe Idea Sharing</h3>
-                    <p class="pillar-p">Pitch without paranoia: control who sees your roadmap with built-in confidentiality layers.</p>
-                </div>
-                <div class="pillar-card" style="position: relative; overflow: hidden; border-radius: 24px;">
-                    <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #22c55e;"></div>
-                    <h3 class="pillar-h">Execution Score</h3>
-                    <p class="pillar-p">Track consistency, shipping speed, and real builder grit in one unified startup profile.</p>
-                </div>
-                <div class="pillar-card" style="position: relative; overflow: hidden; border-radius: 24px;">
-                    <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #22c55e;"></div>
-                    <h3 class="pillar-h">Co-Founder & Talent Discovery</h3>
-                    <p class="pillar-p">Find technical partners who have actually shipped before.</p>
-                </div>
+                <div class="pillar-card"><h3 class="pillar-h">Proof Over Promises</h3><p class="pillar-p">Replace static resumes and inflated bios with live GitHub, Figma, and deployment verification.</p></div>
+                <div class="pillar-card"><h3 class="pillar-h">Safe Idea Sharing</h3><p class="pillar-p">Pitch without paranoia: control who sees your roadmap with built-in confidentiality layers.</p></div>
+                <div class="pillar-card"><h3 class="pillar-h">Execution Score</h3><p class="pillar-p">Track consistency, shipping speed, and real builder grit in one unified startup profile.</p></div>
+                <div class="pillar-card"><h3 class="pillar-h">Co-Founder & Talent Discovery</h3><p class="pillar-p">Find technical partners who have actually shipped before.</p></div>
             </div>
         </div>
     </section>
 
-    <section class="deep-dive" id="inside-fellows" style="background: radial-gradient(circle at 0% 0%, rgba(249, 115, 22, 0.03) 0%, transparent 50%);">
+    <section class="deep-dive" id="inside-fellows" style="background: rgba(249, 115, 22, 0.02);">
         <div class="container">
-            <div class="section-header">
-                <span class="card-badge badge-fellow" style="margin-bottom: 24px;">FELLOWSHIP ARCHITECTURE</span>
-                <h2 style="font-size: clamp(32px, 5vw, 48px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 24px;">Your Bridge From Campus <br>to <span style="color: #f97316;">Startup Engineering.</span></h2>
-                <p style="max-width: 600px; margin: 0 auto 56px; color: var(--text-muted); font-size: 16px;">Don't just learn. Build alongside the best. Our 4-stage track is designed to turn students into high-signal engineers.</p>
-            </div>
+            <div class="section-header"><span class="card-badge badge-fellow">FELLOWSHIP TRACK DETAILS</span><h2>Your Bridge From College Campus to Startup Engineering.</h2></div>
             <div class="grid-2x2">
-                <div class="pillar-card" style="position: relative; overflow: hidden; border-radius: 24px;">
-                    <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #f97316;"></div>
-                    <h3 class="pillar-h">01. Skill Development Track</h3>
-                    <p class="pillar-p">Foundation (4 Weeks): Structured roadmaps, tools setup, and hands-on weekly assignments for beginners.</p>
-                </div>
-                <div class="pillar-card" style="position: relative; overflow: hidden; border-radius: 24px;">
-                    <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #f97316;"></div>
-                    <h3 class="pillar-h">02. Project-Based Track</h3>
-                    <p class="pillar-p">Standard/Pro (6–8 Weeks): Individual and team-based mini projects + a deployed final capstone project.</p>
-                </div>
-                <div class="pillar-card" style="position: relative; overflow: hidden; border-radius: 24px;">
-                    <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #f97316;"></div>
-                    <h3 class="pillar-h">03. Industry Project Track</h3>
-                    <p class="pillar-p">Merit-Based: Selected top performers work on real business problems and supervised client projects.</p>
-                </div>
-                <div class="pillar-card" style="position: relative; overflow: hidden; border-radius: 24px;">
-                    <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #f97316;"></div>
-                    <h3 class="pillar-h">04. Advanced Track</h3>
-                    <p class="pillar-p">12 Weeks: Complex system architecture, deep technical reviews, viva defense, and portfolio building.</p>
-                </div>
+                <div class="pillar-card"><h3 class="pillar-h">01. Skill Development Track (4 Weeks — Foundation)</h3><p class="pillar-p">Structured learning roadmaps, tools setup, and hands-on weekly assignments for beginners.</p></div>
+                <div class="pillar-card"><h3 class="pillar-h">02. Project-Based Track (6–8 Weeks — Standard/Pro)</h3><p class="pillar-p">Individual and team-based mini projects + a deployed final capstone project.</p></div>
+                <div class="pillar-card"><h3 class="pillar-h">03. Industry Project Track (Merit-Based)</h3><p class="pillar-p">Selected top performers work on real business problems and supervised client projects.</p></div>
+                <div class="pillar-card"><h3 class="pillar-h">04. Advanced Track (12 Weeks)</h3><p class="pillar-p">Complex system architecture, deep technical reviews, viva defense, and portfolio building.</p></div>
             </div>
         </div>
     </section>
@@ -289,49 +261,39 @@
         </div>
     </section>
 
-    <section class="deep-dive" id="founder-section" style="border-top: 1px solid rgba(148,163,184,0.1); padding: 80px 0;">
+    <section class="deep-dive" id="founder-section" style="border-top: 1px solid rgba(148,163,184,0.1);">
         <div class="container">
-            <div class="section-header" style="margin-bottom: 80px;">
-                <span class="card-badge badge-startup" style="background: rgba(34, 197, 94, 0.1); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.2);">THE ARCHITECT</span>
-                <h2 style="font-size: 48px; font-weight: 800; letter-spacing: -0.03em;">Built by <span style="color: #f97316;">Builders.</span></h2>
+            <div class="section-header">
+                <span class="card-badge badge-startup">MEET THE FOUNDER</span>
+                <h2>Built by Builders.</h2>
             </div>
-            
-            <div class="founder-card-premium" style="background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%); border: 1px solid rgba(148,163,184,0.1); border-radius: 40px; padding: 64px; display: flex; gap: 64px; align-items: center; flex-wrap: wrap; position: relative; overflow: hidden; backdrop-filter: blur(10px);">
-                <!-- Decorative background element -->
-                <div style="position: absolute; top: -100px; right: -100px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(249, 115, 22, 0.05) 0%, transparent 70%); z-index: 0;"></div>
-                
-                <div style="flex: 0 0 240px; width: 240px; position: relative; z-index: 1;">
-                    <div style="position: absolute; inset: -15px; background: radial-gradient(circle, rgba(249, 115, 22, 0.15) 0%, transparent 70%); border-radius: 40px; z-index: -1; animation: logoFloat 6s ease-in-out infinite;"></div>
-                    <div style="border-radius: 32px; padding: 2px; background: linear-gradient(135deg, rgba(249, 115, 22, 0.3), transparent, rgba(34, 197, 94, 0.3));">
-                        <img src="fovndx-logo.png" alt="Rohan Chavhan" style="width: 100%; border-radius: 30px; background: #0a0a0a; display: block; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); filter: grayscale(0.2) contrast(1.1);" onmouseover="this.style.filter='grayscale(0) brightness(1.1)'; this.style.transform='scale(1.02)';" onmouseout="this.style.filter='grayscale(0.2) contrast(1.1)'; this.style.transform='scale(1)';">
-                    </div>
+            <div style="background: radial-gradient(circle at 0% 0%, rgba(249, 115, 22, 0.05) 0%, transparent 50%), rgba(255, 255, 255, 0.01); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 40px; padding: 64px; display: flex; gap: 64px; align-items: center; flex-wrap: wrap; backdrop-filter: blur(20px); position: relative; overflow: hidden;">
+                <div style="position: absolute; top: 0; right: 0; width: 300px; height: 300px; background: radial-gradient(circle, rgba(249, 115, 22, 0.03) 0%, transparent 70%); z-index: -1;"></div>
+                <div style="flex: 0 0 240px; width: 240px; position: relative;">
+                    <div style="position: absolute; inset: -20px; background: radial-gradient(circle, rgba(249, 115, 22, 0.15) 0%, transparent 70%); border-radius: 40px; z-index: -1; animation: logoFloat 6s ease-in-out infinite;"></div>
+                    <img src="WhatsApp Image 2026-12-24 at 11.49.25 AM.jpeg" alt="Rohan Chavhan" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; object-position: top; border-radius: 32px; filter: grayscale(0.2) contrast(1.1); transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1); border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 20px 40px rgba(0,0,0,0.4);" onmouseover="this.style.filter='grayscale(0) brightness(1.1)'; this.style.transform='translateY(-10px) scale(1.02)';" onmouseout="this.style.filter='grayscale(0.2) contrast(1.1)'; this.style.transform='translateY(0) scale(1)';">
                 </div>
-
-                <div style="flex: 1; min-width: 320px; position: relative; z-index: 1;">
-                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                        <h3 style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; color: #fff;">Rohan Chavhan</h3>
-                        <div style="background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.2); padding: 4px 10px; border-radius: 6px; display: flex; align-items: center; gap: 4px;">
-                            <span style="width: 6px; height: 6px; background: #22c55e; border-radius: 50%;"></span>
-                            <span style="font-size: 10px; font-weight: 700; color: #22c55e; text-transform: uppercase; letter-spacing: 0.05em;">Verified Founder</span>
-                        </div>
+                <div style="flex: 1; min-width: 300px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                        <span style="background: rgba(249, 115, 22, 0.1); color: #f97316; padding: 4px 12px; border-radius: 6px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; border: 1px solid rgba(249, 115, 22, 0.2);">CEO & FOUNDER</span>
+                        <div style="height: 1px; flex: 1; background: linear-gradient(90deg, rgba(249, 115, 22, 0.2), transparent);"></div>
                     </div>
-                    <p style="font-family: var(--font-mono); font-size: 14px; color: var(--accent-fellow); font-weight: 600; margin-bottom: 32px; letter-spacing: 0.1em; text-transform: uppercase;">Founder, fovndX & BuildFellows</p>
-                    
+                    <h3 style="font-size: 36px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.02em; color: #fff;">Rohan Chavhan</h3>
+                    <p style="color: #94a3b8; font-size: 16px; font-weight: 500; margin-bottom: 32px; font-family: var(--font-mono);">Visionary at fovndX × BuildFellows</p>
                     <div style="position: relative; margin-bottom: 40px;">
-                        <span style="position: absolute; top: -20px; left: -10px; font-size: 64px; color: rgba(249, 115, 22, 0.1); font-family: serif; pointer-events: none;">&ldquo;</span>
-                        <blockquote style="font-size: 22px; font-weight: 500; line-height: 1.6; color: #e2e8f0; border-left: 4px solid #f97316; padding-left: 28px; font-style: italic;">
-                            "We started BuildFellows to replace passive video courses with real GitHub commits, mentor code reviews, and verifiable proof-of-work that recruiters can actually inspect."
-                        </blockquote>
+                        <span style="position: absolute; top: -20px; left: -10px; font-size: 64px; color: rgba(249, 115, 22, 0.1); font-family: serif; line-height: 1;">“</span>
+                        <p style="font-size: 20px; font-weight: 500; color: #e2e8f0; line-height: 1.7; position: relative; z-index: 1;">
+                            We started BuildFellows to replace passive video courses with real GitHub commits, mentor code reviews, and verifiable proof-of-work that recruiters can actually inspect.
+                        </p>
                     </div>
-
-                    <div style="display: flex; align-items: center; gap: 24px;">
-                        <a href="https://www.linkedin.com/in/rohan-fovndx" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 10px; text-decoration: none; background: rgba(255,255,255,0.05); border: 1px solid rgba(148,163,184,0.1); padding: 12px 24px; border-radius: 14px; color: #fff; font-weight: 600; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(255,255,255,0.1)'; this.style.borderColor='rgba(255,255,255,0.2)';" onmouseout="this.style.background='rgba(255,255,255,0.05)'; this.style.borderColor='rgba(148,163,184,0.1)';">
+                    <div style="display: flex; gap: 24px; align-items: center;">
+                        <a href="https://www.linkedin.com/in/rohan-fovndx" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; background: rgba(255,255,255,0.05); padding: 12px 24px; border-radius: 12px; font-weight: 600; font-size: 14px; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s ease;" onmouseover="this.style.background='rgba(255,255,255,0.1)'; this.style.borderColor='var(--accent-fellow)';" onmouseout="this.style.background='rgba(255,255,255,0.05)'; this.style.borderColor='rgba(255,255,255,0.1)';">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                            Connect on LinkedIn
+                            LinkedIn Profile
                         </a>
-                        <div style="display: flex; flex-direction: column; gap: 2px;">
-                            <span style="font-size: 11px; color: var(--text-muted); font-weight: 500;">Building for the next</span>
-                            <span style="font-size: 13px; color: #fff; font-weight: 700;">100M Builders.</span>
+                        <div style="display: flex; flex-direction: column;">
+                            <span style="font-size: 11px; color: #64748b; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em;">Direct Support</span>
+                            <a href="https://wa.me/918010781230" target="_blank" style="font-size: 14px; color: #22c55e; text-decoration: none; font-weight: 700;">+91 8010781230</a>
                         </div>
                     </div>
                 </div>
@@ -339,35 +301,26 @@
         </div>
     </section>
 
-    <section class="container" style="padding: 100px 24px;">
-        <div class="final-cta-premium" style="background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%); border: 1px solid rgba(148,163,184,0.1); border-radius: 48px; padding: 80px 40px; text-align: center; position: relative; overflow: hidden; backdrop-filter: blur(20px);">
-            <!-- Decorative Glows -->
-            <div style="position: absolute; top: -50%; left: -20%; width: 60%; height: 200%; background: radial-gradient(circle, rgba(34, 197, 94, 0.05) 0%, transparent 70%); pointer-events: none;"></div>
-            <div style="position: absolute; bottom: -50%; right: -20%; width: 60%; height: 200%; background: radial-gradient(circle, rgba(249, 115, 22, 0.05) 0%, transparent 70%); pointer-events: none;"></div>
-
-            <div style="position: relative; z-index: 2;">
-                <span class="hero-pill-badge" style="background: rgba(255,255,255,0.05); color: #fff; border-color: rgba(255,255,255,0.2); margin-bottom: 24px;">READY TO SHIP?</span>
-                <h2 style="font-size: clamp(32px, 6vw, 56px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 24px;">The Future Belongs to <br><span style="color: #f97316;">The Builders.</span></h2>
-                <p style="max-width: 650px; margin: 0 auto 48px; color: var(--text-muted); font-size: 18px; line-height: 1.6;">Whether you're launching your first startup or building your first production-grade app, do it with verified proof. No resumes, just real builds.</p>
-                
-                <div class="final-buttons" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-                    <a href="platform.html" class="final-btn" style="background: #fff; color: #000; padding: 18px 36px; border-radius: 16px; font-weight: 800; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 10px 30px rgba(255,255,255,0.1);">Join fovndX Waitlist →</a>
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="final-btn" style="background: #f97316; color: #fff; padding: 18px 36px; border-radius: 16px; font-weight: 800; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 10px 30px rgba(249, 115, 22, 0.2);">Apply for BuildFellows →</a>
+    <section class="container">
+        <div class="final-cta" style="align-items: center; text-align: center; padding: 120px 0;">
+            <div class="manifesto-header" style="justify-content: center; flex-direction: column; gap: 8px;">
+                <button class="manifesto-trigger active" id="manifestoToggle" style="margin-bottom: 16px;">
+                    <span class="icon" style="display: inline-block; font-size: 11px;">+</span>
+                    READ OUR HONEST POSITIONING
+                </button>
+            </div>
+            
+            <div class="manifesto-content active" id="manifestoContent" style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <div style="background: rgba(249, 115, 22, 0.1); color: var(--accent-fellow); border: 1px solid rgba(249, 115, 22, 0.2); padding: 6px 16px; border-radius: 100px; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; display: inline-block; margin-bottom: 24px; text-transform: uppercase;">
+                    Why we focus on real builds over fake placement promises
                 </div>
-
-                <div style="margin-top: 48px; display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; opacity: 0.8;">
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                        <span style="color: #22c55e;">●</span>
-                        <span style="font-size: 13px; font-weight: 600; color: var(--text-secondary);">Batch 2026–27 Open</span>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                        <span style="color: #f97316;">●</span>
-                        <span style="font-size: 13px; font-weight: 600; color: var(--text-secondary);">21 Industry Domains</span>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                        <span style="color: #3b82f6;">●</span>
-                        <span style="font-size: 13px; font-weight: 600; color: var(--text-secondary);">Verifiable Credentials</span>
-                    </div>
+                <h2 style="margin-bottom: 24px; font-size: clamp(32px, 5vw, 48px); font-weight: 800; line-height: 1.1;">No Fake Job Guarantees. <br><span style="color: var(--accent-fellow);">Just Unshakeable Proof of Work.</span></h2>
+                <p style="max-width: 700px; margin: 0 auto 48px; line-height: 1.7; font-size: 18px; color: var(--text-secondary);">
+                    We do not sell false placement promises or passive video courses. BuildFellows provides structured real-world problem statements, milestone reviews, and a public GitHub + credential trail that proves your engineering grit to the world.
+                </p>
+                <div class="final-buttons" style="justify-content: center;">
+                    <a href="platform.html" class="final-btn btn-white">Join fovndX Waitlist →</a>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="final-btn btn-accent">Apply for this Domain →</a>
                 </div>
             </div>
         </div>
@@ -392,5 +345,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="hero-bot.js"></script>
 </body>
 </html>
