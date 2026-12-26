@@ -378,22 +378,22 @@
             </div>
 
             <!-- Execution Metrics Grid -->
-            <div style="margin-top: 120px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;">
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 32px; border-radius: 24px; text-align: center;">
-                    <div style="font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 8px;">620+</div>
-                    <div style="font-family: var(--font-mono); font-size: 10px; color: var(--accent-startup); letter-spacing: 0.1em; text-transform: uppercase;">Founders in Waitlist</div>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">620+</div>
+                    <div class="metric-label" style="color: var(--accent-startup);">Founders in Waitlist</div>
                 </div>
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 32px; border-radius: 24px; text-align: center;">
-                    <div style="font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 8px;">21</div>
-                    <div style="font-family: var(--font-mono); font-size: 10px; color: var(--accent-fellow); letter-spacing: 0.1em; text-transform: uppercase;">Industry Domains</div>
+                <div class="metric-card">
+                    <div class="metric-value">21</div>
+                    <div class="metric-label" style="color: var(--accent-fellow);">Industry Domains</div>
                 </div>
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 32px; border-radius: 24px; text-align: center;">
-                    <div style="font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 8px;">1.4M+</div>
-                    <div style="font-family: var(--font-mono); font-size: 10px; color: #94a3b8; letter-spacing: 0.1em; text-transform: uppercase;">Lines of Code Proven</div>
+                <div class="metric-card">
+                    <div class="metric-value">1.4M+</div>
+                    <div class="metric-label">Lines of Code Proven</div>
                 </div>
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 32px; border-radius: 24px; text-align: center;">
-                    <div style="font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 8px;">4.9/5</div>
-                    <div style="font-family: var(--font-mono); font-size: 10px; color: #94a3b8; letter-spacing: 0.1em; text-transform: uppercase;">Mentor Satisfaction</div>
+                <div class="metric-card">
+                    <div class="metric-value">4.9/5</div>
+                    <div class="metric-label">Mentor Satisfaction</div>
                 </div>
             </div>
         </div>
@@ -431,31 +431,31 @@
                 <h2>What Real Execution Looks Like.</h2>
                 <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">Don't just take our word for it. Hear from founders and builders who are shipping real software every day.</p>
             </div>
-            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 32px; border-radius: 24px;">
-                    <p style="font-style: italic; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6;">"BuildFellows changed how I code. From basic tutorials to shipping real projects on GitHub, the 8-week journey was a complete transformation."</p>
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        <div>
-                            <div style="font-weight: 700; font-size: 14px;">Karan P.</div>
-                            <div style="font-size: 12px; color: var(--text-muted);">Frontend Fellow</div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <p class="review-text">"BuildFellows changed how I code. From basic tutorials to shipping real projects on GitHub, the 8-week journey was a complete transformation."</p>
+                    <div class="review-author">
+                        <div class="author-info">
+                            <div class="author-name">Karan P.</div>
+                            <div class="author-role">Frontend Fellow</div>
                         </div>
                     </div>
                 </div>
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 32px; border-radius: 24px;">
-                    <p style="font-style: italic; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6;">"The mentor reviews were a game-changer. Seeing my code improve every week gave me the confidence to build production-grade software."</p>
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        <div>
-                            <div style="font-weight: 700; font-size: 14px;">Sneha R.</div>
-                            <div style="font-size: 12px; color: var(--text-muted);">Backend Fellow</div>
+                <div class="review-card">
+                    <p class="review-text">"The mentor reviews were a game-changer. Seeing my code improve every week gave me the confidence to build production-grade software."</p>
+                    <div class="review-author">
+                        <div class="author-info">
+                            <div class="author-name">Sneha R.</div>
+                            <div class="author-role">Backend Fellow</div>
                         </div>
                     </div>
                 </div>
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 32px; border-radius: 24px;">
-                    <p style="font-style: italic; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6;">"The structured track and real-world projects helped me land my first internship. It's the best bridge between college and industry."</p>
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        <div>
-                            <div style="font-weight: 700; font-size: 14px;">Vicky S.</div>
-                            <div style="font-size: 12px; color: var(--text-muted);">Full-Stack Fellow</div>
+                <div class="review-card">
+                    <p class="review-text">"The structured track and real-world projects helped me land my first internship. It's the best bridge between college and industry."</p>
+                    <div class="review-author">
+                        <div class="author-info">
+                            <div class="author-name">Vicky S.</div>
+                            <div class="author-role">Full-Stack Fellow</div>
                         </div>
                     </div>
                 </div>
