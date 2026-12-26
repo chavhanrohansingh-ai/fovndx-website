@@ -210,7 +210,28 @@
         .aud-card:hover { background: rgba(255,255,255,0.04); }
         .aud-tag { font-family: var(--font-mono); font-size: 10px; color: var(--accent-green); margin-bottom: 16px; display: block; }
         .aud-h { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
-        .aud-p { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+        /* Mobile Fixes */
+        @media (max-width: 768px) {
+            .hero { padding: 120px 0 60px !important; }
+            .h-title { font-size: 36px !important; }
+            .proof-grid, .audience-grid, .pillar-grid, .power-grid { 
+                grid-template-columns: 1fr !important; 
+                gap: 20px !important;
+            }
+            .btn { width: 100% !important; justify-content: center !important; }
+            .cta-group { flex-direction: column !important; }
+            .grit-breakdown, .stream-container, .aud-card, .pillar-card { 
+                padding: 20px !important; 
+            }
+            .navbar-content { height: 72px !important; }
+            .logo-img { width: 140px !important; }
+            .aud-card[style*="grid-column: span 3"] {
+                grid-column: span 1 !important;
+            }
+            .proof-grid[style*="grid-template-columns: 1fr 1.5fr"] {
+                grid-template-columns: 1fr !important;
+            }
+        }
 
         /* Roadmap */
         .roadmap-container { display: flex; flex-direction: column; gap: 40px; max-width: 900px; margin: 0 auto; position: relative; }

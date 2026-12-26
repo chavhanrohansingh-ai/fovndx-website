@@ -1196,7 +1196,113 @@ body::after {
     font-weight: 700;
 }
 
+/* --- Responsive Overrides --- */
+
+@media (max-width: 1024px) {
+    .for-all-layout, 
+    .dual-cards, 
+    .flywheel-grid, 
+    .grid-2x2, 
+    .faq-split,
+    .proof-grid,
+    .audience-grid,
+    .power-grid,
+    .pillar-grid {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+    }
+}
+
 @media (max-width: 768px) {
+    .container {
+        padding: 0 20px;
+    }
+
+    .navbar-content {
+        height: 72px;
+    }
+
+    .logo-img {
+        width: 140px;
+        transform: scale(1.1) !important;
+    }
+
+    .hero-headline h1 {
+        font-size: clamp(32px, 10vw, 48px) !important;
+        line-height: 1.1;
+    }
+
+    .hero-subheadline {
+        font-size: 15px;
+        margin: 24px auto 40px;
+        padding: 0 10px;
+    }
+
+    .interaction-matrix {
+        padding: 24px;
+        border-radius: 20px;
+    }
+
+    .role-tabs {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 4px;
+    }
+
+    .role-tab {
+        padding: 10px 14px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    /* Section Headers */
+    .section-h, .hero-title-main, .h-title {
+        font-size: clamp(28px, 8vw, 40px) !important;
+    }
+
+    /* Buttons */
+    .btn, .final-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 14px 24px;
+        font-size: 14px;
+    }
+
+    .cta-group, .final-buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    /* Cards */
+    .action-card, .pillar-card, .aud-card, .power-card {
+        padding: 24px !important;
+    }
+
+    /* Footer */
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 24px;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
+    /* Custom Mobile Utilities */
+    .mobile-hide { display: none !important; }
+    .mobile-show { display: block !important; }
+}
+
+@media (max-width: 480px) {
+    .hero-headline h1 {
+        font-size: 32px !important;
+    }
+    
+    .card-h2, .card-h {
+        font-size: 22px !important;
+    }
+}
     .astryx-glass-card {
         padding: 24px;
         border-radius: 20px;
