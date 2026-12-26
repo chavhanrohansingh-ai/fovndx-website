@@ -312,6 +312,13 @@ document.addEventListener('DOMContentLoaded', function() {
         'tempmail.com.za'
     ];
 
+    // Security Helper: Sanitize HTML
+    function sanitizeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    }
+
     // Waitlist storage functions
     function getWaitlist() {
         const waitlist = localStorage.getItem('fovndx_waitlist');
@@ -322,7 +329,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const waitlist = getWaitlist();
         const newEntry = {
             id: Date.now(),
-            email: email,
+            email: sanitizeHTML(email), // Sanitize email on save
             role: role,
             timestamp: new Date().toISOString(),
             date: new Date().toLocaleString('en-IN')
@@ -376,13 +383,23 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         
         document.getElementById('clear-waitlist').addEventListener('click', () => {
-            if (confirm('Are you sure you want to clear all waitlist data?')) {
+            const pass = prompt('Enter Admin Password to clear data:');
+            if (pass === 'fovndx2026') { // Basic security check
                 localStorage.removeItem('fovndx_waitlist');
                 updateAdminPanel();
+            } else {
+                alert('Unauthorized');
             }
         });
         
-        document.getElementById('export-waitlist').addEventListener('click', exportWaitlistCSV);
+        document.getElementById('export-waitlist').addEventListener('click', () => {
+            const pass = prompt('Enter Admin Password to export:');
+            if (pass === 'fovndx2026') {
+                exportWaitlistCSV();
+            } else {
+                alert('Unauthorized');
+            }
+        });
         
         return panel;
     }
@@ -438,10 +455,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 const style = roleStyles[entry.role] || roleStyles.founder;
                 return `
                 <div style="padding: 16px; border-bottom: 1px solid rgba(255,255,255,0.06);">
-                    <div style="font-weight: 600; color: white;">${entry.email}</div>
+                    <div style="font-weight: 600; color: white;">${sanitizeHTML(entry.email)}</div>
                     <div style="font-size: 12px; color: #a1a1aa; margin-top: 6px; display: flex; align-items: center; gap: 12px;">
-                        <span style="background: ${style.bg}; color: ${style.color}; padding: 4px 10px; border-radius: 100px; text-transform: capitalize; font-size: 11px; font-weight: 600; border: 1px solid ${style.border};">${entry.role}</span>
-                        <span>${entry.date}</span>
+                        <span style="background: ${style.bg}; color: ${style.color}; padding: 4px 10px; border-radius: 100px; text-transform: capitalize; font-size: 11px; font-weight: 600; border: 1px solid ${style.border};">${sanitizeHTML(entry.role)}</span>
+                        <span>${sanitizeHTML(entry.date)}</span>
                     </div>
                 </div>
             `}).join('');

@@ -74,9 +74,9 @@
         contact: {
             keywords: ['contact', 'email', 'whatsapp', 'support', 'help', 'phone', 'number'],
             responses: {
-                en: "Email us at buildfellows.official@gmail.com or WhatsApp +91 8010781230.",
-                hi: "Humein buildfellows.official@gmail.com par mail karein ya WhatsApp (+91 8010781230) par message karein.",
-                hn: "Mail kar do buildfellows.official@gmail.com par ya WhatsApp: +91 8010781230."
+                en: "Email us at buildfellows.official@gmail.com or Join our WhatsApp Community: https://chat.whatsapp.com/IYz6LKbTQZJ9n6iEL6lnp0?s=cl&p=a&iam=2",
+                hi: "Humein buildfellows.official@gmail.com par mail karein ya humari WhatsApp Community join karein: https://chat.whatsapp.com/IYz6LKbTQZJ9n6iEL6lnp0?s=cl&p=a&iam=2",
+                hn: "Mail kar do buildfellows.official@gmail.com par ya WhatsApp Community join kar lo: https://chat.whatsapp.com/IYz6LKbTQZJ9n6iEL6lnp0?s=cl&p=a&iam=2"
             }
         }
     };
@@ -134,14 +134,14 @@
                     <div style="background: rgba(255,255,255,0.03); padding: 18px 24px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between;">
                         <div style="display: flex; align-items: center; gap: 12px;">
                             <div style="position: relative;">
-                                <div style="width: 40px; height: 40px; border-radius: 12px; overflow: hidden; border: 1.5px solid #f97316; box-shadow: 0 0 15px rgba(249, 115, 22, 0.3);">
-                                    <img src="ceo-profile.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="CEO">
+                                <div style="width: 40px; height: 40px; border-radius: 12px; overflow: hidden; border: 1.5px solid #f97316; background: #111; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(249, 115, 22, 0.3);">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg>
                                 </div>
                                 <div style="position: absolute; bottom: -2px; right: -2px; width: 10px; height: 10px; background: #22c55e; border-radius: 50%; border: 2px solid #0a0a0a;"></div>
                             </div>
                             <div>
-                                <div style="color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 0.02em;">ROHAN (CEO)</div>
-                                <div style="color: #22c55e; font-size: 10px; font-weight: 600; letter-spacing: 0.05em;">ONLINE</div>
+                                <div style="color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 0.02em;">HERO AI</div>
+                                <div style="color: #22c55e; font-size: 10px; font-weight: 600; letter-spacing: 0.05em;">SYSTEM ACTIVE</div>
                             </div>
                         </div>
                         <button id="close-chat" style="background: none; border: none; color: #71717a; cursor: pointer; font-size: 20px; transition: color 0.2s;">&times;</button>
@@ -153,9 +153,9 @@
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>
                             APPLY NOW
                         </a>
-                        <a href="https://wa.me/918010781230" target="_blank" style="flex: 1; background: #22c55e; color: #fff; text-decoration: none; font-size: 11px; font-weight: 700; padding: 8px; border-radius: 8px; text-align: center; display: flex; align-items: center; justify-content: center; gap: 5px; transition: all 0.3s ease;">
+                        <a href="https://chat.whatsapp.com/IYz6LKbTQZJ9n6iEL6lnp0?s=cl&p=a&iam=2" target="_blank" style="flex: 1; background: #22c55e; color: #fff; text-decoration: none; font-size: 11px; font-weight: 700; padding: 8px; border-radius: 8px; text-align: center; display: flex; align-items: center; justify-content: center; gap: 5px; transition: all 0.3s ease;">
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-                            WHATSAPP
+                            COMMUNITY
                         </a>
                     </div>
                     
@@ -182,7 +182,16 @@
 
                 <!-- Floating Trigger -->
                 <button id="hero-chat-trigger" style="width: 65px; height: 65px; background: #f97316; border: none; border-radius: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 15px 30px rgba(249, 115, 22, 0.35); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; padding: 0;">
-                    <img id="trigger-icon-img" src="ceo-profile.jpg" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" alt="CEO">
+                    <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #f97316;">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 8V4H8"></path>
+                            <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+                            <path d="M2 14h2"></path>
+                            <path d="M20 14h2"></path>
+                            <path d="M15 13v2"></path>
+                            <path d="M9 13v2"></path>
+                        </svg>
+                    </div>
                 </button>
             </div>
         `;
@@ -250,11 +259,13 @@
             
             if (sender === 'user') {
                 msgDiv.style.cssText = "background: #f97316; padding: 14px 18px; border-radius: 18px 18px 4px 18px; color: #fff; font-size: 13.5px; max-width: 85%; line-height: 1.5; align-self: flex-end; box-shadow: 0 8px 16px -4px rgba(249, 115, 22, 0.3); font-weight: 500;";
+                msgDiv.textContent = text;
             } else {
                 msgDiv.style.cssText = "background: rgba(255,255,255,0.05); padding: 14px 18px; border-radius: 18px 18px 18px 4px; color: #d4d4d8; font-size: 13.5px; max-width: 85%; line-height: 1.6; border: 1px solid rgba(255,255,255,0.08); align-self: flex-start;";
+                // For bot messages, we allow safe HTML like <br> and <strong> from our KB
+                msgDiv.innerHTML = text.replace(/\n/g, '<br>');
             }
             
-            msgDiv.innerHTML = text.replace(/\n/g, '<br>');
             messagesContainer.appendChild(msgDiv);
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
             

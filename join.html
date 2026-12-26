@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join fovndX | India's Startup OS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #000;
+            --accent: #00c97a;
+            --border: rgba(255,255,255,0.1);
+        }
+        body { background: var(--bg); color: #fff; font-family: 'Inter', sans-serif; }
+        .form-container { max-width: 600px; margin: 100px auto; padding: 40px; background: #050505; border: 1px solid var(--border); border-radius: 32px; }
+        .form-h { font-family: 'Space Grotesk'; font-size: 32px; margin-bottom: 8px; }
+        .form-p { color: #888; font-size: 14px; margin-bottom: 40px; }
+        .input-group { margin-bottom: 24px; }
+        label { display: block; font-family: 'JetBrains Mono'; font-size: 12px; color: var(--accent); margin-bottom: 8px; text-transform: uppercase; }
+        input, select, textarea { width: 100%; background: #111; border: 1px solid var(--border); padding: 16px; border-radius: 12px; color: #fff; font-family: inherit; }
+        input:focus { border-color: var(--accent); outline: none; }
+        .btn-submit { width: 100%; background: #fff; color: #000; border: none; padding: 18px; border-radius: 12px; font-weight: 800; cursor: pointer; transition: 0.3s; margin-top: 20px; }
+        .btn-submit:hover { transform: scale(1.02); background: var(--accent); }
+        .success-msg { display: none; text-align: center; padding: 40px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-container" id="applyForm">
+            <h1 class="form-h">Join the Protocol.</h1>
+            <p class="form-p">Stop pitching. Start proving. Fill in your details to secure your spot in Batch 0.</p>
+            
+            <form onsubmit="handleForm(event)">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" required placeholder="Rohan Chavhan">
+                </div>
+                
+                <div class="input-group">
+                    <label>E-mail Address</label>
+                    <input type="email" id="email" required placeholder="rohan@fovndx.com">
+                </div>
+
+                <div class="input-group">
+                    <label>Role in Ecosystem</label>
+                    <select id="role" required>
+                        <option value="">Select your primary role</option>
+                        <option value="founder">Founder (Idea/Early Stage)</option>
+                        <option value="developer">Technical Co-founder / Developer</option>
+                        <option value="designer">Product / UI UX Designer</option>
+                        <option value="investor">Angel Investor / VC</option>
+                        <option value="mentor">Mentor / Advisor</option>
+                        <option value="student">Campus Builder (Student)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Primary Tool Link (GitHub / Figma / LinkedIn)</label>
+                    <input type="url" id="link" required placeholder="https://github.com/yourname">
+                </div>
+
+                <div class="input-group">
+                    <label>What are you building? (Or your area of expertise)</label>
+                    <textarea id="about" rows="4" required placeholder="Briefly describe your current project or skills..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Initialize Onboarding →</button>
+            </form>
+        </div>
+
+        <div class="success-msg" id="successMsg">
+            <h1 style="color: var(--accent); font-size: 48px;">✓</h1>
+            <h2 class="form-h">Signal Received.</h2>
+            <p class="form-p">Your application has been anchored. Our team will review your proof-of-work and get in touch.</p>
+            <a href="platform.html" style="color: #fff; text-decoration: underline;">Back to Platform</a>
+        </div>
+    </div>
+
+    <script>
+        function handleForm(e) {
+            e.preventDefault();
+            const data = {
+                id: Date.now(),
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                role: document.getElementById('role').value,
+                link: document.getElementById('link').value,
+                about: document.getElementById('about').value,
+                status: 'Pending',
+                date: new Date().toLocaleString()
+            };
+
+            // Save to LocalStorage for Admin Panel to read
+            let applications = JSON.parse(localStorage.getItem('fovndx_apps') || '[]');
+            applications.push(data);
+            localStorage.setItem('fovndx_apps', JSON.stringify(applications));
+
+            document.getElementById('applyForm').style.display = 'none';
+            document.getElementById('successMsg').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
