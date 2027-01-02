@@ -5,87 +5,25 @@
  */
 
 (function() {
-    // 1. Knowledge Base
-    const KB = {
-        greetings: {
-            keywords: ['hi', 'hello', 'hey', 'namaste', 'halo', 'hero', 'start'],
-            responses: {
-                en: "Hello! I'm Hero, your fovndX assistant. How can I help you today?",
-                hi: "Namaste! Main Hero hoon, aapka fovndX assistant. Main aapki kya madad kar sakta hoon?",
-                hn: "Hey! Main Hero hoon, fovndX assistant. Batao, kya help chahiye?"
-            }
-        },
-        about: {
-            keywords: ['what is fovndx', 'fovndx kya hai', 'about', 'platform', 'startup os', 'kaise kaam karta hai'],
-            responses: {
-                en: "fovndX is India's first Startup Operating System. It replaces resumes with verified 'Proof of Work' and helps founders prove their execution to investors.",
-                hi: "fovndX India ka pehla Startup Operating System hai. Yeh resumes ki jagah 'Proof of Work' use karta hai aur founders ko unka kaam investors ko dikhane mein madad karta hai.",
-                hn: "fovndX ek startup operating system hai jo resumes ko 'Proof of Work' se replace karta hai. Isse founders apna execution investors ko prove kar sakte hain."
-            }
-        },
-        buildfellows: {
-            keywords: ['buildfellows', 'internship', 'program', 'student', 'course', 'training', 'fellowship'],
-            responses: {
-                en: "BuildFellows is an industry-oriented internship program across 21 domains. You build real projects, get mentor reviews, and earn a verified certificate.",
-                hi: "BuildFellows ek industry-oriented internship program hai 21 domains mein. Aap real projects banate hain, mentors se feedback lete hain aur verified certificate pate hain.",
-                hn: "BuildFellows 21 domains mein industry internship hai. Yahan aap real projects banate ho, mentors aapka kaam review karte hain aur aapko verified certificate milta hai."
-            }
-        },
-        gritscore: {
-            keywords: ['grit score', 'score', 'metric', 'points', 'grit', 'velocity'],
-            responses: {
-                en: "Grit Score is an AI-driven metric (0-100) that analyzes your execution velocity. High scores unlock direct connections to Tier-1 investors.",
-                hi: "Grit Score ek AI-driven metric hai jo aapke kaam ki speed aur quality check karta hai. High score hone par aapko bade investors se connect kiya jata hai.",
-                hn: "Grit Score aapka execution velocity batata hai. Agar score achha hai toh top investors se direct connection milta hai."
-            }
-        },
-        protection: {
-            keywords: ['protect', 'idea', 'vault', 'security', 'theft', 'safe', 'nda'],
-            responses: {
-                en: "We use a 2-Tier Protection System: a public teaser for interest and a 'Vault' for core IP. Access requires a 1-click digital NDA.",
-                hi: "Hum 2-Tier Protection use karte hain: public teaser interest ke liye aur 'Vault' core idea ke liye. Access ke liye digital NDA sign karna zaroori hai.",
-                hn: "Idea safe rakhne ke liye 'Vault' aur public teaser ka system hai. Bina digital NDA ke core IP koi nahi dekh sakta."
-            }
-        },
-        domains: {
-            keywords: ['domains', 'fields', 'subjects', 'python', 'java', 'react', 'design', 'ai', 'ml', 'cybersecurity', 'full stack', 'devops'],
-            responses: {
-                en: "We offer 21 domains including Full Stack, AI/ML, UI/UX, CyberSecurity, Cloud/DevOps, and Business Analytics.",
-                hi: "Hum 21 domains offer karte hain jaise Full Stack, AI/ML, UI/UX, aur CyberSecurity.",
-                hn: "Total 21 domains hain - Full Stack, Python, AI/ML, UI/UX, CyberSecurity, etc. Sabme real projects milenge."
-            }
-        },
-        interview: {
-            keywords: ['interview', 'selection', 'grit check', 'process', 'hiring', 'audit'],
-            responses: {
-                en: "We do 'Grit Checks', not HR interviews. It's an execution audit where you show live code or design files instead of PowerPoints.",
-                hi: "Hum normal HR interview nahi, 'Grit Check' karte hain. Ismein aapko apna live code ya kaam dikhana hota hai.",
-                hn: "Yahan HR interview nahi 'Grit Check' hota hai. Aapko apna real kaam dikhana padega, baaton se kaam nahi chalega."
-            }
-        },
-        apply: {
-            keywords: ['apply', 'join', 'register', 'form', 'waitlist', 'how to', 'registration', 'kaise apply karu'],
-            responses: {
-                en: "Apply by clicking 'Join Waitlist' on the homepage or fill the Google Form in the BuildFellows section.",
-                hi: "Aap homepage par 'Join Waitlist' button par click karke ya BuildFellows section mein Google Form bhar kar apply kar sakte hain.",
-                hn: "Apply karne ke liye homepage par 'Join Waitlist' ya BuildFellows page par jaake form bhar do."
-            }
-        },
-        contact: {
-            keywords: ['contact', 'email', 'whatsapp', 'support', 'help', 'phone', 'number'],
-            responses: {
-                en: "Email us at buildfellows.official@gmail.com or Join our WhatsApp Community: https://chat.whatsapp.com/IYz6LKbTQZJ9n6iEL6lnp0?s=cl&p=a&iam=2",
-                hi: "Humein buildfellows.official@gmail.com par mail karein ya humari WhatsApp Community join karein: https://chat.whatsapp.com/IYz6LKbTQZJ9n6iEL6lnp0?s=cl&p=a&iam=2",
-                hn: "Mail kar do buildfellows.official@gmail.com par ya WhatsApp Community join kar lo: https://chat.whatsapp.com/IYz6LKbTQZJ9n6iEL6lnp0?s=cl&p=a&iam=2"
-            }
-        }
-    };
-
-    const DEFAULT_RESPONSE = {
+    // 1. Knowledge Base - Loaded from JSON
+    let KB = {};
+    let DEFAULT_RESPONSE = {
         en: "I'm still learning! Can you ask specifically about fovndX, BuildFellows, or the registration process?",
         hi: "Main abhi seekh raha hoon. Kya aap fovndX, BuildFellows ya registration ke baare mein puch sakte hain?",
         hn: "Abhi seekh raha hoon bro. fovndX, BuildFellows ya application process ke baare mein pucho toh sahi bata paunga."
     };
+
+    async function loadKB() {
+        try {
+            const response = await fetch('data/knowledge-base.json');
+            KB = await response.json();
+            console.log('Hero Bot Knowledge Base loaded');
+        } catch (error) {
+            console.error('Error loading KB:', error);
+        }
+    }
+
+    loadKB();
 
     let chatHistory = [];
 
@@ -115,6 +53,27 @@
             }
             .user-msg {
                 animation: slideInRight 0.3s ease forwards;
+            }
+            .typing-indicator {
+                display: flex;
+                gap: 4px;
+                padding: 10px 14px;
+                background: rgba(255,255,255,0.04);
+                border-radius: 12px;
+                width: fit-content;
+            }
+            .dot {
+                width: 6px;
+                height: 6px;
+                background: #f97316;
+                border-radius: 50%;
+                animation: bounce 1.4s infinite ease-in-out both;
+            }
+            .dot:nth-child(1) { animation-delay: -0.32s; }
+            .dot:nth-child(2) { animation-delay: -0.16s; }
+            @keyframes bounce {
+                0%, 80%, 100% { transform: scale(0); }
+                40% { transform: scale(1.0); }
             }
             @keyframes slideInLeft {
                 from { opacity: 0; transform: translateX(-10px); }
@@ -162,7 +121,7 @@
                     <!-- Messages Area -->
                     <div id="chat-messages" style="flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; scroll-behavior: smooth;">
                         <div class="bot-msg" style="background: rgba(255,255,255,0.04); padding: 14px 18px; border-radius: 18px 18px 18px 4px; color: #d4d4d8; font-size: 13.5px; max-width: 85%; line-height: 1.6; border: 1px solid rgba(255,255,255,0.05); shadow: 0 4px 6px rgba(0,0,0,0.1);">
-                            Namaste! I'm <strong>Hero</strong>, your execution assistant. <br><br>Puchiye, main fovndX ya BuildFellows ke baare mein kaise help kar sakta hoon? (English/Hindi/Hinglish)
+                            Namaste! I'm <strong>Hero</strong>, your execution assistant. <br><br>Puchiye, main fovndX ya BuildFellows ke baare mein kaise help kar sakta hoon? (Saara data verified aur live hai!)
                         </div>
                     </div>
 
@@ -241,11 +200,18 @@
             addMessage(text, 'user');
             input.value = '';
 
-            // Bot Thinking
+            // Bot Thinking Animation
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'bot-msg typing-indicator';
+            typingDiv.innerHTML = '<div class="dot"></div><div class="dot"></div><div class="dot"></div>';
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
             setTimeout(() => {
+                messagesContainer.removeChild(typingDiv);
                 const response = getResponse(text);
                 addMessage(response, 'bot');
-            }, 650);
+            }, 1200);
         };
 
         sendBtn.addEventListener('click', sendMessage);
@@ -262,7 +228,7 @@
                 msgDiv.textContent = text;
             } else {
                 msgDiv.style.cssText = "background: rgba(255,255,255,0.05); padding: 14px 18px; border-radius: 18px 18px 18px 4px; color: #d4d4d8; font-size: 13.5px; max-width: 85%; line-height: 1.6; border: 1px solid rgba(255,255,255,0.08); align-self: flex-start;";
-                // For bot messages, we allow safe HTML like <br> and <strong> from our KB
+                // Allow bold and breaks
                 msgDiv.innerHTML = text.replace(/\n/g, '<br>');
             }
             
@@ -271,7 +237,7 @@
             
             // Track history
             chatHistory.push({ sender, text });
-            if (chatHistory.length > 10) chatHistory.shift(); // Keep last 10 messages
+            if (chatHistory.length > 10) chatHistory.shift();
         }
 
         function getResponse(userInput) {
@@ -279,8 +245,8 @@
             
             // 1. Language Detection
             let lang = 'hn';
-            if (inputLower.match(/(kya|kaise|hai|hu|batao|pucho|yaar|nahi|kyu|kab)/)) lang = 'hn';
             if (inputLower.match(/(what|is|how|tell|me|about|why|when|where)/)) lang = 'en';
+            if (inputLower.match(/(kya|kaise|hai|hu|batao|pucho|yaar|nahi|kyu|kab)/)) lang = 'hi';
 
             // 2. Direct Keyword Match
             for (const category in KB) {
@@ -290,22 +256,15 @@
                 }
             }
 
-            // 3. Context Awareness (Simple History Check)
-            if (chatHistory.length > 0) {
-                const lastMsg = chatHistory[chatHistory.length - 2]?.text?.toLowerCase() || "";
+            // 3. Context Awareness
+            if (chatHistory.length > 1) {
+                const lastUserMsg = chatHistory[chatHistory.length - 2]?.text?.toLowerCase() || "";
                 
-                // If last bot response was about "About" and user asks "Kaise apply kare?"
-                if (lastMsg.includes("fovndx") && inputLower.match(/(kaise|how|apply|join)/)) {
-                    return KB.apply.responses[lang];
-                }
-                
-                // If user asks "Aur?" or "Toh?" or "More?"
-                if (inputLower.match(/(aur|more|toh|fir|then|and)/) && chatHistory.length >= 2) {
-                    return lang === 'hn' ? "Aap specific domains, Grit Score ya Idea Vault ke baare mein puch sakte hain." : "You can ask specifically about Grit Score, Idea Vault, or the 21 domains.";
+                if (lastUserMsg.includes("fovndx") && inputLower.match(/(kaise|how|apply|join)/)) {
+                    return KB.apply.responses[lang] || KB.apply.responses['en'];
                 }
             }
 
-            // 4. Default
             return DEFAULT_RESPONSE[lang] || DEFAULT_RESPONSE['en'];
         }
     }

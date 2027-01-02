@@ -1,0 +1,170 @@
+{
+    "full-stack": {
+        "title": "Full Stack Web Development",
+        "learn": "Frontend architecture, responsive UI, RESTful APIs, authentication, relational/NoSQL databases, Git workflow, and cloud deployment.",
+        "tools": "HTML5, CSS3, JavaScript (ES6+), React, Node.js, Express, MongoDB / PostgreSQL, Git & GitHub.",
+        "mini1": "Personal Developer Portfolio Website",
+        "mini2": "Responsive Business Landing Page with Lead Form",
+        "capstone": "Full-Stack Student & Course Management Portal (Role-based auth, admin dashboard, CRUD, search/filter & live deployment)"
+    },
+    "python": {
+        "title": "Python Development",
+        "learn": "Core Python, Object-Oriented Programming (OOP), file & exception handling, REST API development, database integration, and task automation.",
+        "tools": "Python 3, Flask / FastAPI, SQLite / PostgreSQL, Requests, Pandas, Git.",
+        "mini1": "Automated File & Folder Organizer Script",
+        "mini2": "CLI / Web Personal Expense Tracker",
+        "capstone": "Employee & Task Management API System (Authentication, role permissions, reporting & documentation)"
+    },
+    "java": {
+        "title": "Java Development",
+        "learn": "Core Java, OOP principles, Java Collections, exception handling, JDBC database connectivity, and Spring Boot REST APIs.",
+        "tools": "Java (JDK 17+), IntelliJ IDEA / Eclipse, Spring Boot, MySQL, Postman, Git.",
+        "mini1": "Automated Student Grade & GPA Calculator",
+        "mini2": "Console/GUI Library Management System",
+        "capstone": "Enterprise Employee & Payroll Management System (Spring Boot backend + MySQL database + API docs)"
+    },
+    "android": {
+        "title": "Android App Development",
+        "learn": "Android UI layouts, Activity/Fragment lifecycle, local storage, REST API consumption, state handling, and APK testing.",
+        "tools": "Kotlin / Java, Android Studio, XML / Jetpack Compose, Room DB / SQLite, Retrofit.",
+        "mini1": "Multi-Function Scientific Calculator App",
+        "mini2": "Offline-First Notes & Reminder App",
+        "capstone": "Student Productivity & Habit Tracker Mobile App (Local persistence, task scheduler & clean UI)"
+    },
+    "cpp": {
+        "title": "C & C++ Programming",
+        "learn": "Memory management, pointers, OOP in C++, Standard Template Library (STL), file streams, and core Data Structures & Algorithms.",
+        "tools": "GCC / Clang, C++17, VS Code, STL, Git.",
+        "mini1": "Multi-Mode Expression Calculator",
+        "mini2": "Curated DSA Problem-Solving & Complexity Suite",
+        "capstone": "File-Backed Library & Inventory Management Engine (Custom data structures, search/sort & persistent storage)"
+    },
+    "ai-ml": {
+        "title": "Artificial Intelligence & Machine Learning",
+        "learn": "Data preprocessing, exploratory analysis, feature engineering, supervised/unsupervised ML models, evaluation metrics, and model deployment.",
+        "tools": "Python, NumPy, Pandas, Scikit-Learn, Matplotlib, Streamlit / FastAPI.",
+        "mini1": "Real-World Dataset Exploratory Data Analysis (EDA) Report",
+        "mini2": "Text Sentiment Classification Model",
+        "capstone": "Customer Feedback Intelligence & Prediction System (Trained ML pipeline + interactive prediction web UI + responsible-use notes)"
+    },
+    "data-science": {
+        "title": "Data Analytics & Data Science",
+        "learn": "Data cleaning, statistical summaries, complex SQL querying, Python data wrangling, KPI modeling, and executive dashboard storytelling.",
+        "tools": "Microsoft Excel, SQL (PostgreSQL/MySQL), Python (Pandas), Power BI.",
+        "mini1": "Multi-Region Retail Sales Analysis in Excel",
+        "mini2": "E-Commerce Customer Retention SQL Case Study",
+        "capstone": "Interactive Executive Business Intelligence Dashboard (End-to-end data pipeline + Power BI dashboard + business insights deck)"
+    },
+    "gen-ai": {
+        "title": "Generative AI & AI Automation",
+        "learn": "LLM API integration, structured prompt engineering, embeddings, Retrieval-Augmented Generation (RAG), workflow automation, and AI guardrails.",
+        "tools": "Python / Node.js, OpenAI / Gemini APIs, LangChain / LlamaIndex, Vector Databases (FAISS/Chroma).",
+        "mini1": "Automated Prompt Evaluation & Structured Output Extractor",
+        "mini2": "Multi-PDF Document Q&A Bot",
+        "capstone": "Enterprise AI Knowledge & Workflow Assistant (RAG-powered Q&A with source citations, fallback handling & web interface)"
+    },
+    "ui-ux": {
+        "title": "UI/UX Design",
+        "learn": "User research, information architecture, user flows, low/high-fidelity wireframing, typography, color systems, and interactive prototyping.",
+        "tools": "Figma, FigJam, Design Tokens, Prototyping & Usability Testing Kits.",
+        "mini1": "Low-Fidelity Wireframe Flow for a Mobile Utility App",
+        "mini2": "High-Conversion E-Commerce Product Page UI",
+        "capstone": "Complete End-to-End Mobile App Prototype & UX Case Study (Research, design system, 15+ interactive screens & handoff specs)"
+    },
+    "digital-marketing": {
+        "title": "Digital Marketing",
+        "learn": "On-page & technical SEO, keyword research, content strategy, social media growth funnels, Google Analytics 4, and campaign performance tracking.",
+        "tools": "Google Search Console, Google Analytics 4, Meta Business Suite, Keyword Planners, Canva.",
+        "mini1": "Complete Technical & On-Page SEO Audit of a Live Website",
+        "mini2": "30-Day Multi-Channel Social Media Content Calendar",
+        "capstone": "Full-Funnel Digital Marketing & Growth Campaign Plan (Audience personas, ad copy, funnel metrics & ROI projection)"
+    },
+    "graphic-design": {
+        "title": "Graphic Design & Branding",
+        "learn": "Visual hierarchy, typography pairing, color psychology, logo construction, brand guidelines, and social/print collateral design.",
+        "tools": "Figma, Canva Pro, Adobe Photoshop, Adobe Illustrator.",
+        "mini1": "Minimalist Brand Logo & Iconography Concept Set",
+        "mini2": "High-Impact Social Media Carousel & Ad Creative Pack",
+        "capstone": "Complete Startup Brand Identity Kit (Logo suite, color/font guidelines, pitch deck template & marketing assets)"
+    },
+    "devops": {
+        "title": "Cloud Computing & DevOps",
+        "learn": "Linux server administration, shell scripting, containerization with Docker, CI/CD pipelines, and cloud hosting fundamentals.",
+        "tools": "Linux (Ubuntu), Docker, GitHub Actions, AWS / Render / Railway, Nginx.",
+        "mini1": "Secure Linux Web Server & Reverse Proxy Setup",
+        "mini2": "Multi-Container Dockerized Web Application",
+        "capstone": "Automated CI/CD Pipeline & Cloud Deployment System (Auto-test, Docker build, zero-downtime deploy & monitoring logs)"
+    },
+    "cybersecurity": {
+        "title": "Cybersecurity",
+        "learn": "Network fundamentals, Linux security, OWASP Top 10 vulnerabilities, authentication flaws, secure coding practices, and vulnerability reporting.",
+        "tools": "Kali / Ubuntu Linux VM, OWASP Juice Shop / DVWA, Burp Suite Community, Nmap.",
+        "mini1": "Password Strength & Entropy Analyzer Tool",
+        "mini2": "Organizational Phishing & Security Awareness Assessment",
+        "capstone": "Authorized Web Application Security Audit Lab (Vulnerability discovery on sandbox app, risk scoring & remediation report)"
+    },
+    "qa": {
+        "title": "Software Testing & QA",
+        "learn": "SDLC/STLC, test plan creation, functional & regression test cases, bug lifecycle reporting, REST API testing, and UI test automation.",
+        "tools": "Postman, Selenium / Playwright, Trello / Jira, GitHub.",
+        "mini1": "Complete Manual Test Case Matrix & Bug Report Log for a Web App",
+        "mini2": "Automated REST API Test Collection in Postman",
+        "capstone": "End-to-End QA Test Plan & Automated Regression Suite (Automated login/CRUD flows + execution summary report)"
+    },
+    "business-analytics": {
+        "title": "Business Analytics",
+        "learn": "Business problem framing, KPI definition, cohort & funnel analysis, competitor benchmarking, and data-backed strategic recommendations.",
+        "tools": "Microsoft Excel, SQL, Google Sheets, Looker Studio / Power BI.",
+        "mini1": "SaaS / Retail Monthly KPI & Revenue Leakage Report",
+        "mini2": "Market Sizing & Competitor Benchmarking Matrix",
+        "capstone": "Executive Business Decision Dashboard & Strategy Memo (Interactive metrics + actionable growth recommendations)"
+    },
+    "hrm": {
+        "title": "Human Resource Management (HRM)",
+        "learn": "Talent acquisition workflows, role-based job descriptions, structured interview scorecards, onboarding checklists, and performance appraisal rubrics.",
+        "tools": "Google Workspace, ATS / Tracker Templates, Competency Matrices.",
+        "mini1": "Technical & Non-Technical Role JD + Sourcing Funnel",
+        "mini2": "Structured Candidate Evaluation & Bias-Free Scorecard",
+        "capstone": "End-to-End Campus & Lateral Recruitment Playbook (Hiring workflow, onboarding SOP & 90-day evaluation framework)"
+    },
+    "finance": {
+        "title": "Finance & Financial Analytics",
+        "learn": "Financial statement reading (P&L, Balance Sheet, Cash Flow), budgeting, unit economics, financial ratios, and startup runway modeling.",
+        "tools": "Microsoft Excel / Google Sheets, Financial Modeling Templates.",
+        "mini1": "Automated Personal / Small-Business Cash Flow & Budget Tracker",
+        "mini2": "Listed Company Financial Ratio & Health Analysis",
+        "capstone": "12-Month Startup Financial Model & Runway Simulator (Revenue projections, burn rate, break-even analysis & sensitivity table)"
+    },
+    "iot": {
+        "title": "Embedded Systems & IoT",
+        "learn": "Microcontroller architecture, digital/analog sensor interfacing, GPIO/PWM control, serial communication, and IoT telemetry alerts.",
+        "tools": "Embedded C / MicroPython, ESP32 / Arduino, Wokwi / Tinkercad Circuits Simulator.",
+        "mini1": "Multi-Sensor Data Acquisition & Calibration System",
+        "mini2": "Automated Threshold-Based Actuator & Alert Controller",
+        "capstone": "Smart Environment Monitoring & Telemetry System (Simulated IoT sensor node + live dashboard logging & alert logic)"
+    },
+    "vlsi": {
+        "title": "VLSI Design Fundamentals",
+        "learn": "Combinational & sequential digital logic, finite state machines (FSM), Verilog HDL coding, testbench writing, and waveform simulation.",
+        "tools": "Verilog HDL, EDA Playground / Icarus Verilog, GTKWave.",
+        "mini1": "Parameterized ALU & Combinational Logic Blocks in Verilog",
+        "mini2": "Synchronous Counter & Clock Divider with Self-Checking Testbench",
+        "capstone": "Synthesizable RTL Finite State Machine (FSM) Controller (Traffic/Vending/UART controller + complete waveform verification report)"
+    },
+    "autocad": {
+        "title": "AutoCAD & Technical Design",
+        "learn": "2D orthographic projections, dimensioning & tolerances, layering standards, isometric views, and 3D part/assembly modeling.",
+        "tools": "AutoCAD (Student/Educational License), CAD Drafting Standards.",
+        "mini1": "Precision 2D Orthographic Engineering Drawing Set",
+        "mini2": "3D Mechanical Component Solid Model",
+        "capstone": "Complete Industrial Mechanical Assembly Blueprint (Multi-view assembly drawings, bill of materials & dimension sheets)"
+    },
+    "pm": {
+        "title": "Product Management & Business Analysis",
+        "learn": "User discovery interviews, persona mapping, user stories & acceptance criteria, wireframe scoping, feature prioritization (RICE/MoSCoW), and PRD writing.",
+        "tools": "Notion / Google Docs, Figma / FigJam, Trello / Jira, Product Analytics Frameworks.",
+        "mini1": "User Personas, Pain-Point Map & Competitor Feature Matrix",
+        "mini2": "Prioritized Agile Backlog with User Stories & Acceptance Criteria",
+        "capstone": "Complete 0-to-1 Product Requirements Document (PRD) (Problem statement, user flows, wireframes, success metrics & launch roadmap)"
+    }
+}

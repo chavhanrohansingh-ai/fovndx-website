@@ -1,0 +1,26 @@
+{
+    "FDX-DEMO-2026": {
+        "name": "Aryan Sharma",
+        "domain": "Full Stack Web Development",
+        "duration": "8 Weeks (Standard Track)",
+        "capstone": "Enterprise CRM Dashboard with Real-time Analytics",
+        "status": "Verified Authenticity",
+        "date": "January 2026"
+    },
+    "FDX-BF-2026-0104": {
+        "name": "Rohan Mehta",
+        "domain": "AI & Machine Learning",
+        "duration": "12 Weeks (Advanced Track)",
+        "capstone": "Customer Feedback Intelligence System",
+        "status": "Verified Authenticity",
+        "date": "February 2026"
+    },
+    "FDX-BF-2026-0215": {
+        "name": "Sneha Reddy",
+        "domain": "UI/UX Design",
+        "duration": "8 Weeks (Standard Track)",
+        "capstone": "End-to-End Mobile App Case Study for FinTech",
+        "status": "Verified Authenticity",
+        "date": "March 2026"
+    }
+}

@@ -4,7 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'self';">
-    <title>BuildFellows | fovndX × BuildFellows</title>
+    <title>BuildFellows | Industry Internships & Proof of Work</title>
+    <meta name="description" content="Join BuildFellows across 21 industry domains. Learn, build, collaborate and graduate with verified Proof of Work. Batch 2026-27 applications open.">
+    <meta name="keywords" content="internship, software development, AI, data science, UI/UX, devops, cybersecurity, business analytics, buildfellows">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="BuildFellows | Industry Internships & Proof of Work">
+    <meta property="og:description" content="Bridge the gap between college theory and industry execution. Ship real projects under mentor reviews.">
+    <meta property="og:image" content="https://fovndx.com/fovndx-logo.png">
+
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
@@ -14,15 +22,15 @@
     <nav class="navbar">
         <div class="container">
             <div class="navbar-content">
-                <div style="display: flex; align-items: center; gap: 16px;">
-                    <a href="index.html" class="small-back-btn" title="Back to Home">
+                <div style="display: flex; align-items: center; gap: 24px;">
+                    <a href="index.html" class="small-back-btn" aria-label="Back to Home">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="19" y1="12" x2="5" y2="12"></line>
                             <polyline points="12 19 5 12 12 5"></polyline>
                         </svg>
                     </a>
                     <div class="logo">
-                        <a href="index.html"><img src="fovndx-logo.png" alt="fovndX Logo" class="logo-img"></a>
+                        <a href="index.html" aria-label="fovndX Home"><img src="fovndx-logo.png" alt="fovndX Logo" class="logo-img"></a>
                     </div>
                 </div>
                 <div class="nav-links">
@@ -30,7 +38,7 @@
                     <a href="build-fellows.html" class="nav-link active">BuildFellows</a>
                 </div>
                 <div class="nav-buttons">
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-waitlist" style="background: #f97316; color: white;">Apply for this Domain →</a>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSegeZS39MNhQiISNUKhLSF5TE5Z_0-4sixBwqYFHhFXjynSFg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-nav-outline" style="background: var(--accent-fellow); border-color: var(--accent-fellow); color: white;">Apply Now</a>
                 </div>
             </div>
         </div>
@@ -41,6 +49,12 @@
         <div class="hero-bg-glow"></div>
         <div class="container">
             <div class="page-hero-content scroll-animate">
+                <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+                    <div class="live-indicator">
+                        <div class="pulse-dot"></div>
+                        Applications Live
+                    </div>
+                </div>
                 <span class="hero-pill-badge">FOVNDX × BUILDFELLOWS • BATCH 2026–27 APPLICATIONS OPEN</span>
                 <h1 class="page-title">Learn. Build. Collaborate. <br><span class="text-gradient-orange">Graduate With Verified Proof of Work.</span></h1>
                 <p class="page-subtitle">Bridge the gap between college theory and industry execution. Join BuildFellows across 21 industry domains. Complete structured assignments, ship real projects under mentor reviews, build your GitHub portfolio, and earn a digitally verifiable completion certificate.</p>
@@ -720,6 +734,9 @@
         </div>
     </div>
 
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
     <script src="script.js"></script>
     <script src="hero-bot.js"></script>
 </body>

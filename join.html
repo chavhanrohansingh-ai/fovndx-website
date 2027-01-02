@@ -77,8 +77,20 @@
         </div>
     </div>
 
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
     <script>
-        function handleForm(e) {
+        // Initialize Firebase
+        let db = null;
+        try {
+            if (typeof firebase !== 'undefined' && firebaseConfig && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+                firebase.initializeApp(firebaseConfig);
+                db = firebase.firestore();
+            }
+        } catch (e) { console.error(e); }
+
+        async function handleForm(e) {
             e.preventDefault();
             const data = {
                 id: Date.now(),
@@ -91,10 +103,17 @@
                 date: new Date().toLocaleString()
             };
 
-            // Save to LocalStorage for Admin Panel to read
+            // Save to LocalStorage
             let applications = JSON.parse(localStorage.getItem('fovndx_apps') || '[]');
             applications.push(data);
             localStorage.setItem('fovndx_apps', JSON.stringify(applications));
+
+            // Save to Firebase
+            if (db) {
+                try {
+                    await db.collection('applications').add(data);
+                } catch (err) { console.error('Firebase save error:', err); }
+            }
 
             document.getElementById('applyForm').style.display = 'none';
             document.getElementById('successMsg').style.display = 'block';

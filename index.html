@@ -5,6 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'self';">
     <title>fovndX × BuildFellows | India's Execution Platform</title>
+    <meta name="description" content="fovndX is India's first Startup Operating System where founders prove execution through Proof of Work. BuildFellows offers industry internships across 21 domains.">
+    <meta name="keywords" content="startup, execution, proof of work, buildfellows, internship, india, tech, founders, grit score">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fovndx.com/">
+    <meta property="og:title" content="fovndX × BuildFellows | India's Execution Platform">
+    <meta property="og:description" content="Resumes lie, real builds don't. Prove your grit on fovndX or ship real projects with BuildFellows.">
+    <meta property="og:image" content="https://fovndx.com/fovndx-logo.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://fovndx.com/">
+    <meta property="twitter:title" content="fovndX × BuildFellows | India's Execution Platform">
+    <meta property="twitter:description" content="Resumes lie, real builds don't. Prove your grit on fovndX or ship real projects with BuildFellows.">
+    <meta property="twitter:image" content="https://fovndx.com/fovndx-logo.png">
+
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="stylesheet" href="/styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,7 +89,6 @@
             flex-direction: column;
             transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
-            overflow: hidden;
             backdrop-filter: blur(10px);
         }
         .action-card:hover {
@@ -175,13 +191,13 @@
                 margin: 0 !important;
                 width: 100% !important;
                 box-sizing: border-box !important;
+                overflow: visible !important;
             }
             .navbar-content { 
                 height: 60px !important; 
                 padding: 0 15px !important;
             }
-            .logo-img { transform: scale(1.0) !important; width: 100px !important; }
-            .nav-links, .nav-buttons { display: none !important; }
+            .logo-img { height: 32px !important; width: auto !important; transform: none !important; }
             
             .msme-trust-strip {
                 flex-direction: column !important;
@@ -256,7 +272,9 @@
         <div class="container">
             <div class="navbar-content">
                 <div class="logo">
-                    <img src="fovndx-logo.png" alt="fovndX Logo" class="logo-img">
+                    <a href="index.html" aria-label="fovndX Home">
+                        <img src="fovndx-logo.png" alt="fovndX Logo" class="logo-img">
+                    </a>
                 </div>
                 <div class="nav-links">
                     <a href="platform.html" class="nav-link">New Startup</a>
@@ -302,6 +320,12 @@
                     <div class="card-micro">620+ founders & builders already on the waitlist</div>
                 </div>
                 <div class="action-card" id="fellowship">
+                    <div style="position: absolute; top: 12px; right: 24px; z-index: 10;">
+                        <div class="live-indicator">
+                            <div class="pulse-dot"></div>
+                            Applications Live
+                        </div>
+                    </div>
                     <div class="card-badge badge-fellow">INDUSTRY INTERNSHIP PROGRAM • 21 DOMAINS LIVE</div>
                     <div class="card-body">
                         <h2 class="card-h">Learn. Build. Collaborate. Graduate With Verified Proof.</h2>
@@ -379,19 +403,43 @@
 
             <!-- Execution Metrics Grid -->
             <div class="metrics-grid">
+                <div class="metrics-update-status">
+                    <div class="status-pulse"></div>
+                    System Data Live: Sync Dec 2026 • <a href="#inside-fovndx" style="color: inherit; text-decoration: underline;">View Audit Log</a>
+                </div>
+                
                 <div class="metric-card">
+                    <div class="metric-verified-badge">
+                        <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Verified
+                    </div>
                     <div class="metric-value">620+</div>
                     <div class="metric-label" style="color: var(--accent-startup);">Founders in Waitlist</div>
                 </div>
+                
                 <div class="metric-card">
+                    <div class="metric-verified-badge">
+                        <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Verified
+                    </div>
                     <div class="metric-value">21</div>
                     <div class="metric-label" style="color: var(--accent-fellow);">Industry Domains</div>
                 </div>
+                
                 <div class="metric-card">
+                    <div class="metric-verified-badge">
+                        <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Verified
+                    </div>
                     <div class="metric-value">1.4M+</div>
                     <div class="metric-label">Lines of Code Proven</div>
                 </div>
+                
                 <div class="metric-card">
+                    <div class="metric-verified-badge">
+                        <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Verified
+                    </div>
                     <div class="metric-value">4.9/5</div>
                     <div class="metric-label">Mentor Satisfaction</div>
                 </div>
@@ -433,29 +481,44 @@
             </div>
             <div class="reviews-grid">
                 <div class="review-card">
+                    <div class="review-badge">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Verified Fellow
+                    </div>
                     <p class="review-text">"BuildFellows changed how I code. From basic tutorials to shipping real projects on GitHub, the 8-week journey was a complete transformation."</p>
-                    <div class="review-author">
+                    <div class="review-project-tag">Project: fovndx-auth-engine-v2</div>
+                    <div class="review-author" style="margin-top: 24px;">
                         <div class="author-info">
                             <div class="author-name">Karan P.</div>
-                            <div class="author-role">Frontend Fellow</div>
+                            <div class="author-role">Frontend Fellow • Batch 2024</div>
                         </div>
                     </div>
                 </div>
                 <div class="review-card">
+                    <div class="review-badge">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Verified Fellow
+                    </div>
                     <p class="review-text">"The mentor reviews were a game-changer. Seeing my code improve every week gave me the confidence to build production-grade software."</p>
-                    <div class="review-author">
+                    <div class="review-project-tag">Project: real-time-metrics-dashboard</div>
+                    <div class="review-author" style="margin-top: 24px;">
                         <div class="author-info">
                             <div class="author-name">Sneha R.</div>
-                            <div class="author-role">Backend Fellow</div>
+                            <div class="author-role">Backend Fellow • Batch 2024</div>
                         </div>
                     </div>
                 </div>
                 <div class="review-card">
+                    <div class="review-badge">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Verified Fellow
+                    </div>
                     <p class="review-text">"The structured track and real-world projects helped me land my first internship. It's the best bridge between college and industry."</p>
-                    <div class="review-author">
+                    <div class="review-project-tag">Project: ai-powered-task-manager</div>
+                    <div class="review-author" style="margin-top: 24px;">
                         <div class="author-info">
                             <div class="author-name">Vicky S.</div>
-                            <div class="author-role">Full-Stack Fellow</div>
+                            <div class="author-role">Full-Stack Fellow • Batch 2025</div>
                         </div>
                     </div>
                 </div>
@@ -558,6 +621,11 @@
             </div>
         </div>
     </footer>
+
+    <!-- Firebase SDK (Compat Version for Vanilla JS) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
 
     <script src="script.js"></script>
     <script src="hero-bot.js"></script>

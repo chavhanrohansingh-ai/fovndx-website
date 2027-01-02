@@ -1,0 +1,66 @@
+{
+    "greetings": {
+        "keywords": ["hi", "hello", "hey", "namaste", "halo", "hero", "start", "good morning", "good evening"],
+        "responses": {
+            "en": "Hello! I'm Hero, your fovndX assistant. How can I help you today?",
+            "hi": "Namaste! Main Hero hoon, aapka fovndX assistant. Main aapki kya madad kar sakta hoon?",
+            "hn": "Hey! Main Hero hoon, fovndX assistant. Batao, kya help chahiye?"
+        }
+    },
+    "about": {
+        "keywords": ["what is fovndx", "fovndx kya hai", "about", "platform", "startup os", "kaise kaam karta hai", "company"],
+        "responses": {
+            "en": "fovndX is India's first Startup Operating System. It replaces resumes with verified 'Proof of Work' and helps founders prove their execution to investors.",
+            "hi": "fovndX India ka pehla Startup Operating System hai. Yeh resumes ki jagah 'Proof of Work' use karta hai aur founders ko unka kaam investors ko dikhane mein madad karta hai.",
+            "hn": "fovndX ek startup operating system hai jo resumes ko 'Proof of Work' se replace karta hai. Isse founders apna execution investors ko prove kar sakte hain."
+        }
+    },
+    "buildfellows": {
+        "keywords": ["buildfellows", "internship", "program", "student", "course", "training", "fellowship", "join fellows"],
+        "responses": {
+            "en": "BuildFellows is an industry-oriented internship program across 21 domains. You build real projects, get mentor reviews, and earn a verified certificate.",
+            "hi": "BuildFellows ek industry-oriented internship program hai 21 domains mein. Aap real projects banate hain, mentors se feedback lete hain aur verified certificate pate hain.",
+            "hn": "BuildFellows 21 domains mein industry internship hai. Yahan aap real projects banate ho, mentors aapka kaam review karte hain aur aapko verified certificate milta hai."
+        }
+    },
+    "gritscore": {
+        "keywords": ["grit score", "score", "metric", "points", "grit", "velocity", "how to improve score"],
+        "responses": {
+            "en": "Grit Score is a verified AI-driven metric (0-100) that analyzes your real-time execution velocity. All data is cross-referenced with GitHub/Figma for 100% authenticity.",
+            "hi": "Grit Score ek verified AI-driven metric hai jo aapke kaam ki speed check karta hai. Saara data GitHub/Figma se verify kiya jata hai taaki sab real ho.",
+            "hn": "Grit Score verified metric hai. Ismein fake kuch nahi ho sakta kyunki saara data GitHub aur Figma se real-time fetch hota hota hai."
+        }
+    },
+    "protection": {
+        "keywords": ["protect", "idea", "vault", "security", "theft", "safe", "nda", "idea leak"],
+        "responses": {
+            "en": "We use a 2-Tier Protection System: a public teaser for interest and a 'Vault' for core IP. Access requires a 1-click digital NDA.",
+            "hi": "Hum 2-Tier Protection use karte hain: public teaser interest ke liye aur 'Vault' core idea ke liye. Access ke liye digital NDA sign karna zaroori hai.",
+            "hn": "Idea safe rakhne ke liye 'Vault' aur public teaser ka system hai. Bina digital NDA ke core IP koi nahi dekh sakta."
+        }
+    },
+    "domains": {
+        "keywords": ["domains", "fields", "subjects", "python", "java", "react", "design", "ai", "ml", "cybersecurity", "full stack", "devops", "list of domains"],
+        "responses": {
+            "en": "We offer 21 domains including Full Stack, AI/ML, UI/UX, CyberSecurity, Cloud/DevOps, and Business Analytics.",
+            "hi": "Hum 21 domains offer karte hain jaise Full Stack, AI/ML, UI/UX, aur CyberSecurity.",
+            "hn": "Total 21 domains hain - Full Stack, Python, AI/ML, UI/UX, CyberSecurity, etc. Sabme real projects milenge."
+        }
+    },
+    "apply": {
+        "keywords": ["apply", "join", "register", "form", "waitlist", "how to", "registration", "kaise apply karu", "link"],
+        "responses": {
+            "en": "Apply by clicking 'Join Waitlist' on the homepage or fill the Google Form in the BuildFellows section.",
+            "hi": "Aap homepage par 'Join Waitlist' button par click karke ya BuildFellows section mein Google Form bhar kar apply kar sakte hain.",
+            "hn": "Apply karne ke liye homepage par 'Join Waitlist' ya BuildFellows page par jaake form bhar do."
+        }
+    },
+    "contact": {
+        "keywords": ["contact", "email", "whatsapp", "support", "help", "phone", "number", "office"],
+        "responses": {
+            "en": "Email us at buildfellows.official@gmail.com or Join our WhatsApp Community.",
+            "hi": "Humein buildfellows.official@gmail.com par mail karein ya humari WhatsApp Community join karein.",
+            "hn": "Mail kar do buildfellows.official@gmail.com par ya WhatsApp Community join kar lo."
+        }
+    }
+}

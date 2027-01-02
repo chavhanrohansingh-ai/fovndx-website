@@ -319,28 +319,80 @@ document.addEventListener('DOMContentLoaded', function() {
         return div.innerHTML;
     }
 
+    // --- Firebase Logic Integration ---
+    let db = null;
+    try {
+        if (typeof firebase !== 'undefined' && firebaseConfig && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+            firebase.initializeApp(firebaseConfig);
+            db = firebase.firestore();
+            console.log('Firebase initialized successfully');
+        }
+    } catch (e) {
+        console.error('Firebase Init Error:', e);
+    }
+
     // Waitlist storage functions
     function getWaitlist() {
         const waitlist = localStorage.getItem('fovndx_waitlist');
         return waitlist ? JSON.parse(waitlist) : [];
     }
 
-    function saveToWaitlist(email, role) {
-        const waitlist = getWaitlist();
+    async function saveToWaitlist(email, role) {
         const newEntry = {
             id: Date.now(),
-            email: sanitizeHTML(email), // Sanitize email on save
+            email: sanitizeHTML(email),
             role: role,
             timestamp: new Date().toISOString(),
             date: new Date().toLocaleString('en-IN')
         };
+
+        // 1. Always save to LocalStorage for offline/backup
+        const waitlist = getWaitlist();
         waitlist.push(newEntry);
         localStorage.setItem('fovndx_waitlist', JSON.stringify(waitlist));
+
+        // 2. Save to Firebase if available
+        if (db) {
+            try {
+                await db.collection('waitlist').add(newEntry);
+                console.log('Saved to Cloud');
+            } catch (error) {
+                console.error('Cloud Save Error:', error);
+            }
+        }
+        
         return waitlist;
+    }
+
+    async function fetchCloudWaitlist() {
+        if (!db) return getWaitlist();
+        try {
+            const snapshot = await db.collection('waitlist').orderBy('timestamp', 'desc').get();
+            const cloudData = snapshot.docs.map(doc => doc.data());
+            
+            // Merge with local data (optional, but let's prioritize cloud)
+            if (cloudData.length > 0) return cloudData;
+            return getWaitlist();
+        } catch (error) {
+            console.error('Cloud Fetch Error:', error);
+            return getWaitlist();
+        }
     }
 
     // Admin panel - secret access (double-click logo to view)
     let adminPanelVisible = false;
+    const ADMIN_PASS = 'fovndx2026';
+
+    function checkAdminAuth() {
+        if (sessionStorage.getItem('fovndx_admin_auth') === 'true') return true;
+        const pass = prompt('Enter Admin Password:');
+        if (pass === ADMIN_PASS) {
+            sessionStorage.setItem('fovndx_admin_auth', 'true');
+            return true;
+        }
+        alert('Unauthorized access attempt logged.');
+        return false;
+    }
     
     function createAdminPanel() {
         const panel = document.createElement('div');
@@ -369,9 +421,11 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
             <div id="waitlist-stats" style="margin-bottom: 16px; padding: 16px; background: rgba(255,255,255,0.04); border-radius: 16px; border: 1px solid rgba(255,255,255,0.06);"></div>
             <div id="waitlist-entries"></div>
-            <div style="margin-top: 16px; display: flex; gap: 8px;">
+            <div style="margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
                 <button id="clear-waitlist" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); padding: 10px 16px; border-radius: 12px; cursor: pointer; font-size: 12px; font-weight: 500;">Clear All Data</button>
                 <button id="export-waitlist" style="background: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2); padding: 10px 16px; border-radius: 12px; cursor: pointer; font-size: 12px; font-weight: 500;">Export CSV</button>
+                <button id="sync-waitlist" style="background: rgba(249, 115, 22, 0.1); color: #f97316; border: 1px solid rgba(249, 115, 22, 0.2); padding: 10px 16px; border-radius: 12px; cursor: pointer; font-size: 12px; font-weight: 500;">Sync to Cloud</button>
+                <button id="backup-waitlist" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2); padding: 10px 16px; border-radius: 12px; cursor: pointer; font-size: 12px; font-weight: 500;">Download JSON Backup</button>
             </div>
         `;
         
@@ -383,32 +437,67 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         
         document.getElementById('clear-waitlist').addEventListener('click', () => {
-            const pass = prompt('Enter Admin Password to clear data:');
-            if (pass === 'fovndx2026') { // Basic security check
-                localStorage.removeItem('fovndx_waitlist');
-                updateAdminPanel();
-            } else {
-                alert('Unauthorized');
+            if (checkAdminAuth()) {
+                if (confirm('Are you sure you want to clear ALL data? This cannot be undone.')) {
+                    localStorage.removeItem('fovndx_waitlist');
+                    updateAdminPanel();
+                }
             }
         });
         
         document.getElementById('export-waitlist').addEventListener('click', () => {
-            const pass = prompt('Enter Admin Password to export:');
-            if (pass === 'fovndx2026') {
+            if (checkAdminAuth()) {
                 exportWaitlistCSV();
-            } else {
-                alert('Unauthorized');
+            }
+        });
+
+        document.getElementById('sync-waitlist').addEventListener('click', async () => {
+            if (!db) {
+                alert('Firebase not configured.');
+                return;
+            }
+            if (checkAdminAuth()) {
+                const localData = getWaitlist();
+                const btn = document.getElementById('sync-waitlist');
+                btn.textContent = 'Syncing...';
+                btn.disabled = true;
+                
+                let successCount = 0;
+                for (const entry of localData) {
+                    try {
+                        await db.collection('waitlist').add(entry);
+                        successCount++;
+                    } catch (e) {
+                        console.error('Sync Error:', e);
+                    }
+                }
+                
+                alert(`Successfully synced ${successCount} entries!`);
+                btn.textContent = 'Sync to Cloud';
+                btn.disabled = false;
+                updateAdminPanel();
+            }
+        });
+
+        document.getElementById('backup-waitlist').addEventListener('click', () => {
+            if (checkAdminAuth()) {
+                const waitlist = getWaitlist();
+                const blob = new Blob([JSON.stringify(waitlist, null, 2)], { type: 'application/json' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = `fovndx_backup_${new Date().toISOString().split('T')[0]}.json`;
+                link.click();
             }
         });
         
         return panel;
     }
 
-    function updateAdminPanel() {
+    async function updateAdminPanel() {
         const panel = document.getElementById('admin-panel');
         if (!panel) return;
         
-        const waitlist = getWaitlist();
+        const waitlist = await fetchCloudWaitlist();
         const statsDiv = document.getElementById('waitlist-stats');
         const entriesDiv = document.getElementById('waitlist-entries');
         
@@ -686,6 +775,53 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // Magnetic Buttons Implementation
+    const magneticBtns = document.querySelectorAll('.btn-primary, .btn-secondary, .card-cta, .btn-nav-outline, .btn-primary-orange, .btn-secondary-glass');
+    
+    magneticBtns.forEach(btn => {
+        btn.addEventListener('mousemove', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            
+            this.style.transform = `translate(${x * 0.3}px, ${y * 0.5}px)`;
+            if (this.querySelector('span')) {
+                this.querySelector('span').style.transform = `translate(${x * 0.1}px, ${y * 0.2}px)`;
+            }
+        });
+        
+        btn.addEventListener('mouseleave', function() {
+            this.style.transform = '';
+            if (this.querySelector('span')) {
+                this.querySelector('span').style.transform = '';
+            }
+        });
+    });
+
+    // Text Decrypt Effect for Headlines
+    const decryptTargets = document.querySelectorAll('.hero-title-main, .page-title, .section-h');
+    
+    const observerOptions = {
+        threshold: 0.1
+    };
+
+    const decryptObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const decrypt = new DecryptText(entry.target);
+                decrypt.setText(entry.target.getAttribute('data-text') || entry.target.textContent);
+                decryptObserver.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    decryptTargets.forEach(target => {
+        if (!target.getAttribute('data-text')) {
+            target.setAttribute('data-text', target.textContent);
+        }
+        decryptObserver.observe(target);
+    });
+
     // --- Terminal Decrypt Effect ---
     const CHARS = '!<>-_\\/[]{}—=+*^?#________ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 
@@ -829,177 +965,86 @@ document.addEventListener('DOMContentLoaded', function() {
     const scrollAnimateElements = document.querySelectorAll('.scroll-animate');
     scrollAnimateElements.forEach(el => scrollObserver.observe(el));
 
-    // --- BuildFellows Domain Modal & Filter Logic ---
-    const domainData = {
-        'full-stack': {
-            title: 'Full Stack Web Development',
-            learn: 'Frontend architecture, responsive UI, RESTful APIs, authentication, relational/NoSQL databases, Git workflow, and cloud deployment.',
-            tools: 'HTML5, CSS3, JavaScript (ES6+), React, Node.js, Express, MongoDB / PostgreSQL, Git & GitHub.',
-            mini1: 'Personal Developer Portfolio Website',
-            mini2: 'Responsive Business Landing Page with Lead Form',
-            capstone: 'Full-Stack Student & Course Management Portal (Role-based auth, admin dashboard, CRUD, search/filter & live deployment)'
-        },
-        'python': {
-            title: 'Python Development',
-            learn: 'Core Python, Object-Oriented Programming (OOP), file & exception handling, REST API development, database integration, and task automation.',
-            tools: 'Python 3, Flask / FastAPI, SQLite / PostgreSQL, Requests, Pandas, Git.',
-            mini1: 'Automated File & Folder Organizer Script',
-            mini2: 'CLI / Web Personal Expense Tracker',
-            capstone: 'Employee & Task Management API System (Authentication, role permissions, reporting & documentation)'
-        },
-        'java': {
-            title: 'Java Development',
-            learn: 'Core Java, OOP principles, Java Collections, exception handling, JDBC database connectivity, and Spring Boot REST APIs.',
-            tools: 'Java (JDK 17+), IntelliJ IDEA / Eclipse, Spring Boot, MySQL, Postman, Git.',
-            mini1: 'Automated Student Grade & GPA Calculator',
-            mini2: 'Console/GUI Library Management System',
-            capstone: 'Enterprise Employee & Payroll Management System (Spring Boot backend + MySQL database + API docs)'
-        },
-        'android': {
-            title: 'Android App Development',
-            learn: 'Android UI layouts, Activity/Fragment lifecycle, local storage, REST API consumption, state handling, and APK testing.',
-            tools: 'Kotlin / Java, Android Studio, XML / Jetpack Compose, Room DB / SQLite, Retrofit.',
-            mini1: 'Multi-Function Scientific Calculator App',
-            mini2: 'Offline-First Notes & Reminder App',
-            capstone: 'Student Productivity & Habit Tracker Mobile App (Local persistence, task scheduler & clean UI)'
-        },
-        'cpp': {
-            title: 'C & C++ Programming',
-            learn: 'Memory management, pointers, OOP in C++, Standard Template Library (STL), file streams, and core Data Structures & Algorithms.',
-            tools: 'GCC / Clang, C++17, VS Code, STL, Git.',
-            mini1: 'Multi-Mode Expression Calculator',
-            mini2: 'Curated DSA Problem-Solving & Complexity Suite',
-            capstone: 'File-Backed Library & Inventory Management Engine (Custom data structures, search/sort & persistent storage)'
-        },
-        'ai-ml': {
-            title: 'Artificial Intelligence & Machine Learning',
-            learn: 'Data preprocessing, exploratory analysis, feature engineering, supervised/unsupervised ML models, evaluation metrics, and model deployment.',
-            tools: 'Python, NumPy, Pandas, Scikit-Learn, Matplotlib, Streamlit / FastAPI.',
-            mini1: 'Real-World Dataset Exploratory Data Analysis (EDA) Report',
-            mini2: 'Text Sentiment Classification Model',
-            capstone: 'Customer Feedback Intelligence & Prediction System (Trained ML pipeline + interactive prediction web UI + responsible-use notes)'
-        },
-        'data-science': {
-            title: 'Data Analytics & Data Science',
-            learn: 'Data cleaning, statistical summaries, complex SQL querying, Python data wrangling, KPI modeling, and executive dashboard storytelling.',
-            tools: 'Microsoft Excel, SQL (PostgreSQL/MySQL), Python (Pandas), Power BI.',
-            mini1: 'Multi-Region Retail Sales Analysis in Excel',
-            mini2: 'E-Commerce Customer Retention SQL Case Study',
-            capstone: 'Interactive Executive Business Intelligence Dashboard (End-to-end data pipeline + Power BI dashboard + business insights deck)'
-        },
-        'gen-ai': {
-            title: 'Generative AI & AI Automation',
-            learn: 'LLM API integration, structured prompt engineering, embeddings, Retrieval-Augmented Generation (RAG), workflow automation, and AI guardrails.',
-            tools: 'Python / Node.js, OpenAI / Gemini APIs, LangChain / LlamaIndex, Vector Databases (FAISS/Chroma).',
-            mini1: 'Automated Prompt Evaluation & Structured Output Extractor',
-            mini2: 'Multi-PDF Document Q&A Bot',
-            capstone: 'Enterprise AI Knowledge & Workflow Assistant (RAG-powered Q&A with source citations, fallback handling & web interface)'
-        },
-        'ui-ux': {
-            title: 'UI/UX Design',
-            learn: 'User research, information architecture, user flows, low/high-fidelity wireframing, typography, color systems, and interactive prototyping.',
-            tools: 'Figma, FigJam, Design Tokens, Prototyping & Usability Testing Kits.',
-            mini1: 'Low-Fidelity Wireframe Flow for a Mobile Utility App',
-            mini2: 'High-Conversion E-Commerce Product Page UI',
-            capstone: 'Complete End-to-End Mobile App Prototype & UX Case Study (Research, design system, 15+ interactive screens & handoff specs)'
-        },
-        'digital-marketing': {
-            title: 'Digital Marketing',
-            learn: 'On-page & technical SEO, keyword research, content strategy, social media growth funnels, Google Analytics 4, and campaign performance tracking.',
-            tools: 'Google Search Console, Google Analytics 4, Meta Business Suite, Keyword Planners, Canva.',
-            mini1: 'Complete Technical & On-Page SEO Audit of a Live Website',
-            mini2: '30-Day Multi-Channel Social Media Content Calendar',
-            capstone: 'Full-Funnel Digital Marketing & Growth Campaign Plan (Audience personas, ad copy, funnel metrics & ROI projection)'
-        },
-        'graphic-design': {
-            title: 'Graphic Design & Branding',
-            learn: 'Visual hierarchy, typography pairing, color psychology, logo construction, brand guidelines, and social/print collateral design.',
-            tools: 'Figma, Canva Pro, Adobe Photoshop, Adobe Illustrator.',
-            mini1: 'Minimalist Brand Logo & Iconography Concept Set',
-            mini2: 'High-Impact Social Media Carousel & Ad Creative Pack',
-            capstone: 'Complete Startup Brand Identity Kit (Logo suite, color/font guidelines, pitch deck template & marketing assets)'
-        },
-        'devops': {
-            title: 'Cloud Computing & DevOps',
-            learn: 'Linux server administration, shell scripting, containerization with Docker, CI/CD pipelines, and cloud hosting fundamentals.',
-            tools: 'Linux (Ubuntu), Docker, GitHub Actions, AWS / Render / Railway, Nginx.',
-            mini1: 'Secure Linux Web Server & Reverse Proxy Setup',
-            mini2: 'Multi-Container Dockerized Web Application',
-            capstone: 'Automated CI/CD Pipeline & Cloud Deployment System (Auto-test, Docker build, zero-downtime deploy & monitoring logs)'
-        },
-        'cybersecurity': {
-            title: 'Cybersecurity',
-            learn: 'Network fundamentals, Linux security, OWASP Top 10 vulnerabilities, authentication flaws, secure coding practices, and vulnerability reporting.',
-            tools: 'Kali / Ubuntu Linux VM, OWASP Juice Shop / DVWA, Burp Suite Community, Nmap.',
-            mini1: 'Password Strength & Entropy Analyzer Tool',
-            mini2: 'Organizational Phishing & Security Awareness Assessment',
-            capstone: 'Authorized Web Application Security Audit Lab (Vulnerability discovery on sandbox app, risk scoring & remediation report)'
-        },
-        'qa': {
-            title: 'Software Testing & QA',
-            learn: 'SDLC/STLC, test plan creation, functional & regression test cases, bug lifecycle reporting, REST API testing, and UI test automation.',
-            tools: 'Postman, Selenium / Playwright, Trello / Jira, GitHub.',
-            mini1: 'Complete Manual Test Case Matrix & Bug Report Log for a Web App',
-            mini2: 'Automated REST API Test Collection in Postman',
-            capstone: 'End-to-End QA Test Plan & Automated Regression Suite (Automated login/CRUD flows + execution summary report)'
-        },
-        'business-analytics': {
-            title: 'Business Analytics',
-            learn: 'Business problem framing, KPI definition, cohort & funnel analysis, competitor benchmarking, and data-backed strategic recommendations.',
-            tools: 'Microsoft Excel, SQL, Google Sheets, Looker Studio / Power BI.',
-            mini1: 'SaaS / Retail Monthly KPI & Revenue Leakage Report',
-            mini2: 'Market Sizing & Competitor Benchmarking Matrix',
-            capstone: 'Executive Business Decision Dashboard & Strategy Memo (Interactive metrics + actionable growth recommendations)'
-        },
-        'hrm': {
-            title: 'Human Resource Management (HRM)',
-            learn: 'Talent acquisition workflows, role-based job descriptions, structured interview scorecards, onboarding checklists, and performance appraisal rubrics.',
-            tools: 'Google Workspace, ATS / Tracker Templates, Competency Matrices.',
-            mini1: 'Technical & Non-Technical Role JD + Sourcing Funnel',
-            mini2: 'Structured Candidate Evaluation & Bias-Free Scorecard',
-            capstone: 'End-to-End Campus & Lateral Recruitment Playbook (Hiring workflow, onboarding SOP & 90-day evaluation framework)'
-        },
-        'finance': {
-            title: 'Finance & Financial Analytics',
-            learn: 'Financial statement reading (P&L, Balance Sheet, Cash Flow), budgeting, unit economics, financial ratios, and startup runway modeling.',
-            tools: 'Microsoft Excel / Google Sheets, Financial Modeling Templates.',
-            mini1: 'Automated Personal / Small-Business Cash Flow & Budget Tracker',
-            mini2: 'Listed Company Financial Ratio & Health Analysis',
-            capstone: '12-Month Startup Financial Model & Runway Simulator (Revenue projections, burn rate, break-even analysis & sensitivity table)'
-        },
-        'iot': {
-            title: 'Embedded Systems & IoT',
-            learn: 'Microcontroller architecture, digital/analog sensor interfacing, GPIO/PWM control, serial communication, and IoT telemetry alerts.',
-            tools: 'Embedded C / MicroPython, ESP32 / Arduino, Wokwi / Tinkercad Circuits Simulator.',
-            mini1: 'Multi-Sensor Data Acquisition & Calibration System',
-            mini2: 'Automated Threshold-Based Actuator & Alert Controller',
-            capstone: 'Smart Environment Monitoring & Telemetry System (Simulated IoT sensor node + live dashboard logging & alert logic)'
-        },
-        'vlsi': {
-            title: 'VLSI Design Fundamentals',
-            learn: 'Combinational & sequential digital logic, finite state machines (FSM), Verilog HDL coding, testbench writing, and waveform simulation.',
-            tools: 'Verilog HDL, EDA Playground / Icarus Verilog, GTKWave.',
-            mini1: 'Parameterized ALU & Combinational Logic Blocks in Verilog',
-            mini2: 'Synchronous Counter & Clock Divider with Self-Checking Testbench',
-            capstone: 'Synthesizable RTL Finite State Machine (FSM) Controller (Traffic/Vending/UART controller + complete waveform verification report)'
-        },
-        'autocad': {
-            title: 'AutoCAD & Technical Design',
-            learn: '2D orthographic projections, dimensioning & tolerances, layering standards, isometric views, and 3D part/assembly modeling.',
-            tools: 'AutoCAD (Student/Educational License), CAD Drafting Standards.',
-            mini1: 'Precision 2D Orthographic Engineering Drawing Set',
-            mini2: '3D Mechanical Component Solid Model',
-            capstone: 'Complete Industrial Mechanical Assembly Blueprint (Multi-view assembly drawings, bill of materials & dimension sheets)'
-        },
-        'pm': {
-            title: 'Product Management & Business Analysis',
-            learn: 'User discovery interviews, persona mapping, user stories & acceptance criteria, wireframe scoping, feature prioritization (RICE/MoSCoW), and PRD writing.',
-            tools: 'Notion / Google Docs, Figma / FigJam, Trello / Jira, Product Analytics Frameworks.',
-            mini1: 'User Personas, Pain-Point Map & Competitor Feature Matrix',
-            mini2: 'Prioritized Agile Backlog with User Stories & Acceptance Criteria',
-            capstone: 'Complete 0-to-1 Product Requirements Document (PRD) (Problem statement, user flows, wireframes, success metrics & launch roadmap)'
+    // --- Platform Grit Score Logic ---
+    const gritBreakdown = document.querySelector('.grit-breakdown');
+    if (gritBreakdown) {
+        async function loadGritScore() {
+            try {
+                const response = await fetch('data/user-profile.json');
+                const profile = await response.json();
+                
+                const items = gritBreakdown.querySelectorAll('.logic-item');
+                if (items.length >= 4) {
+                    // Consistency
+                    items[0].querySelector('.progress-fill').style.width = `${profile.breakdown.consistency}%`;
+                    items[0].querySelector('.logic-val').textContent = `${profile.breakdown.consistency}%`;
+                    
+                    // Velocity
+                    items[1].querySelector('.progress-fill').style.width = `${profile.breakdown.velocity}%`;
+                    items[1].querySelector('.logic-val').textContent = `${profile.breakdown.velocity}%`;
+                    
+                    // Depth
+                    items[2].querySelector('.progress-fill').style.width = `${profile.breakdown.depth}%`;
+                    items[2].querySelector('.logic-val').textContent = `${profile.breakdown.depth}%`;
+                    
+                    // Overall
+                    items[3].querySelector('.logic-val').textContent = `${profile.gritScore}/100`;
+                }
+            } catch (error) {
+                console.error('Error loading grit score:', error);
+            }
         }
-    };
+        loadGritScore();
+    }
+
+    // --- Platform Execution Stream Logic ---
+    const streamContainer = document.querySelector('.stream-container');
+    if (streamContainer) {
+        async function loadExecutionStream() {
+            try {
+                const response = await fetch('data/execution-stream.json');
+                const streamData = await response.json();
+                
+                // Clear existing hardcoded items (except the tag)
+                const tag = streamContainer.querySelector('.section-tag');
+                streamContainer.innerHTML = '';
+                streamContainer.appendChild(tag);
+
+                streamData.forEach((item, index) => {
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'stream-item';
+                    itemDiv.style.animationDelay = `${index * 0.1}s`;
+                    itemDiv.innerHTML = `
+                        <div class="stream-time">${item.time}</div>
+                        <div class="stream-body">
+                            <div class="stream-h">${item.title} <span class="tag-proof">${item.tag}</span></div>
+                            <div class="stream-p">${item.desc}</div>
+                        </div>
+                    `;
+                    streamContainer.appendChild(itemDiv);
+                });
+            } catch (error) {
+                console.error('Error loading execution stream:', error);
+            }
+        }
+        loadExecutionStream();
+    }
+
+    // --- BuildFellows Domain Modal & Filter Logic ---
+    let domainData = {};
+
+    // Fetch domain data from JSON
+    async function loadDomainData() {
+        try {
+            const response = await fetch('data/domains.json');
+            domainData = await response.json();
+            console.log('Domain data loaded successfully');
+        } catch (error) {
+            console.error('Error loading domain data:', error);
+        }
+    }
+
+    loadDomainData();
 
     const modal = document.getElementById('domain-modal');
     const modalBody = document.getElementById('modal-body');
@@ -1101,16 +1146,20 @@ document.addEventListener('DOMContentLoaded', function() {
         const input = verifySection.querySelector('input');
         const button = verifySection.querySelector('button');
         
-        const verificationData = {
-            'FDX-DEMO-2026': {
-                name: 'Aryan Sharma',
-                domain: 'Full Stack Web Development',
-                duration: '8 Weeks (Standard Track)',
-                capstone: 'Enterprise CRM Dashboard with Real-time Analytics',
-                status: 'Verified Authenticity',
-                date: 'January 2026'
+        let verificationData = {};
+
+        // Fetch certificate data from JSON
+        async function loadVerificationData() {
+            try {
+                const response = await fetch('data/certificates.json');
+                verificationData = await response.json();
+                console.log('Verification data loaded successfully');
+            } catch (error) {
+                console.error('Error loading verification data:', error);
             }
-        };
+        }
+
+        loadVerificationData();
 
         const showVerificationResult = (data) => {
             // Create modal for result

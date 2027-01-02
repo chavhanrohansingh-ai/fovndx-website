@@ -224,7 +224,7 @@
                 padding: 20px !important; 
             }
             .navbar-content { height: 72px !important; }
-            .logo-img { width: 140px !important; }
+            .logo-img { height: 32px !important; width: auto !important; }
             .aud-card[style*="grid-column: span 3"] {
                 grid-column: span 1 !important;
             }
@@ -276,15 +276,17 @@
     <nav class="navbar">
         <div class="container">
             <div class="navbar-content">
-                <a href="index.html" class="logo">
-                    <img src="fovndx-logo.png" alt="fovndX Logo" class="logo-img">
-                </a>
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="fovndx-logo.png" alt="fovndX Logo" class="logo-img">
+                    </a>
+                </div>
                 <div class="nav-links">
                     <a href="platform.html" class="nav-link active">Platform</a>
                     <a href="build-fellows.html" class="nav-link">BuildFellows</a>
                 </div>
                 <div class="nav-buttons">
-                    <a href="join.html" class="btn-nav-outline" style="padding: 10px 20px; font-size: 13px;">Join Waitlist</a>
+                    <a href="join.html" class="btn-nav-outline">Join Waitlist</a>
                 </div>
             </div>
         </div>
@@ -314,6 +316,7 @@
             <div class="pillar-grid">
                 <!-- Pillar A -->
                 <div class="pillar-card">
+                    <div style="position: absolute; top: 20px; right: 20px; font-family: var(--font-mono); font-size: 9px; color: var(--accent-green); background: rgba(0,201,122,0.1); padding: 4px 8px; border-radius: 4px; font-weight: 800;">VERIFIED PROTOCOL</div>
                     <h3 class="pillar-h">A. Proof-of-Work Dashboards</h3>
                     <ul class="pillar-list">
                         <li class="pillar-item"><span>✓</span> <strong>Code Proof (GitHub):</strong> Automated commit tracking & PR activity logs.</li>
@@ -323,6 +326,7 @@
                 </div>
                 <!-- Pillar B -->
                 <div class="pillar-card">
+                    <div style="position: absolute; top: 20px; right: 20px; font-family: var(--font-mono); font-size: 9px; color: var(--accent-green); background: rgba(0,201,122,0.1); padding: 4px 8px; border-radius: 4px; font-weight: 800;">VERIFIED PROTOCOL</div>
                     <h3 class="pillar-h">B. The Grit Score Protocol</h3>
                     <ul class="pillar-list">
                         <li class="pillar-item"><span>✓</span> <strong>Consistency Metrics:</strong> Streaks based on weekly milestone completion.</li>
@@ -332,6 +336,7 @@
                 </div>
                 <!-- Pillar C -->
                 <div class="pillar-card">
+                    <div style="position: absolute; top: 20px; right: 20px; font-family: var(--font-mono); font-size: 9px; color: var(--accent-green); background: rgba(0,201,122,0.1); padding: 4px 8px; border-radius: 4px; font-weight: 800;">VERIFIED PROTOCOL</div>
                     <h3 class="pillar-h">C. 1-Click NDAs & IP Vault</h3>
                     <ul class="pillar-list">
                         <li class="pillar-item"><span>✓</span> <strong>Zero-Paperwork NDA:</strong> One-click digital legal protection for all shares.</li>
@@ -341,6 +346,7 @@
                 </div>
                 <!-- Pillar D -->
                 <div class="pillar-card">
+                    <div style="position: absolute; top: 20px; right: 20px; font-family: var(--font-mono); font-size: 9px; color: var(--accent-green); background: rgba(0,201,122,0.1); padding: 4px 8px; border-radius: 4px; font-weight: 800;">VERIFIED PROTOCOL</div>
                     <h3 class="pillar-h">D. Dual-Visibility Layer</h3>
                     <ul class="pillar-list">
                         <li class="pillar-item"><span>✓</span> <strong>Public Layer:</strong> Grit Score & shipping streaks for ecosystem trust.</li>
@@ -672,6 +678,9 @@
         </div>
     </footer>
 
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
     <script src="script.js"></script>
     <script src="hero-bot.js"></script>
 </body>

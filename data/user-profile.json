@@ -1,0 +1,17 @@
+{
+    "name": "Founding Builder",
+    "gritScore": 92,
+    "breakdown": {
+        "consistency": 94,
+        "velocity": 88,
+        "depth": 72
+    },
+    "integrations": [
+        "GitHub",
+        "Figma",
+        "AWS",
+        "Stripe",
+        "Vercel",
+        "PostgreSQL"
+    ]
+}
