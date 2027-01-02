@@ -1234,7 +1234,18 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (data) {
                     showVerificationResult(data);
                 } else {
-                    alert('Invalid Certificate ID. Please check and try again.');
+                    // Show error state on input
+                    input.style.borderColor = '#ef4444';
+                    input.style.boxShadow = '0 0 10px rgba(239, 68, 68, 0.3)';
+                    const originalPlaceholder = input.placeholder;
+                    input.value = '';
+                    input.placeholder = 'INVALID ID - TRY AGAIN';
+                    
+                    setTimeout(() => {
+                        input.style.borderColor = '';
+                        input.style.boxShadow = '';
+                        input.placeholder = originalPlaceholder;
+                    }, 3000);
                 }
                 button.innerHTML = 'Verify Now';
                 button.disabled = false;
