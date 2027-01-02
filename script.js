@@ -798,30 +798,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Text Decrypt Effect for Headlines
-    const decryptTargets = document.querySelectorAll('.hero-title-main, .page-title, .section-h');
-    
-    const observerOptions = {
-        threshold: 0.1
-    };
-
-    const decryptObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const decrypt = new DecryptText(entry.target);
-                decrypt.setText(entry.target.getAttribute('data-text') || entry.target.textContent);
-                decryptObserver.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-
-    decryptTargets.forEach(target => {
-        if (!target.getAttribute('data-text')) {
-            target.setAttribute('data-text', target.textContent);
-        }
-        decryptObserver.observe(target);
-    });
-
     // --- Terminal Decrypt Effect ---
     const CHARS = '!<>-_\\/[]{}—=+*^?#________ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 
@@ -894,6 +870,30 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    // Text Decrypt Effect for Headlines
+    const decryptTargets = document.querySelectorAll('.hero-title-main, .page-title, .section-h');
+    
+    const observerOptions = {
+        threshold: 0.1
+    };
+
+    const initialDecryptObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const decrypt = new DecryptText(entry.target);
+                decrypt.setText(entry.target.getAttribute('data-text') || entry.target.textContent);
+                initialDecryptObserver.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    decryptTargets.forEach(target => {
+        if (!target.getAttribute('data-text')) {
+            target.setAttribute('data-text', target.textContent);
+        }
+        initialDecryptObserver.observe(target);
+    });
+
     // Get all headings with data-text attribute
     const decryptElements = document.querySelectorAll('[data-text]');
     const decryptInstances = [];
@@ -909,7 +909,7 @@ document.addEventListener('DOMContentLoaded', function() {
         rootMargin: '0px 0px -100px 0px'
     };
 
-    const decryptObserver = new IntersectionObserver((entries) => {
+    const scrollDecryptObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 const decryptItem = decryptInstances.find(item => item.el === entry.target);
@@ -922,7 +922,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }, decryptObserverOptions);
 
     decryptElements.forEach(el => {
-        decryptObserver.observe(el);
+        scrollDecryptObserver.observe(el);
     });
 
     // Hero headings - animate immediately with slight delay
